@@ -4,9 +4,8 @@ import Hero from "@/components/Hero";
 import ScrollingServices from "@/components/ScrollingServices";
 import Services from "@/components/Services";
 import TrustedBy from "@/components/TrustedBy";
-import Process from "@/components/Process";
-import Testimonials from "@/components/Testimonials";
 import WhyEpiqU from "@/components/WhyEpiqU";
+import Consultation from "@/components/Consultation";
 import CTA from "@/components/CTA";
 import Footer from "@/components/Footer";
 
@@ -29,9 +28,8 @@ const Index = () => {
           <ScrollingServices />
           <Services />
           <TrustedBy />
-          <Process />
-          <Testimonials />
           <WhyEpiqU />
+          <Consultation />
           <CTA />
         </main>
         <Footer />
