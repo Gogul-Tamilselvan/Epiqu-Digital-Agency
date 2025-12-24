@@ -1,6 +1,7 @@
 import { Helmet } from "react-helmet-async";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
+import ScrollingServices from "@/components/ScrollingServices";
 import Services from "@/components/Services";
 import Process from "@/components/Process";
 import WhyEpiqU from "@/components/WhyEpiqU";
@@ -23,6 +24,7 @@ const Index = () => {
         <Navbar />
         <main>
           <Hero />
+          <ScrollingServices />
           <Services />
           <Process />
           <WhyEpiqU />
