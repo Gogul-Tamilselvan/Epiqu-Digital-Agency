@@ -1,88 +1,101 @@
-import { motion, useScroll, useTransform } from "framer-motion";
-import { useRef } from "react";
+import { motion } from "framer-motion";
+import { ArrowRight } from "lucide-react";
 
 const partners = [
-  { name: "Google", color: true },
-  { name: "Meta", color: false },
-  { name: "Amazon", color: false },
-  { name: "Microsoft", color: false },
-  { name: "Shopify", color: false },
-  { name: "Stripe", color: false },
-  { name: "Figma", color: false },
-  { name: "Notion", color: false },
-  { name: "Slack", color: false },
-  { name: "Hubspot", color: false },
-  { name: "Mailchimp", color: false },
-  { name: "Canva", color: false },
+  { name: "GoDaddy", color: "#00a4a6" },
+  { name: "hotjar", color: "#fd3a5c" },
+  { name: "Tripadvisor", color: "#34e0a1" },
+  { name: "Google Fonts", color: "#4285f4" },
 ];
 
 const TrustedBy = () => {
-  const sectionRef = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start end", "end start"]
-  });
-
-  const y = useTransform(scrollYProgress, [0, 1], [30, -30]);
-
   return (
-    <section ref={sectionRef} id="partners" className="relative py-24 md:py-32 overflow-hidden">
+    <section className="relative py-12 md:py-16 overflow-hidden">
       {/* Background */}
-      <div className="absolute inset-0 bg-background" />
-      <div className="absolute inset-0 noise-overlay" />
-
-      {/* Parallax element */}
-      <motion.div
-        style={{ y }}
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[400px] rounded-full bg-gradient-radial opacity-20 blur-3xl"
-      />
+      <div className="absolute inset-0 bg-muted/30" />
 
       <div className="container mx-auto px-6 relative z-10">
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="max-w-6xl mx-auto"
+          className="max-w-5xl mx-auto"
         >
-          <div className="glass-card rounded-2xl p-8 md:p-12">
-            <div className="flex flex-col lg:flex-row gap-8 lg:gap-12">
-              {/* Left - Title */}
-              <div className="lg:w-1/4 lg:border-r lg:border-border/50 lg:pr-8">
-                <h2 className="text-3xl md:text-4xl font-display font-medium text-foreground tracking-tight">
-                  Trusted by our customers & partners
-                </h2>
+          <div className="bg-card rounded-2xl p-6 md:p-8 shadow-sm">
+            <div className="flex flex-col md:flex-row items-center gap-6 md:gap-10">
+              {/* Left - Client Card */}
+              <div className="flex items-center gap-4 border border-border rounded-xl p-4 md:p-5 bg-background min-w-[220px]">
+                <div className="flex-1">
+                  <h3 className="text-xl md:text-2xl font-display font-semibold text-primary">
+                    500+ Clients
+                  </h3>
+                  <p className="text-sm text-muted-foreground mt-1">
+                    Don't just take our word<br />for it see your self
+                  </p>
+                </div>
+                <ArrowRight className="w-5 h-5 text-foreground" />
               </div>
 
-              {/* Right - Logo Grid */}
-              <div className="lg:w-3/4">
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8">
-                  {partners.map((partner, index) => (
-                    <motion.div
-                      key={partner.name}
-                      initial={{ opacity: 0, y: 20 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{ once: true }}
-                      transition={{ duration: 0.4, delay: index * 0.05 }}
-                      className="flex items-center justify-center py-4 group"
-                    >
-                      <div className="text-lg md:text-xl font-display font-semibold text-muted-foreground group-hover:text-foreground transition-colors cursor-default">
-                        {partner.name === "Google" ? (
-                          <span>
-                            <span className="text-blue-500">G</span>
-                            <span className="text-red-500">o</span>
-                            <span className="text-yellow-500">o</span>
-                            <span className="text-blue-500">g</span>
-                            <span className="text-green-500">l</span>
-                            <span className="text-red-500">e</span>
-                          </span>
-                        ) : (
-                          partner.name
-                        )}
-                      </div>
-                    </motion.div>
-                  ))}
-                </div>
+              {/* Right - Partner Logos */}
+              <div className="flex flex-wrap md:flex-nowrap items-center justify-center gap-8 md:gap-12 flex-1">
+                {partners.map((partner, index) => (
+                  <motion.div
+                    key={partner.name}
+                    initial={{ opacity: 0, y: 10 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.4, delay: index * 0.1 }}
+                    className="flex items-center gap-2 group cursor-pointer"
+                  >
+                    {partner.name === "GoDaddy" && (
+                      <>
+                        <svg className="w-6 h-6" viewBox="0 0 24 24" fill={partner.color}>
+                          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
+                        </svg>
+                        <span className="text-lg font-semibold" style={{ color: partner.color }}>
+                          GoDaddy
+                        </span>
+                      </>
+                    )}
+                    {partner.name === "hotjar" && (
+                      <>
+                        <svg className="w-5 h-5" viewBox="0 0 24 24" fill={partner.color}>
+                          <path d="M12 2l3 6 6.5 1-4.7 4.6 1.1 6.4-5.9-3.1-5.9 3.1 1.1-6.4L2.5 9l6.5-1z"/>
+                        </svg>
+                        <span className="text-lg font-semibold" style={{ color: partner.color }}>
+                          hotjar
+                        </span>
+                      </>
+                    )}
+                    {partner.name === "Tripadvisor" && (
+                      <>
+                        <svg className="w-6 h-6" viewBox="0 0 24 24">
+                          <circle cx="8" cy="12" r="3" fill="#34e0a1"/>
+                          <circle cx="16" cy="12" r="3" fill="#34e0a1"/>
+                          <circle cx="8" cy="12" r="1.5" fill="#000"/>
+                          <circle cx="16" cy="12" r="1.5" fill="#000"/>
+                        </svg>
+                        <span className="text-lg font-semibold text-foreground">
+                          Tripadvisor
+                        </span>
+                      </>
+                    )}
+                    {partner.name === "Google Fonts" && (
+                      <>
+                        <svg className="w-6 h-6" viewBox="0 0 24 24">
+                          <circle cx="8" cy="8" r="4" fill="#ea4335"/>
+                          <circle cx="16" cy="8" r="4" fill="#4285f4"/>
+                          <circle cx="12" cy="16" r="4" fill="#34a853"/>
+                        </svg>
+                        <span className="text-lg font-semibold">
+                          <span style={{ color: "#4285f4" }}>Google</span>
+                          <span className="text-foreground"> Fonts</span>
+                        </span>
+                      </>
+                    )}
+                  </motion.div>
+                ))}
               </div>
             </div>
           </div>
