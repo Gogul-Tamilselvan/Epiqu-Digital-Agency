@@ -1,7 +1,6 @@
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 import { ArrowUpRight, Briefcase } from "lucide-react";
-import { Button } from "@/components/ui/button";
 
 // Import photos
 import digitalMarketingPhoto from "@/assets/services/digital-marketing-photo.jpg";
@@ -18,18 +17,11 @@ import paidAdvertisingPhoto from "@/assets/services/paid-advertising-photo.jpg";
 interface ServiceCardProps {
   image: string;
   title: string;
-  index: number;
 }
 
-const ServiceCard = ({ image, title, index }: ServiceCardProps) => {
+const ServiceCard = ({ image, title }: ServiceCardProps) => {
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 30 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-50px" }}
-      transition={{ duration: 0.5, delay: index * 0.1 }}
-      className="group relative flex-shrink-0 w-[220px] md:w-[260px] h-[320px] md:h-[380px] rounded-2xl overflow-hidden cursor-pointer"
-    >
+    <div className="group relative flex-shrink-0 w-[220px] md:w-[260px] h-[320px] md:h-[380px] rounded-2xl overflow-hidden cursor-pointer">
       {/* Image */}
       <img
         src={image}
@@ -51,7 +43,7 @@ const ServiceCard = ({ image, title, index }: ServiceCardProps) => {
           {title}
         </h3>
       </div>
-    </motion.div>
+    </div>
   );
 };
 
@@ -76,6 +68,9 @@ const Services = () => {
   });
 
   const y = useTransform(scrollYProgress, [0, 1], [0, -50]);
+
+  // Duplicate services for seamless loop
+  const duplicatedServices = [...services, ...services];
 
   return (
     <section ref={sectionRef} id="services" className="relative py-24 md:py-32 overflow-hidden">
@@ -112,18 +107,34 @@ const Services = () => {
           </p>
         </motion.div>
 
-        {/* Services Cards - Horizontal Scroll */}
-        <div className="relative -mx-6 px-6">
-          <div className="flex gap-4 overflow-x-auto pb-4 scrollbar-hide" style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}>
-            {services.map((service, index) => (
+        {/* Services Cards - Auto Scrolling */}
+        <div className="relative overflow-hidden">
+          {/* Gradient masks for smooth edges */}
+          <div className="absolute left-0 top-0 bottom-0 w-20 bg-gradient-to-r from-background to-transparent z-10 pointer-events-none" />
+          <div className="absolute right-0 top-0 bottom-0 w-20 bg-gradient-to-l from-background to-transparent z-10 pointer-events-none" />
+          
+          <motion.div
+            className="flex gap-4"
+            animate={{
+              x: [0, -50 * services.length * 5.5],
+            }}
+            transition={{
+              x: {
+                repeat: Infinity,
+                repeatType: "loop",
+                duration: 30,
+                ease: "linear",
+              },
+            }}
+          >
+            {duplicatedServices.map((service, index) => (
               <ServiceCard
-                key={service.title}
+                key={`${service.title}-${index}`}
                 image={service.image}
                 title={service.title}
-                index={index}
               />
             ))}
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>
