@@ -3,7 +3,7 @@ import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import ScrollingServices from "@/components/ScrollingServices";
 import Services from "@/components/Services";
-import Portfolio from "@/components/Portfolio";
+import TrustedBy from "@/components/TrustedBy";
 import Process from "@/components/Process";
 import Testimonials from "@/components/Testimonials";
 import WhyEpiqU from "@/components/WhyEpiqU";
@@ -28,7 +28,7 @@ const Index = () => {
           <Hero />
           <ScrollingServices />
           <Services />
-          <Portfolio />
+          <TrustedBy />
           <Process />
           <Testimonials />
           <WhyEpiqU />
