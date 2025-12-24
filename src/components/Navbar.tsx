@@ -1,9 +1,22 @@
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const location = useLocation();
+  const navigate = useNavigate();
+
+  const handleContactClick = () => {
+    if (location.pathname === "/") {
+      // Already on home page, just scroll
+      document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
+    } else {
+      // Navigate to home then scroll
+      navigate("/#contact");
+    }
+    setIsOpen(false);
+  };
 
   return (
     <nav className="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-2rem)] max-w-md">
@@ -27,12 +40,12 @@ const Navbar = () => {
           >
             Projects
           </Link>
-          <a
-            href="#contact"
+          <button
+            onClick={handleContactClick}
             className="text-sm text-muted-foreground hover:text-foreground transition-colors"
           >
             Contact Us
-          </a>
+          </button>
         </div>
       </div>
 
@@ -65,13 +78,12 @@ const Navbar = () => {
               >
                 Projects
               </Link>
-              <a
-                href="#contact"
-                className="text-sm text-muted-foreground hover:text-foreground transition-colors py-2"
-                onClick={() => setIsOpen(false)}
+              <button
+                onClick={handleContactClick}
+                className="text-sm text-muted-foreground hover:text-foreground transition-colors py-2 text-left"
               >
                 Contact Us
-              </a>
+              </button>
             </div>
           </div>
         )}
