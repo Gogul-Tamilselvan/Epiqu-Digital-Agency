@@ -1,6 +1,7 @@
 import { Helmet } from "react-helmet-async";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
+import TrustedBy from "@/components/TrustedBy";
 import Services from "@/components/Services";
 import Process from "@/components/Process";
 import WhyEpiqU from "@/components/WhyEpiqU";
@@ -16,13 +17,14 @@ const Index = () => {
           name="description" 
           content="EpiqU is your strategic partner for digital growth. Premium branding, marketing, web development, and creative solutions that transform businesses into industry leaders." 
         />
-        <meta name="keywords" content="digital marketing, branding, web development, influencer marketing, social media management, video production" />
+        <meta name="keywords" content="digital marketing, branding, web development, influencer marketing, social media management, video production, AI solutions" />
         <link rel="canonical" href="https://epiqu.com" />
       </Helmet>
       
-      <main className="min-h-screen bg-background">
+      <main className="min-h-screen bg-background overflow-x-hidden">
         <Navbar />
         <Hero />
+        <TrustedBy />
         <Services />
         <Process />
         <WhyEpiqU />

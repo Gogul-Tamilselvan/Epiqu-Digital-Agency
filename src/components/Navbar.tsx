@@ -15,38 +15,43 @@ const Navbar = () => {
   }, []);
 
   const navLinks = [
+    { label: "About us", href: "#about" },
     { label: "Services", href: "#services" },
     { label: "Process", href: "#process" },
-    { label: "Why Us", href: "#why-us" },
+    { label: "Contact", href: "#contact" },
   ];
 
   return (
     <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
         isScrolled
-          ? "bg-background/80 backdrop-blur-lg border-b border-border/50 py-4"
+          ? "bg-background/60 backdrop-blur-xl border-b border-border/30 py-4"
           : "bg-transparent py-6"
       }`}
     >
       <div className="container max-w-6xl mx-auto px-4 flex items-center justify-between">
         {/* Logo */}
         <a href="#" className="text-2xl font-display font-bold">
-          <span className="text-gradient-gold">EpiqU</span>
+          <span className="text-gradient-teal">EpiqU</span>
         </a>
 
         {/* Desktop Nav */}
-        <div className="hidden md:flex items-center gap-8">
+        <div className="hidden md:flex items-center gap-1">
           {navLinks.map((link) => (
             <a
               key={link.label}
               href={link.href}
-              className="text-sm font-body text-muted-foreground hover:text-foreground transition-colors"
+              className="px-4 py-2 text-sm font-body text-muted-foreground hover:text-foreground transition-colors rounded-full hover:bg-secondary/50"
             >
               {link.label}
             </a>
           ))}
-          <Button variant="gold" size="default">
-            Get Started
+        </div>
+
+        {/* CTA */}
+        <div className="hidden md:block">
+          <Button variant="outline" size="default">
+            Sign in
           </Button>
         </div>
 
@@ -62,20 +67,20 @@ const Navbar = () => {
 
       {/* Mobile Menu */}
       {isMobileMenuOpen && (
-        <div className="md:hidden absolute top-full left-0 right-0 bg-background/95 backdrop-blur-lg border-b border-border/50 py-6 px-4">
-          <div className="flex flex-col gap-4">
+        <div className="md:hidden absolute top-full left-0 right-0 bg-background/95 backdrop-blur-xl border-b border-border/30 py-6 px-4">
+          <div className="flex flex-col gap-2">
             {navLinks.map((link) => (
               <a
                 key={link.label}
                 href={link.href}
-                className="text-lg font-body text-muted-foreground hover:text-foreground transition-colors py-2"
+                className="text-lg font-body text-muted-foreground hover:text-foreground transition-colors py-3 px-4 rounded-lg hover:bg-secondary/50"
                 onClick={() => setIsMobileMenuOpen(false)}
               >
                 {link.label}
               </a>
             ))}
-            <Button variant="gold" size="lg" className="mt-4">
-              Get Started
+            <Button variant="teal" size="lg" className="mt-4">
+              Sign in
             </Button>
           </div>
         </div>
