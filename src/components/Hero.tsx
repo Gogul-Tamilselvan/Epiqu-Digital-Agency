@@ -1,11 +1,13 @@
+import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, ArrowUpRight, TrendingUp, Eye, MousePointerClick, Users, Play, Heart, MessageCircle } from "lucide-react";
+import { ArrowRight, ArrowUpRight, TrendingUp, Users, Play, Heart, MessageCircle } from "lucide-react";
 
 const Hero = () => {
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20 pb-16">
       {/* Background Effects */}
       <div className="absolute inset-0 bg-gradient-subtle" />
+      <div className="absolute inset-0 noise-overlay" />
       
       {/* Subtle glow effects */}
       <div className="absolute top-1/4 right-1/4 w-[600px] h-[600px] rounded-full bg-gradient-to-br from-muted/20 to-transparent blur-3xl opacity-40 animate-pulse-soft" />
@@ -14,25 +16,45 @@ const Hero = () => {
       <div className="container mx-auto px-6 relative z-10">
         <div className="max-w-4xl mx-auto text-center">
           {/* Announcement Badge */}
-          <div className="animate-fade-up inline-flex items-center gap-2 glass-card px-5 py-2.5 rounded-full mb-8 border-border/30">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+            className="inline-flex items-center gap-2 glass-card px-5 py-2.5 rounded-full mb-8 border-border/30"
+          >
             <span className="text-sm text-muted-foreground">Gateway to the Future of Marketing</span>
             <ArrowRight className="w-4 h-4 text-foreground" />
-          </div>
+          </motion.div>
 
           {/* Headline */}
-          <h1 className="animate-fade-up text-5xl md:text-6xl lg:text-7xl font-display font-medium leading-[1.1] tracking-tight mb-6">
+          <motion.h1
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.1 }}
+            className="text-5xl md:text-6xl lg:text-7xl font-display font-medium leading-[1.1] tracking-tight mb-6"
+          >
             <span className="text-foreground">Digital Marketing</span>
             <br />
             <span className="text-foreground">Sailing the World of Ads</span>
-          </h1>
+          </motion.h1>
 
           {/* Subheadline */}
-          <p className="animate-fade-up text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-10 leading-relaxed">
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.2 }}
+            className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-10 leading-relaxed"
+          >
             Explore cutting-edge solutions in Meta Ads, Google Ads, and performance marketing.
-          </p>
+          </motion.p>
 
           {/* Get Started CTA with Trust Badge */}
-          <div className="animate-fade-up flex flex-col sm:flex-row items-center justify-center gap-6">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.3 }}
+            className="flex flex-col sm:flex-row items-center justify-center gap-6"
+          >
             <Button size="lg" className="min-w-[180px] gap-2 rounded-full">
               Get Started
               <ArrowUpRight className="w-4 h-4" />
@@ -68,11 +90,16 @@ const Hero = () => {
                 <span className="text-sm text-muted-foreground">Trusted by 1000+ clients</span>
               </div>
             </div>
-          </div>
+          </motion.div>
         </div>
 
         {/* Dashboard Preview */}
-        <div className="animate-fade-up mt-16 max-w-6xl mx-auto">
+        <motion.div
+          initial={{ opacity: 0, y: 40 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, delay: 0.4 }}
+          className="mt-16 max-w-6xl mx-auto"
+        >
           <div className="glass-card rounded-2xl p-3 shadow-soft">
             <div className="bg-card rounded-xl overflow-hidden">
               {/* Dashboard Layout */}
@@ -289,7 +316,7 @@ const Hero = () => {
               </div>
             </div>
           </div>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

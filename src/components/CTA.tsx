@@ -1,3 +1,4 @@
+import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Mail } from "lucide-react";
 
@@ -7,23 +8,55 @@ const CTA = () => {
       {/* Background */}
       <div className="absolute inset-0 bg-gradient-subtle" />
       <div className="absolute inset-0 dot-pattern opacity-20" />
+      <div className="absolute inset-0 noise-overlay" />
 
       <div className="container mx-auto px-6 relative z-10">
-        <div className="max-w-4xl mx-auto">
+        <motion.div
+          initial={{ opacity: 0, y: 40 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="max-w-4xl mx-auto"
+        >
           <div className="glass-card rounded-3xl p-12 md:p-16 text-center shadow-soft">
             {/* Icon */}
-            <div className="w-16 h-16 rounded-2xl bg-foreground mx-auto mb-8 flex items-center justify-center">
+            <motion.div
+              initial={{ opacity: 0, scale: 0.8 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.4, delay: 0.2 }}
+              className="w-16 h-16 rounded-2xl bg-foreground mx-auto mb-8 flex items-center justify-center"
+            >
               <Mail className="w-8 h-8 text-background" />
-            </div>
+            </motion.div>
 
-            <h2 className="text-4xl md:text-5xl font-display font-medium text-foreground tracking-tight mb-4">
+            <motion.h2
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: 0.3 }}
+              className="text-4xl md:text-5xl font-display font-medium text-foreground tracking-tight mb-4"
+            >
               Ready to transform your digital presence?
-            </h2>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto mb-10">
+            </motion.h2>
+            
+            <motion.p
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: 0.4 }}
+              className="text-lg text-muted-foreground max-w-2xl mx-auto mb-10"
+            >
               Let's discuss how we can help you achieve your goals. Book a free consultation and discover what's possible.
-            </p>
+            </motion.p>
 
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: 0.5 }}
+              className="flex flex-col sm:flex-row items-center justify-center gap-4"
+            >
               <Button variant="default" size="xl">
                 Book a Consultation
                 <ArrowRight className="w-5 h-5" />
@@ -31,14 +64,20 @@ const CTA = () => {
               <Button variant="outline" size="xl">
                 View Our Work
               </Button>
-            </div>
+            </motion.div>
 
             {/* Trust line */}
-            <p className="mt-8 text-sm text-muted-foreground">
+            <motion.p
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: 0.6 }}
+              className="mt-8 text-sm text-muted-foreground"
+            >
               No commitment required • Free 30-minute call • Response within 24 hours
-            </p>
+            </motion.p>
           </div>
-        </div>
+        </motion.div>
       </div>
     </section>
   );
