@@ -1,4 +1,3 @@
-import { motion } from "framer-motion";
 import { Check, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
@@ -26,16 +25,10 @@ const WhyEpiqU = () => {
     <section id="about" className="relative py-24 md:py-32 overflow-hidden">
       {/* Background */}
       <div className="absolute inset-0 bg-gradient-subtle" />
-      <div className="absolute inset-0 noise-overlay" />
 
       <div className="container mx-auto px-6 relative z-10">
         <div className="max-w-3xl mx-auto text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-          >
+          <div>
             <span className="inline-block px-4 py-1.5 rounded-full bg-secondary text-secondary-foreground text-sm font-medium mb-4">
               Why Choose Us
             </span>
@@ -45,16 +38,12 @@ const WhyEpiqU = () => {
             <p className="text-lg text-muted-foreground mb-12 leading-relaxed">
               We don't believe in one-size-fits-all solutions. Every project receives our complete attention, combining creative excellence with strategic precision.
             </p>
-          </motion.div>
+          </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-left mb-10">
-            {reasons.map((reason, index) => (
-              <motion.div
+            {reasons.map((reason) => (
+              <div
                 key={reason.title}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: index * 0.1 }}
                 className="glass-card rounded-2xl p-6"
               >
                 <div className="flex gap-4">
@@ -66,7 +55,7 @@ const WhyEpiqU = () => {
                     <p className="text-sm text-muted-foreground">{reason.description}</p>
                   </div>
                 </div>
-              </motion.div>
+              </div>
             ))}
           </div>
 

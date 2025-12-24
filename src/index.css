@@ -237,16 +237,33 @@
     }
   }
 
+  @keyframes scroll-services {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+
   .animate-scroll-left {
     animation: scroll-left 30s linear infinite;
+    will-change: transform;
   }
 
   .animate-scroll-right {
     animation: scroll-right 30s linear infinite;
+    will-change: transform;
+  }
+
+  .animate-scroll-services {
+    animation: scroll-services 40s linear infinite;
+    will-change: transform;
   }
 
   .animate-scroll-left:hover,
-  .animate-scroll-right:hover {
+  .animate-scroll-right:hover,
+  .animate-scroll-services:hover {
     animation-play-state: paused;
   }
 }
