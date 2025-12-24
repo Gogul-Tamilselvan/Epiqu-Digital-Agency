@@ -1,14 +1,29 @@
-import { motion } from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
+import { useRef } from "react";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Mail } from "lucide-react";
 
 const CTA = () => {
+  const sectionRef = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start end", "end start"]
+  });
+
+  const y = useTransform(scrollYProgress, [0, 1], [50, -50]);
+
   return (
-    <section id="contact" className="relative py-24 md:py-32 overflow-hidden">
+    <section ref={sectionRef} id="contact" className="relative py-24 md:py-32 overflow-hidden">
       {/* Background */}
       <div className="absolute inset-0 bg-gradient-subtle" />
       <div className="absolute inset-0 dot-pattern opacity-20" />
       <div className="absolute inset-0 noise-overlay" />
+
+      {/* Parallax element */}
+      <motion.div
+        style={{ y }}
+        className="absolute inset-0 bg-gradient-radial opacity-30"
+      />
 
       <div className="container mx-auto px-6 relative z-10">
         <motion.div

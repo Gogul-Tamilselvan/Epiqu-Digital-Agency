@@ -1,4 +1,5 @@
-import { motion } from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
+import { useRef } from "react";
 import { Search, Lightbulb, Rocket } from "lucide-react";
 
 const steps = [
@@ -26,13 +27,32 @@ const steps = [
 ];
 
 const Process = () => {
+  const sectionRef = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start end", "end start"]
+  });
+
+  const y1 = useTransform(scrollYProgress, [0, 1], [80, -80]);
+  const y2 = useTransform(scrollYProgress, [0, 1], [-60, 60]);
+
   return (
-    <section id="process" className="relative py-24 md:py-32 overflow-hidden bg-foreground">
+    <section ref={sectionRef} id="process" className="relative py-24 md:py-32 overflow-hidden bg-foreground">
       {/* Background */}
       <div className="absolute inset-0 opacity-5">
         <div className="absolute inset-0 grid-pattern" />
       </div>
       <div className="absolute inset-0 noise-overlay opacity-50" />
+
+      {/* Parallax elements */}
+      <motion.div
+        style={{ y: y1 }}
+        className="absolute top-20 left-10 w-64 h-64 rounded-full bg-white/5 blur-3xl"
+      />
+      <motion.div
+        style={{ y: y2 }}
+        className="absolute bottom-20 right-10 w-80 h-80 rounded-full bg-white/5 blur-3xl"
+      />
 
       <div className="container mx-auto px-6 relative z-10">
         {/* Section Header */}
