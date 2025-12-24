@@ -1,4 +1,5 @@
-import { motion } from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
+import { useRef } from "react";
 import { Check, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
@@ -29,12 +30,31 @@ const stats = [
 ];
 
 const WhyEpiqU = () => {
+  const sectionRef = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start end", "end start"]
+  });
+
+  const y1 = useTransform(scrollYProgress, [0, 1], [50, -50]);
+  const y2 = useTransform(scrollYProgress, [0, 1], [-30, 30]);
+
   return (
-    <section id="about" className="relative py-24 md:py-32 overflow-hidden">
+    <section ref={sectionRef} id="about" className="relative py-24 md:py-32 overflow-hidden">
       {/* Background */}
       <div className="absolute inset-0 bg-gradient-subtle" />
       <div className="absolute inset-0 bg-gradient-radial opacity-40" />
       <div className="absolute inset-0 noise-overlay" />
+
+      {/* Parallax elements */}
+      <motion.div
+        style={{ y: y1 }}
+        className="absolute top-1/4 right-0 w-80 h-80 rounded-full bg-gradient-to-br from-muted/15 to-transparent blur-3xl"
+      />
+      <motion.div
+        style={{ y: y2 }}
+        className="absolute bottom-1/4 left-0 w-96 h-96 rounded-full bg-gradient-to-br from-muted/10 to-transparent blur-3xl"
+      />
 
       <div className="container mx-auto px-6 relative z-10">
         <div className="max-w-6xl mx-auto">

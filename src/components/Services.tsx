@@ -1,4 +1,5 @@
-import { motion } from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
+import { useRef } from "react";
 import {
   Megaphone,
   Users,
@@ -8,24 +9,32 @@ import {
   Share2,
   ArrowUpRight,
   LucideIcon,
+  Paintbrush,
+  Camera,
+  PenTool,
+  Target,
+  FileText,
+  MessageSquare,
+  Sparkles,
+  Film,
+  Scissors,
 } from "lucide-react";
 
 interface ServiceCardProps {
   icon: LucideIcon;
   title: string;
-  description: string;
   className?: string;
   index: number;
 }
 
-const ServiceCard = ({ icon: Icon, title, description, className = "", index }: ServiceCardProps) => {
+const ServiceCard = ({ icon: Icon, title, className = "", index }: ServiceCardProps) => {
   return (
     <motion.div
       initial={{ opacity: 0, y: 30 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-50px" }}
-      transition={{ duration: 0.5, delay: index * 0.1 }}
-      className={`group relative overflow-hidden rounded-2xl p-6 cursor-pointer transition-all duration-300 hover:scale-[1.02] glass-card hover:bg-secondary/80 ${className}`}
+      transition={{ duration: 0.5, delay: index * 0.05 }}
+      className={`group relative overflow-hidden rounded-2xl p-5 cursor-pointer transition-all duration-300 hover:scale-[1.02] glass-card hover:bg-secondary/80 ${className}`}
     >
       {/* Noise overlay */}
       <div className="absolute inset-0 opacity-[0.03] mix-blend-overlay pointer-events-none">
@@ -39,20 +48,17 @@ const ServiceCard = ({ icon: Icon, title, description, className = "", index }: 
       </div>
 
       {/* Content */}
-      <div className="relative z-10 h-full flex flex-col">
-        <div className="flex items-start justify-between mb-4">
-          <div className="w-12 h-12 rounded-xl bg-secondary flex items-center justify-center group-hover:bg-foreground/10 transition-colors">
-            <Icon className="w-6 h-6 text-foreground" />
+      <div className="relative z-10 h-full flex flex-col justify-between">
+        <div className="flex items-start justify-between mb-3">
+          <div className="w-10 h-10 rounded-xl bg-secondary flex items-center justify-center group-hover:bg-foreground/10 transition-colors">
+            <Icon className="w-5 h-5 text-foreground" />
           </div>
-          <ArrowUpRight className="w-5 h-5 text-muted-foreground opacity-0 group-hover:opacity-100 transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          <ArrowUpRight className="w-4 h-4 text-muted-foreground opacity-0 group-hover:opacity-100 transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
         </div>
         
-        <h3 className="text-lg md:text-xl font-display font-semibold text-foreground mb-2">
+        <h3 className="text-sm md:text-base font-display font-medium text-foreground">
           {title}
         </h3>
-        <p className="text-sm text-muted-foreground leading-relaxed">
-          {description}
-        </p>
       </div>
 
       {/* Gradient border on hover */}
@@ -62,45 +68,53 @@ const ServiceCard = ({ icon: Icon, title, description, className = "", index }: 
 };
 
 const services = [
-  {
-    icon: Megaphone,
-    title: "Digital Marketing",
-    description: "Data-driven strategies that amplify your reach and convert audiences into loyal customers.",
-  },
-  {
-    icon: Palette,
-    title: "Graphic Design",
-    description: "Craft memorable brand experiences with stunning visuals that stand out.",
-  },
-  {
-    icon: Users,
-    title: "Influencer Marketing",
-    description: "Connect with authentic voices that resonate with your target market.",
-  },
-  {
-    icon: Globe,
-    title: "Web Development",
-    description: "Beautiful, fast, and functional websites that drive results and conversions.",
-  },
-  {
-    icon: Video,
-    title: "Video Production",
-    description: "Compelling visual content that tells your story and engages viewers.",
-  },
-  {
-    icon: Share2,
-    title: "Social Media",
-    description: "Strategic presence management that builds community and engagement.",
-  },
+  { icon: Megaphone, title: "Digital Marketing" },
+  { icon: Users, title: "Influencer Marketing" },
+  { icon: Palette, title: "Branding" },
+  { icon: Paintbrush, title: "Logo Design" },
+  { icon: Globe, title: "Web Development" },
+  { icon: Camera, title: "UGC Creation" },
+  { icon: Scissors, title: "Video Editing" },
+  { icon: Film, title: "Video Production & Shooting" },
+  { icon: Share2, title: "Social Media Management" },
+  { icon: Target, title: "Paid Advertising" },
+  { icon: FileText, title: "Resume & Profile Services" },
+  { icon: MessageSquare, title: "Business & Digital Consultation" },
+  { icon: Sparkles, title: "Custom Digital Solutions" },
+  { icon: PenTool, title: "Content Writing" },
 ];
 
 const Services = () => {
+  const sectionRef = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start end", "end start"]
+  });
+
+  const y1 = useTransform(scrollYProgress, [0, 1], [0, -100]);
+  const y2 = useTransform(scrollYProgress, [0, 1], [0, 100]);
+  const opacity = useTransform(scrollYProgress, [0, 0.2, 0.8, 1], [0.3, 1, 1, 0.3]);
+
   return (
-    <section id="services" className="relative py-24 md:py-32 overflow-hidden">
-      {/* Background with noise */}
+    <section ref={sectionRef} id="services" className="relative py-24 md:py-32 overflow-hidden">
+      {/* Background with parallax */}
       <div className="absolute inset-0 bg-background" />
       <div className="absolute inset-0 bg-gradient-subtle" />
       <div className="absolute inset-0 noise-overlay" />
+      
+      {/* Parallax floating elements */}
+      <motion.div
+        style={{ y: y1, opacity }}
+        className="absolute top-20 left-10 w-72 h-72 rounded-full bg-gradient-to-br from-muted/20 to-transparent blur-3xl"
+      />
+      <motion.div
+        style={{ y: y2, opacity }}
+        className="absolute bottom-20 right-10 w-96 h-96 rounded-full bg-gradient-to-br from-muted/15 to-transparent blur-3xl"
+      />
+      <motion.div
+        style={{ y: y1 }}
+        className="absolute top-1/2 left-1/4 w-64 h-64 rounded-full bg-gradient-radial opacity-30 blur-2xl"
+      />
 
       <div className="container mx-auto px-6 relative z-10">
         {/* Section Header */}
@@ -123,59 +137,99 @@ const Services = () => {
         </motion.div>
 
         {/* Bento Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 max-w-6xl mx-auto">
-          {/* Large card - Digital Marketing */}
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 max-w-6xl mx-auto">
+          {/* Row 1 - Digital Marketing (large) */}
           <ServiceCard
             icon={services[0].icon}
             title={services[0].title}
-            description={services[0].description}
-            className="md:col-span-2 lg:col-span-2 min-h-[180px]"
+            className="col-span-2 min-h-[140px]"
             index={0}
           />
-
-          {/* Regular card - Graphic Design */}
           <ServiceCard
             icon={services[1].icon}
             title={services[1].title}
-            description={services[1].description}
-            className="min-h-[180px]"
+            className="min-h-[140px]"
             index={1}
           />
-
-          {/* Regular card - Influencer Marketing */}
           <ServiceCard
             icon={services[2].icon}
             title={services[2].title}
-            description={services[2].description}
-            className="min-h-[180px]"
+            className="min-h-[140px]"
             index={2}
           />
 
-          {/* Large card - Web Development */}
+          {/* Row 2 */}
           <ServiceCard
             icon={services[3].icon}
             title={services[3].title}
-            description={services[3].description}
-            className="md:col-span-2 lg:col-span-2 min-h-[180px]"
+            className="min-h-[140px]"
             index={3}
           />
-
-          {/* Large card - Video Production */}
           <ServiceCard
             icon={services[4].icon}
             title={services[4].title}
-            description={services[4].description}
-            className="md:col-span-2 lg:col-span-2 min-h-[180px]"
+            className="col-span-2 min-h-[140px]"
             index={4}
           />
-
-          {/* Regular card - Social Media */}
           <ServiceCard
             icon={services[5].icon}
             title={services[5].title}
-            description={services[5].description}
-            className="min-h-[180px]"
+            className="min-h-[140px]"
             index={5}
+          />
+
+          {/* Row 3 */}
+          <ServiceCard
+            icon={services[6].icon}
+            title={services[6].title}
+            className="min-h-[140px]"
+            index={6}
+          />
+          <ServiceCard
+            icon={services[7].icon}
+            title={services[7].title}
+            className="col-span-2 min-h-[140px]"
+            index={7}
+          />
+          <ServiceCard
+            icon={services[8].icon}
+            title={services[8].title}
+            className="min-h-[140px]"
+            index={8}
+          />
+
+          {/* Row 4 */}
+          <ServiceCard
+            icon={services[9].icon}
+            title={services[9].title}
+            className="col-span-2 min-h-[140px]"
+            index={9}
+          />
+          <ServiceCard
+            icon={services[10].icon}
+            title={services[10].title}
+            className="col-span-2 min-h-[140px]"
+            index={10}
+          />
+
+          {/* Row 5 */}
+          <ServiceCard
+            icon={services[11].icon}
+            title={services[11].title}
+            className="col-span-2 min-h-[140px]"
+            index={11}
+          />
+          <ServiceCard
+            icon={services[12].icon}
+            title={services[12].title}
+            className="min-h-[140px]"
+            index={12}
+          />
+          <ServiceCard
+            icon={services[13].icon}
+            title={services[13].title}
+            className="min-h-[140px]"
+            index={13}
           />
         </div>
       </div>
