@@ -1,4 +1,5 @@
 import { Linkedin, Twitter, Instagram } from "lucide-react";
+import { Link } from "react-router-dom";
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -14,20 +15,20 @@ const Footer = () => {
       <div className="container mx-auto px-6">
         <div className="flex flex-col md:flex-row items-center justify-between gap-6">
           {/* Logo */}
-          <a href="/" className="flex items-center gap-2">
+          <Link to="/" className="flex items-center gap-2">
             <div className="flex items-center gap-1">
               <div className="w-2 h-2 bg-foreground rounded-sm" />
               <div className="w-2 h-2 bg-foreground rounded-sm" />
             </div>
             <span className="text-lg font-display font-semibold text-foreground">EpiqU</span>
             <span className="text-xs text-muted-foreground">Digital services</span>
-          </a>
+          </Link>
 
           {/* Links */}
           <div className="flex items-center gap-8">
-            <a href="#services" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+            <Link to="/projects" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
               Projects
-            </a>
+            </Link>
             <a href="#contact" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
               Contact Us
             </a>
