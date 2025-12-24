@@ -1,113 +1,110 @@
-import { 
-  Megaphone, 
-  Users, 
-  Palette, 
-  Globe, 
-  Video, 
-  Share2, 
-  Target, 
-  FileText, 
+import {
+  Megaphone,
+  Users,
+  Palette,
+  Globe,
+  Video,
+  Share2,
+  Target,
+  FileText,
   MessageSquare,
-  Layers
+  Sparkles,
+  ArrowUpRight,
 } from "lucide-react";
 
 const services = [
   {
     icon: Megaphone,
     title: "Digital Marketing",
-    description: "Strategic campaigns that amplify your reach and drive measurable growth.",
-    number: "01"
+    description: "Data-driven strategies that amplify your reach and convert audiences.",
   },
   {
     icon: Users,
     title: "Influencer Marketing",
-    description: "Connect with voices that matter and resonate with your audience.",
-    number: "02"
+    description: "Connect with authentic voices that resonate with your target market.",
   },
   {
     icon: Palette,
     title: "Branding & Identity",
-    description: "Create identities that leave lasting impressions in the market.",
-    number: "03"
+    description: "Craft memorable brand experiences that stand out in crowded markets.",
   },
   {
     icon: Globe,
     title: "Web Development",
-    description: "High-performance websites built to convert visitors into customers.",
-    number: "04"
+    description: "Beautiful, fast, and functional websites that drive results.",
   },
   {
     icon: Video,
     title: "Video Production",
-    description: "Compelling video content from concept to final cut.",
-    number: "05"
+    description: "Compelling visual content that tells your story and engages viewers.",
   },
   {
     icon: Share2,
     title: "Social Media",
-    description: "Build communities and maintain a powerful online presence.",
-    number: "06"
+    description: "Strategic presence management that builds community and engagement.",
   },
+];
+
+const additionalServices = [
+  { icon: Target, label: "Paid Advertising" },
+  { icon: FileText, label: "Resume Services" },
+  { icon: MessageSquare, label: "Consultations" },
+  { icon: Sparkles, label: "Custom Solutions" },
 ];
 
 const Services = () => {
   return (
-    <section id="services" className="py-32 px-4 relative overflow-hidden noise-overlay">
-      {/* Background effects */}
-      <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-primary/30 to-transparent" />
-      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-card/50 to-transparent" />
-      
-      <div className="container max-w-6xl mx-auto relative z-10">
-        {/* Section header */}
-        <div className="text-center mb-20">
-          <span className="inline-block px-4 py-2 rounded-full bg-primary/10 border border-primary/20 text-sm font-body text-primary uppercase tracking-widest mb-6">
-            Key Features
+    <section id="services" className="relative py-24 md:py-32 overflow-hidden">
+      {/* Background */}
+      <div className="absolute inset-0 bg-gradient-subtle" />
+      <div className="absolute inset-0 dot-pattern opacity-30" />
+
+      <div className="container mx-auto px-6 relative z-10">
+        {/* Section Header */}
+        <div className="max-w-2xl mx-auto text-center mb-16">
+          <span className="inline-block px-4 py-1.5 rounded-full bg-secondary text-secondary-foreground text-sm font-medium mb-4">
+            Our Services
           </span>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-display font-bold mb-6">
-            Our <span className="italic">AI Solutions</span>
+          <h2 className="text-4xl md:text-5xl font-display font-medium text-foreground tracking-tight mb-4">
+            Everything you need to grow
           </h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto font-body">
-            Driving smarter business with advanced digital services tailored to your unique needs.
+          <p className="text-lg text-muted-foreground">
+            Comprehensive digital solutions designed to elevate your brand and accelerate your business growth.
           </p>
         </div>
 
-        {/* Services grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          {services.map((service, index) => (
+        {/* Services Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 max-w-5xl mx-auto">
+          {services.map((service) => (
             <div
               key={service.title}
-              className="group p-6 rounded-2xl glass-card hover:border-primary/30 transition-all duration-500 hover:-translate-y-1"
+              className="group glass-card rounded-xl p-6 hover:shadow-soft transition-all duration-300 cursor-pointer"
             >
-              <div className="flex items-start justify-between mb-6">
-                <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
-                  <service.icon className="w-6 h-6 text-primary" />
+              <div className="flex items-start justify-between mb-4">
+                <div className="w-10 h-10 rounded-lg bg-secondary flex items-center justify-center">
+                  <service.icon className="w-5 h-5 text-foreground" />
                 </div>
-                <span className="text-sm font-display text-muted-foreground/50">{service.number}</span>
+                <ArrowUpRight className="w-4 h-4 text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity" />
               </div>
-              <h3 className="text-xl font-display font-semibold mb-3 group-hover:text-primary transition-colors">
+              <h3 className="text-base font-display font-medium text-foreground mb-2">
                 {service.title}
               </h3>
-              <p className="text-muted-foreground font-body text-sm leading-relaxed">
+              <p className="text-sm text-muted-foreground leading-relaxed">
                 {service.description}
               </p>
             </div>
           ))}
         </div>
 
-        {/* Additional services row */}
+        {/* Additional Services */}
         <div className="mt-12 flex flex-wrap justify-center gap-3">
-          {[
-            { icon: Target, label: "Paid Advertising" },
-            { icon: FileText, label: "Resume Services" },
-            { icon: MessageSquare, label: "Consultations" },
-            { icon: Layers, label: "Custom Solutions" },
-          ].map((item) => (
+          {additionalServices.map((item) => (
             <div
               key={item.label}
-              className="flex items-center gap-2 px-5 py-3 rounded-full bg-secondary/50 border border-border/50 hover:border-primary/30 transition-all cursor-default"
+              className="flex items-center gap-2 px-4 py-2 rounded-full bg-secondary/50 border border-border/50 hover:bg-secondary transition-colors cursor-default"
             >
-              <item.icon className="w-4 h-4 text-primary" />
-              <span className="text-sm font-body text-foreground">{item.label}</span>
+              <item.icon className="w-4 h-4 text-muted-foreground" />
+              <span className="text-sm text-foreground">{item.label}</span>
             </div>
           ))}
         </div>
