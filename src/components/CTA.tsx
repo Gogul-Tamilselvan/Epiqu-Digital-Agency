@@ -1,43 +1,43 @@
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Sparkles } from "lucide-react";
+import { ArrowRight, Mail } from "lucide-react";
 
 const CTA = () => {
   return (
-    <section id="contact" className="py-32 px-4 relative overflow-hidden noise-overlay">
-      {/* Background gradient */}
-      <div className="absolute inset-0 bg-gradient-glow" />
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-gradient-radial-teal opacity-40" />
-      <div className="absolute inset-0 grid-pattern opacity-20" />
-      
-      <div className="container max-w-4xl mx-auto relative z-10">
-        <div className="text-center p-12 sm:p-16 rounded-3xl glass-card border-glow">
-          <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-primary/10 mb-8">
-            <Sparkles className="w-8 h-8 text-primary" />
-          </div>
-          
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-display font-bold mb-6">
-            Ready to Transform Your
-            <br />
-            <span className="text-gradient-teal">Business with AI?</span>
-          </h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto font-body mb-10 leading-relaxed">
-            Unlock the power of AI for your business with tailored strategies, automation, 
-            and LLM-powered solutions. Let's build something extraordinary together.
-          </p>
-          
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Button variant="teal" size="xl" className="group animate-pulse-glow">
-              Book a Free AI Strategy Call
-              <ArrowRight className="w-5 h-5 transition-transform group-hover:translate-x-1" />
-            </Button>
-            <Button variant="glass" size="xl">
-              Explore Capabilities
-            </Button>
-          </div>
+    <section id="contact" className="relative py-24 md:py-32 overflow-hidden">
+      {/* Background */}
+      <div className="absolute inset-0 bg-gradient-subtle" />
+      <div className="absolute inset-0 dot-pattern opacity-20" />
 
-          <p className="mt-8 text-sm text-muted-foreground font-body">
-            Trusted by 8500+ Companies across 40 countries
-          </p>
+      <div className="container mx-auto px-6 relative z-10">
+        <div className="max-w-4xl mx-auto">
+          <div className="glass-card rounded-3xl p-12 md:p-16 text-center shadow-soft">
+            {/* Icon */}
+            <div className="w-16 h-16 rounded-2xl bg-foreground mx-auto mb-8 flex items-center justify-center">
+              <Mail className="w-8 h-8 text-background" />
+            </div>
+
+            <h2 className="text-4xl md:text-5xl font-display font-medium text-foreground tracking-tight mb-4">
+              Ready to transform your digital presence?
+            </h2>
+            <p className="text-lg text-muted-foreground max-w-2xl mx-auto mb-10">
+              Let's discuss how we can help you achieve your goals. Book a free consultation and discover what's possible.
+            </p>
+
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+              <Button variant="default" size="xl">
+                Book a Consultation
+                <ArrowRight className="w-5 h-5" />
+              </Button>
+              <Button variant="outline" size="xl">
+                View Our Work
+              </Button>
+            </div>
+
+            {/* Trust line */}
+            <p className="mt-8 text-sm text-muted-foreground">
+              No commitment required • Free 30-minute call • Response within 24 hours
+            </p>
+          </div>
         </div>
       </div>
     </section>

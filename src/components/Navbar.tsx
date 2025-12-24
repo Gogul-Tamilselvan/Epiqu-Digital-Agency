@@ -15,33 +15,39 @@ const Navbar = () => {
   }, []);
 
   const navLinks = [
-    { label: "About us", href: "#about" },
-    { label: "Services", href: "#services" },
-    { label: "Process", href: "#process" },
-    { label: "Contact", href: "#contact" },
+    { label: "Features", href: "#services" },
+    { label: "Solution", href: "#process" },
+    { label: "Pricing", href: "#about" },
+    { label: "About", href: "#contact" },
   ];
 
   return (
     <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         isScrolled
-          ? "bg-background/60 backdrop-blur-xl border-b border-border/30 py-4"
-          : "bg-transparent py-6"
+          ? "py-3 glass-card"
+          : "py-5 bg-transparent"
       }`}
     >
-      <div className="container max-w-6xl mx-auto px-4 flex items-center justify-between">
+      <div className="container max-w-6xl mx-auto px-6 flex items-center justify-between">
         {/* Logo */}
-        <a href="#" className="text-2xl font-display font-bold">
-          <span className="text-gradient-teal">EpiqU</span>
+        <a href="#" className="flex items-center gap-2">
+          <div className="flex items-center gap-1">
+            <div className="w-2 h-2 bg-foreground rounded-sm" />
+            <div className="w-2 h-2 bg-foreground rounded-sm" />
+          </div>
+          <span className="text-xl font-display font-semibold text-foreground tracking-tight">
+            EpiqU
+          </span>
         </a>
 
         {/* Desktop Nav */}
-        <div className="hidden md:flex items-center gap-1">
+        <div className="hidden md:flex items-center gap-8">
           {navLinks.map((link) => (
             <a
               key={link.label}
               href={link.href}
-              className="px-4 py-2 text-sm font-body text-muted-foreground hover:text-foreground transition-colors rounded-full hover:bg-secondary/50"
+              className="text-sm text-muted-foreground hover:text-foreground transition-colors"
             >
               {link.label}
             </a>
@@ -49,39 +55,43 @@ const Navbar = () => {
         </div>
 
         {/* CTA */}
-        <div className="hidden md:block">
-          <Button variant="outline" size="default">
-            Sign in
+        <div className="hidden md:flex items-center gap-3">
+          <Button variant="ghost" size="sm" className="text-muted-foreground">
+            Login
+          </Button>
+          <Button variant="default" size="sm">
+            Sign Up
           </Button>
         </div>
 
         {/* Mobile Menu Button */}
         <button
-          className="md:hidden p-2 text-foreground"
+          className="md:hidden p-2 text-foreground hover:bg-accent rounded-lg transition-colors"
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
           aria-label="Toggle menu"
         >
-          {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+          {isMobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
         </button>
       </div>
 
       {/* Mobile Menu */}
       {isMobileMenuOpen && (
-        <div className="md:hidden absolute top-full left-0 right-0 bg-background/95 backdrop-blur-xl border-b border-border/30 py-6 px-4">
-          <div className="flex flex-col gap-2">
+        <div className="md:hidden absolute top-full left-0 right-0 glass-card border-t border-border/50 animate-fade-in">
+          <div className="container mx-auto px-6 py-6 flex flex-col gap-2">
             {navLinks.map((link) => (
               <a
                 key={link.label}
                 href={link.href}
-                className="text-lg font-body text-muted-foreground hover:text-foreground transition-colors py-3 px-4 rounded-lg hover:bg-secondary/50"
+                className="text-base text-muted-foreground hover:text-foreground py-3 transition-colors"
                 onClick={() => setIsMobileMenuOpen(false)}
               >
                 {link.label}
               </a>
             ))}
-            <Button variant="teal" size="lg" className="mt-4">
-              Sign in
-            </Button>
+            <div className="flex flex-col gap-3 pt-4 border-t border-border/50">
+              <Button variant="ghost">Login</Button>
+              <Button variant="default">Sign Up</Button>
+            </div>
           </div>
         </div>
       )}

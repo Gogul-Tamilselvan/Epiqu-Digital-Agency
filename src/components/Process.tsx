@@ -1,81 +1,76 @@
-import { MessageCircle, Lightbulb, Rocket, CheckCircle } from "lucide-react";
+import { Search, Lightbulb, Rocket } from "lucide-react";
 
 const steps = [
   {
     number: "01",
-    icon: MessageCircle,
+    icon: Search,
     title: "Discovery",
-    description: "We start by understanding your vision, goals, and challenges. Every great partnership begins with listening."
+    description:
+      "We start by understanding your business, goals, audience, and competitive landscape to identify the right opportunities.",
   },
   {
     number: "02",
     icon: Lightbulb,
     title: "Strategy",
-    description: "We craft a tailored roadmap combining creativity and data-driven insights to achieve your objectives."
+    description:
+      "We develop a customized roadmap combining creative solutions with data-driven insights tailored to your objectives.",
   },
   {
     number: "03",
     icon: Rocket,
     title: "Execution",
-    description: "We bring the strategy to life with precision, keeping you informed at every step of the journey."
+    description:
+      "We bring the strategy to life with precision, continuously optimizing for maximum impact and measurable results.",
   },
-  {
-    number: "04",
-    icon: CheckCircle,
-    title: "Results",
-    description: "We deliver measurable outcomes and continue to optimize for long-term success."
-  }
 ];
 
 const Process = () => {
   return (
-    <section id="process" className="py-32 px-4 relative noise-overlay">
-      {/* Background glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-gradient-radial-teal opacity-30" />
-      
-      <div className="container max-w-6xl mx-auto relative z-10">
-        {/* Section header */}
-        <div className="text-center mb-20">
-          <span className="inline-block px-4 py-2 rounded-full bg-primary/10 border border-primary/20 text-sm font-body text-primary uppercase tracking-widest mb-6">
-            Case Study
+    <section id="process" className="relative py-24 md:py-32 overflow-hidden bg-foreground">
+      {/* Background */}
+      <div className="absolute inset-0 opacity-5">
+        <div className="absolute inset-0 grid-pattern" />
+      </div>
+
+      <div className="container mx-auto px-6 relative z-10">
+        {/* Section Header */}
+        <div className="max-w-2xl mx-auto text-center mb-16">
+          <span className="inline-block px-4 py-1.5 rounded-full bg-white/10 text-white/70 text-sm font-medium mb-4">
+            Our Process
           </span>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-display font-bold mb-6">
-            How We <span className="italic">Help?</span>
+          <h2 className="text-4xl md:text-5xl font-display font-medium text-white tracking-tight mb-4">
+            How we work
           </h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto font-body">
-            End-to-end AI capabilities built for scale, quality, and performance.
+          <p className="text-lg text-white/60">
+            A proven methodology that transforms ideas into impactful digital experiences.
           </p>
         </div>
 
-        {/* Process steps */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+        {/* Process Steps */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
           {steps.map((step, index) => (
-            <div 
-              key={step.number} 
-              className="relative group"
+            <div
+              key={step.title}
+              className="glass-card-dark rounded-2xl p-8 relative group hover:bg-white/10 transition-all duration-300"
             >
+              {/* Step Number */}
+              <span className="absolute top-6 right-6 text-6xl font-display font-bold text-white/5 group-hover:text-white/10 transition-colors">
+                {step.number}
+              </span>
+
+              {/* Icon */}
+              <div className="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center mb-6">
+                <step.icon className="w-6 h-6 text-white" />
+              </div>
+
+              {/* Content */}
+              <h3 className="text-xl font-display font-medium text-white mb-3">{step.title}</h3>
+              <p className="text-white/60 leading-relaxed">{step.description}</p>
+
               {/* Connector line */}
               {index < steps.length - 1 && (
-                <div className="hidden lg:block absolute top-12 left-1/2 w-full h-px bg-gradient-to-r from-border to-transparent z-0" />
+                <div className="hidden md:block absolute top-1/2 -right-3 w-6 h-px bg-white/20" />
               )}
-              
-              <div className="relative p-6 rounded-2xl glass-card hover:border-primary/30 transition-all duration-500 group-hover:-translate-y-1">
-                <div className="flex items-center justify-between mb-6">
-                  <div className="w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center group-hover:bg-primary group-hover:text-primary-foreground transition-all">
-                    <step.icon className="w-6 h-6 text-primary group-hover:text-primary-foreground transition-colors" />
-                  </div>
-                  <span className="text-3xl font-display font-bold text-primary/20 group-hover:text-primary/40 transition-colors">
-                    {step.number}
-                  </span>
-                </div>
-                
-                <h3 className="text-xl font-display font-semibold mb-3">
-                  {step.title}
-                </h3>
-                <p className="text-muted-foreground font-body text-sm leading-relaxed">
-                  {step.description}
-                </p>
-              </div>
             </div>
           ))}
         </div>
