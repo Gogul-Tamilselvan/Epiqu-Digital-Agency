@@ -25,8 +25,8 @@ const Index = () => {
         <main>
           <Hero />
           <ScrollingServices />
-          <Services />
           <TrustedBy />
+          <Services />
           <WhyEpiqU />
           <Consultation />
         </main>
