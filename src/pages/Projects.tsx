@@ -1,7 +1,9 @@
 import { Helmet } from "react-helmet-async";
 import { ArrowUpRight } from "lucide-react";
+import { Link } from "react-router-dom";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import { Button } from "@/components/ui/button";
 
 // Import photos
 import digitalMarketingPhoto from "@/assets/services/digital-marketing-photo.jpg";
@@ -121,9 +123,14 @@ const Projects = () => {
               <h1 className="text-4xl md:text-5xl lg:text-6xl font-display font-medium text-foreground tracking-tight mb-4">
                 Our Projects
               </h1>
-              <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+              <p className="text-lg text-muted-foreground max-w-2xl mx-auto mb-8">
                 A showcase of our work across various industries and digital channels.
               </p>
+              <Link to="/#contact">
+                <Button size="lg" className="rounded-full px-8">
+                  Contact Us
+                </Button>
+              </Link>
             </div>
 
             {/* Projects Grid */}
