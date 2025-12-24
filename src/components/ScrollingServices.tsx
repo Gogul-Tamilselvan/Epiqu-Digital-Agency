@@ -16,7 +16,7 @@ const ScrollingServices = () => {
     <section className="relative py-8 overflow-hidden">
       {/* First diagonal strip - scrolling left */}
       <div className="relative -rotate-2 mb-4">
-        <div className="bg-primary py-4 overflow-hidden">
+        <div className="bg-primary py-4 overflow-hidden shadow-gold">
           <div className="animate-scroll-left flex whitespace-nowrap">
             {[...services, ...services, ...services, ...services].map((service, index) => (
               <div key={index} className="flex items-center gap-4 px-6">
@@ -32,7 +32,7 @@ const ScrollingServices = () => {
 
       {/* Second diagonal strip - scrolling right */}
       <div className="relative rotate-2 -mt-2">
-        <div className="bg-primary py-4 overflow-hidden">
+        <div className="bg-primary py-4 overflow-hidden shadow-gold">
           <div className="animate-scroll-right flex whitespace-nowrap">
             {[...services, ...services, ...services, ...services].map((service, index) => (
               <div key={index} className="flex items-center gap-4 px-6">
