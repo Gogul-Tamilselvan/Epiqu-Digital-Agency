@@ -1,46 +1,39 @@
 import { Button } from "@/components/ui/button";
-import { ArrowRight, ArrowUpRight, TrendingUp, TrendingDown, Eye, MousePointerClick, Users, Play, Heart, MessageCircle, Sparkles } from "lucide-react";
+import { ArrowRight, ArrowUpRight, TrendingUp, Eye, MousePointerClick, Users, Play, Heart, MessageCircle } from "lucide-react";
 
 const Hero = () => {
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20 pb-16">
       {/* Background Effects */}
       <div className="absolute inset-0 bg-gradient-subtle" />
-      <div className="absolute inset-0 bg-gradient-radial" />
       
-      {/* Golden glow effects */}
-      <div className="absolute top-1/4 right-1/4 w-[600px] h-[600px] rounded-full bg-gradient-to-br from-primary/10 to-transparent blur-3xl opacity-40 animate-pulse-soft" />
-      <div className="absolute bottom-1/3 left-1/4 w-[400px] h-[400px] rounded-full bg-gradient-to-br from-primary/5 to-transparent blur-3xl opacity-30 animate-pulse-soft delay-200" />
-      
-      {/* Decorative curved lines */}
-      <svg className="absolute top-1/3 right-0 w-1/2 h-auto opacity-20" viewBox="0 0 500 300" fill="none">
-        <path d="M0,150 Q125,50 250,150 T500,150" stroke="hsl(45 60% 40%)" strokeWidth="0.5" fill="none" />
-        <path d="M0,180 Q125,80 250,180 T500,180" stroke="hsl(45 60% 40%)" strokeWidth="0.3" fill="none" />
-      </svg>
+      {/* Subtle glow effects */}
+      <div className="absolute top-1/4 right-1/4 w-[600px] h-[600px] rounded-full bg-gradient-to-br from-muted/20 to-transparent blur-3xl opacity-40 animate-pulse-soft" />
+      <div className="absolute bottom-1/3 left-1/4 w-[400px] h-[400px] rounded-full bg-gradient-to-br from-muted/10 to-transparent blur-3xl opacity-30 animate-pulse-soft" />
 
       <div className="container mx-auto px-6 relative z-10">
         <div className="max-w-4xl mx-auto text-center">
           {/* Announcement Badge */}
-          <div className="animate-fade-up inline-flex items-center gap-2 glass-card px-5 py-2.5 rounded-full mb-8 border-primary/20">
+          <div className="animate-fade-up inline-flex items-center gap-2 glass-card px-5 py-2.5 rounded-full mb-8 border-border/30">
             <span className="text-sm text-muted-foreground">Gateway to the Future of Marketing</span>
-            <ArrowRight className="w-4 h-4 text-primary" />
+            <ArrowRight className="w-4 h-4 text-foreground" />
           </div>
 
           {/* Headline */}
-          <h1 className="animate-fade-up delay-100 text-5xl md:text-6xl lg:text-7xl font-display font-medium leading-[1.1] tracking-tight mb-6">
-            <span className="text-gradient">Digital Marketing</span>
+          <h1 className="animate-fade-up text-5xl md:text-6xl lg:text-7xl font-display font-medium leading-[1.1] tracking-tight mb-6">
+            <span className="text-foreground">Digital Marketing</span>
             <br />
-            <span className="text-gradient-gold">Sailing the World of Ads</span>
+            <span className="text-foreground">Sailing the World of Ads</span>
           </h1>
 
           {/* Subheadline */}
-          <p className="animate-fade-up delay-200 text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-10 leading-relaxed">
+          <p className="animate-fade-up text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-10 leading-relaxed">
             Explore cutting-edge solutions in Meta Ads, Google Ads, and performance marketing.
           </p>
 
           {/* Get Started CTA with Trust Badge */}
-          <div className="animate-fade-up delay-300 flex flex-col sm:flex-row items-center justify-center gap-6">
-            <Button size="lg" className="min-w-[180px] gap-2 rounded-full bg-[hsl(240_80%_60%)] hover:bg-[hsl(240_80%_50%)] text-white shadow-lg">
+          <div className="animate-fade-up flex flex-col sm:flex-row items-center justify-center gap-6">
+            <Button size="lg" className="min-w-[180px] gap-2 rounded-full">
               Get Started
               <ArrowUpRight className="w-4 h-4" />
             </Button>
@@ -67,7 +60,7 @@ const Hero = () => {
               <div className="flex flex-col">
                 <div className="flex items-center gap-1">
                   {[...Array(5)].map((_, i) => (
-                    <svg key={i} className="w-4 h-4 text-primary fill-primary" viewBox="0 0 20 20">
+                    <svg key={i} className="w-4 h-4 text-amber-400 fill-amber-400" viewBox="0 0 20 20">
                       <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
                     </svg>
                   ))}
@@ -79,24 +72,24 @@ const Hero = () => {
         </div>
 
         {/* Dashboard Preview */}
-        <div className="animate-fade-up delay-500 mt-16 max-w-6xl mx-auto">
-          <div className="glass-card rounded-2xl p-3 shadow-soft shadow-gold">
-            <div className="bg-card/80 rounded-xl overflow-hidden">
+        <div className="animate-fade-up mt-16 max-w-6xl mx-auto">
+          <div className="glass-card rounded-2xl p-3 shadow-soft">
+            <div className="bg-card rounded-xl overflow-hidden">
               {/* Dashboard Layout */}
               <div className="flex">
                 {/* Sidebar */}
                 <div className="hidden lg:flex flex-col w-52 border-r border-border/50 p-4">
                   <div className="flex items-center gap-2 mb-8">
                     <div className="flex items-center gap-1">
-                      <div className="w-2 h-2 bg-primary rounded-sm" />
-                      <div className="w-2 h-2 bg-primary rounded-sm" />
+                      <div className="w-2 h-2 bg-foreground rounded-sm" />
+                      <div className="w-2 h-2 bg-foreground rounded-sm" />
                     </div>
                     <span className="font-display font-semibold text-foreground">EpiqU</span>
                   </div>
                   
                   <div className="space-y-1">
                     <div className="text-sm text-muted-foreground py-2 px-3">Profile</div>
-                    <div className="text-sm text-foreground py-2 px-3 bg-primary/20 rounded-lg border border-primary/30 flex items-center gap-2">
+                    <div className="text-sm text-foreground py-2 px-3 bg-secondary rounded-lg border border-border/30 flex items-center gap-2">
                       Dashboard
                       <ArrowRight className="w-3 h-3 ml-auto" />
                     </div>
@@ -111,7 +104,7 @@ const Hero = () => {
                   <div className="flex items-center justify-between mb-6">
                     <h3 className="font-display font-semibold text-lg text-foreground">Dashboard</h3>
                     <div className="flex items-center gap-2">
-                      <div className="w-8 h-8 rounded-full bg-gradient-to-br from-primary to-gold-dark flex items-center justify-center text-xs font-medium text-primary-foreground">
+                      <div className="w-8 h-8 rounded-full bg-gradient-to-br from-muted to-secondary flex items-center justify-center text-xs font-medium text-foreground">
                         AA
                       </div>
                       <span className="text-sm text-foreground hidden sm:block">Admin User</span>
@@ -186,7 +179,7 @@ const Hero = () => {
                     <div className="glass-card-dark rounded-xl p-4">
                       <div className="flex items-center justify-between mb-4">
                         <div className="text-sm font-medium text-foreground">Social Engagement</div>
-                        <span className="text-xs text-primary">View all</span>
+                        <span className="text-xs text-muted-foreground hover:text-foreground cursor-pointer">View all</span>
                       </div>
                       <div className="space-y-3">
                         <div className="flex items-center justify-between p-2 rounded-lg bg-muted/20">
@@ -250,7 +243,7 @@ const Hero = () => {
                     <div className="glass-card-dark rounded-xl p-4">
                       <div className="flex items-center justify-between mb-4">
                         <div className="text-sm font-medium text-foreground">Ad Performance</div>
-                        <span className="text-xs text-primary">View all</span>
+                        <span className="text-xs text-muted-foreground hover:text-foreground cursor-pointer">View all</span>
                       </div>
                       <div className="space-y-3">
                         <div className="flex items-center justify-between">
@@ -267,8 +260,8 @@ const Hero = () => {
                         </div>
                         <div className="flex items-center justify-between">
                           <div className="flex items-center gap-3">
-                            <div className="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center">
-                              <span className="text-xs font-medium text-primary">G</span>
+                            <div className="w-8 h-8 rounded-full bg-emerald-500/20 flex items-center justify-center">
+                              <span className="text-xs font-medium text-emerald-400">G</span>
                             </div>
                             <div>
                               <div className="text-xs font-medium text-foreground">Google Ads</div>
@@ -287,19 +280,7 @@ const Hero = () => {
                               <div className="text-xs text-muted-foreground">ROI: 198%</div>
                             </div>
                           </div>
-                          <span className="text-xs text-foreground">$5,420.00</span>
-                        </div>
-                        <div className="flex items-center justify-between">
-                          <div className="flex items-center gap-3">
-                            <div className="w-8 h-8 rounded-full bg-purple-500/20 flex items-center justify-center">
-                              <span className="text-xs font-medium text-purple-400">L</span>
-                            </div>
-                            <div>
-                              <div className="text-xs font-medium text-foreground">LinkedIn Ads</div>
-                              <div className="text-xs text-muted-foreground">ROI: 156%</div>
-                            </div>
-                          </div>
-                          <span className="text-xs text-foreground">$3,200.00</span>
+                          <span className="text-xs text-foreground">$4,567.89</span>
                         </div>
                       </div>
                     </div>
