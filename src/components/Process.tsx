@@ -1,3 +1,4 @@
+import { motion } from "framer-motion";
 import { Search, Lightbulb, Rocket } from "lucide-react";
 
 const steps = [
@@ -31,10 +32,17 @@ const Process = () => {
       <div className="absolute inset-0 opacity-5">
         <div className="absolute inset-0 grid-pattern" />
       </div>
+      <div className="absolute inset-0 noise-overlay opacity-50" />
 
       <div className="container mx-auto px-6 relative z-10">
         {/* Section Header */}
-        <div className="max-w-2xl mx-auto text-center mb-16">
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="max-w-2xl mx-auto text-center mb-16"
+        >
           <span className="inline-block px-4 py-1.5 rounded-full bg-white/10 text-white/70 text-sm font-medium mb-4">
             Our Process
           </span>
@@ -44,13 +52,17 @@ const Process = () => {
           <p className="text-lg text-white/60">
             A proven methodology that transforms ideas into impactful digital experiences.
           </p>
-        </div>
+        </motion.div>
 
         {/* Process Steps */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
           {steps.map((step, index) => (
-            <div
+            <motion.div
               key={step.title}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: index * 0.15 }}
               className="glass-card-dark rounded-2xl p-8 relative group hover:bg-white/10 transition-all duration-300"
             >
               {/* Step Number */}
@@ -71,7 +83,7 @@ const Process = () => {
               {index < steps.length - 1 && (
                 <div className="hidden md:block absolute top-1/2 -right-3 w-6 h-px bg-white/20" />
               )}
-            </div>
+            </motion.div>
           ))}
         </div>
       </div>
