@@ -1,77 +1,38 @@
-import { motion, useScroll, useTransform } from "framer-motion";
-import { useRef } from "react";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, ArrowUpRight, TrendingUp, Users, Play, Heart, MessageCircle } from "lucide-react";
 
 const Hero = () => {
-  const sectionRef = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start start", "end start"]
-  });
-
-  const y1 = useTransform(scrollYProgress, [0, 1], [0, 200]);
-  const y2 = useTransform(scrollYProgress, [0, 1], [0, 150]);
-  const opacity = useTransform(scrollYProgress, [0, 0.5], [1, 0]);
-
   return (
-    <section ref={sectionRef} className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20 pb-16">
+    <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20 pb-16">
       {/* Background Effects */}
       <div className="absolute inset-0 bg-gradient-subtle" />
-      <div className="absolute inset-0 noise-overlay" />
       
-      {/* Parallax glow effects */}
-      <motion.div
-        style={{ y: y1, opacity }}
-        className="absolute top-1/4 right-1/4 w-[600px] h-[600px] rounded-full bg-gradient-to-br from-muted/20 to-transparent blur-3xl"
-      />
-      <motion.div
-        style={{ y: y2, opacity }}
-        className="absolute bottom-1/3 left-1/4 w-[400px] h-[400px] rounded-full bg-gradient-to-br from-muted/10 to-transparent blur-3xl"
-      />
+      {/* Static glow effects */}
+      <div className="absolute top-1/4 right-1/4 w-[600px] h-[600px] rounded-full bg-gradient-to-br from-muted/20 to-transparent blur-3xl" />
+      <div className="absolute bottom-1/3 left-1/4 w-[400px] h-[400px] rounded-full bg-gradient-to-br from-muted/10 to-transparent blur-3xl" />
 
       <div className="container mx-auto px-6 relative z-10">
         <div className="max-w-4xl mx-auto text-center">
           {/* Announcement Badge */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="inline-flex items-center gap-2 glass-card px-5 py-2.5 rounded-full mb-8 border-border/30"
-          >
+          <div className="inline-flex items-center gap-2 glass-card px-5 py-2.5 rounded-full mb-8 border-border/30 animate-fade-up">
             <span className="text-sm text-muted-foreground">Gateway to the Future of Marketing</span>
             <ArrowRight className="w-4 h-4 text-foreground" />
-          </motion.div>
+          </div>
 
           {/* Headline */}
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-            className="text-5xl md:text-6xl lg:text-7xl font-display font-medium leading-[1.1] tracking-tight mb-6"
-          >
+          <h1 className="text-5xl md:text-6xl lg:text-7xl font-display font-medium leading-[1.1] tracking-tight mb-6 animate-fade-up delay-100">
             <span className="text-foreground">Digital Marketing</span>
             <br />
             <span className="text-foreground">Sailing the World of Ads</span>
-          </motion.h1>
+          </h1>
 
           {/* Subheadline */}
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-            className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-10 leading-relaxed"
-          >
+          <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-10 leading-relaxed animate-fade-up delay-200">
             Explore cutting-edge solutions in Meta Ads, Google Ads, and performance marketing.
-          </motion.p>
+          </p>
 
           {/* Get Started CTA with Trust Badge */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.3 }}
-            className="flex flex-col sm:flex-row items-center justify-center gap-6"
-          >
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-6 animate-fade-up delay-300">
             <Button size="lg" className="min-w-[180px] gap-2 rounded-full">
               Get Started
               <ArrowUpRight className="w-4 h-4" />
@@ -107,20 +68,13 @@ const Hero = () => {
                 <span className="text-sm text-muted-foreground">Trusted by 1000+ clients</span>
               </div>
             </div>
-          </motion.div>
+          </div>
         </div>
 
         {/* Dashboard Preview */}
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.4 }}
-          style={{ y: useTransform(scrollYProgress, [0, 1], [0, 50]) }}
-          className="mt-16 max-w-6xl mx-auto"
-        >
+        <div className="mt-16 max-w-6xl mx-auto animate-fade-up delay-400">
           <div className="glass-card rounded-2xl p-3 shadow-soft">
             <div className="bg-card rounded-xl overflow-hidden">
-              {/* Dashboard Layout */}
               <div className="flex">
                 {/* Sidebar */}
                 <div className="hidden lg:flex flex-col w-52 border-r border-border/50 p-4">
@@ -158,7 +112,6 @@ const Hero = () => {
 
                   {/* Platform Stats Row */}
                   <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6">
-                    {/* YouTube Stats */}
                     <div className="glass-card-dark rounded-xl p-3">
                       <div className="flex items-center gap-2 mb-2">
                         <div className="w-6 h-6 rounded-full bg-red-600 flex items-center justify-center">
@@ -173,7 +126,6 @@ const Hero = () => {
                       </div>
                     </div>
 
-                    {/* Instagram Stats */}
                     <div className="glass-card-dark rounded-xl p-3">
                       <div className="flex items-center gap-2 mb-2">
                         <div className="w-6 h-6 rounded-full bg-gradient-to-br from-purple-600 via-pink-500 to-orange-400 flex items-center justify-center">
@@ -188,7 +140,6 @@ const Hero = () => {
                       </div>
                     </div>
 
-                    {/* LinkedIn Stats */}
                     <div className="glass-card-dark rounded-xl p-3">
                       <div className="flex items-center gap-2 mb-2">
                         <div className="w-6 h-6 rounded-full bg-blue-600 flex items-center justify-center">
@@ -203,7 +154,6 @@ const Hero = () => {
                       </div>
                     </div>
 
-                    {/* Meta Ads */}
                     <div className="glass-card-dark rounded-xl p-3">
                       <div className="flex items-center gap-2 mb-2">
                         <div className="w-6 h-6 rounded-full bg-blue-500 flex items-center justify-center">
@@ -224,7 +174,7 @@ const Hero = () => {
                     <div className="glass-card-dark rounded-xl p-4">
                       <div className="flex items-center justify-between mb-4">
                         <div className="text-sm font-medium text-foreground">Social Engagement</div>
-                        <span className="text-xs text-muted-foreground hover:text-foreground cursor-pointer">View all</span>
+                        <span className="text-xs text-muted-foreground">View all</span>
                       </div>
                       <div className="space-y-3">
                         <div className="flex items-center justify-between p-2 rounded-lg bg-muted/20">
@@ -288,7 +238,7 @@ const Hero = () => {
                     <div className="glass-card-dark rounded-xl p-4">
                       <div className="flex items-center justify-between mb-4">
                         <div className="text-sm font-medium text-foreground">Ad Performance</div>
-                        <span className="text-xs text-muted-foreground hover:text-foreground cursor-pointer">View all</span>
+                        <span className="text-xs text-muted-foreground">View all</span>
                       </div>
                       <div className="space-y-3">
                         <div className="flex items-center justify-between">
@@ -325,7 +275,7 @@ const Hero = () => {
                               <div className="text-xs text-muted-foreground">ROI: 198%</div>
                             </div>
                           </div>
-                          <span className="text-xs text-foreground">$4,567.89</span>
+                          <span className="text-xs text-foreground">$5,432.18</span>
                         </div>
                       </div>
                     </div>
@@ -334,7 +284,7 @@ const Hero = () => {
               </div>
             </div>
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

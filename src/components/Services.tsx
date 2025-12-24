@@ -1,5 +1,3 @@
-import { motion, useScroll, useTransform } from "framer-motion";
-import { useRef } from "react";
 import { ArrowUpRight, Briefcase } from "lucide-react";
 
 // Import photos
@@ -26,6 +24,7 @@ const ServiceCard = ({ image, title }: ServiceCardProps) => {
       <img
         src={image}
         alt={title}
+        loading="lazy"
         className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
       />
 
@@ -61,38 +60,17 @@ const services = [
 ];
 
 const Services = () => {
-  const sectionRef = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start end", "end start"]
-  });
-
-  const y = useTransform(scrollYProgress, [0, 1], [0, -50]);
-
   // Duplicate services for seamless loop
   const duplicatedServices = [...services, ...services];
 
   return (
-    <section ref={sectionRef} id="services" className="relative py-24 md:py-32 overflow-hidden">
+    <section id="services" className="relative py-24 md:py-32 overflow-hidden">
       {/* Background */}
       <div className="absolute inset-0 bg-background" />
-      <div className="absolute inset-0 noise-overlay" />
-
-      {/* Parallax element */}
-      <motion.div
-        style={{ y }}
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[400px] rounded-full bg-gradient-radial opacity-20 blur-3xl"
-      />
 
       <div className="container mx-auto px-6 relative z-10">
         {/* Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-12"
-        >
+        <div className="text-center mb-12">
           <div className="flex items-center justify-center gap-2 mb-4">
             <div className="w-8 h-8 rounded-lg bg-secondary flex items-center justify-center">
               <Briefcase className="w-4 h-4 text-foreground" />
@@ -105,28 +83,15 @@ const Services = () => {
           <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto">
             From strategy to execution, we provide comprehensive digital solutions tailored to your needs.
           </p>
-        </motion.div>
+        </div>
 
-        {/* Services Cards - Auto Scrolling */}
+        {/* Services Cards - CSS Auto Scrolling */}
         <div className="relative overflow-hidden">
           {/* Gradient masks for smooth edges */}
           <div className="absolute left-0 top-0 bottom-0 w-20 bg-gradient-to-r from-background to-transparent z-10 pointer-events-none" />
           <div className="absolute right-0 top-0 bottom-0 w-20 bg-gradient-to-l from-background to-transparent z-10 pointer-events-none" />
           
-          <motion.div
-            className="flex gap-4"
-            animate={{
-              x: [0, -50 * services.length * 5.5],
-            }}
-            transition={{
-              x: {
-                repeat: Infinity,
-                repeatType: "loop",
-                duration: 30,
-                ease: "linear",
-              },
-            }}
-          >
+          <div className="flex gap-4 animate-scroll-services">
             {duplicatedServices.map((service, index) => (
               <ServiceCard
                 key={`${service.title}-${index}`}
@@ -134,7 +99,7 @@ const Services = () => {
                 title={service.title}
               />
             ))}
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>

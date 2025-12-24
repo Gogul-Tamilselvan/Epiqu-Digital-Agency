@@ -1,4 +1,3 @@
-import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 
 const partners = [
@@ -15,13 +14,7 @@ const TrustedBy = () => {
       <div className="absolute inset-0 bg-muted/30" />
 
       <div className="container mx-auto px-6 relative z-10">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="max-w-5xl mx-auto"
-        >
+        <div className="max-w-5xl mx-auto">
           <div className="bg-card rounded-2xl p-6 md:p-8 shadow-sm">
             <div className="flex flex-col md:flex-row items-center gap-6 md:gap-10">
               {/* Left - Client Card */}
@@ -39,13 +32,9 @@ const TrustedBy = () => {
 
               {/* Right - Partner Logos */}
               <div className="flex flex-wrap md:flex-nowrap items-center justify-center gap-8 md:gap-12 flex-1">
-                {partners.map((partner, index) => (
-                  <motion.div
+                {partners.map((partner) => (
+                  <div
                     key={partner.name}
-                    initial={{ opacity: 0, y: 10 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.4, delay: index * 0.1 }}
                     className="flex items-center gap-2 group cursor-pointer"
                   >
                     {partner.name === "GoDaddy" && (
@@ -94,12 +83,12 @@ const TrustedBy = () => {
                         </span>
                       </>
                     )}
-                  </motion.div>
+                  </div>
                 ))}
               </div>
             </div>
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );
