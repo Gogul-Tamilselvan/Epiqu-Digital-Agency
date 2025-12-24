@@ -91,44 +91,26 @@ const Services = () => {
 
       <div className="container mx-auto px-6 relative z-10">
         {/* Header */}
-        <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8 mb-12">
-          {/* Left - Title */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-          >
-            <div className="flex items-center gap-2 mb-4">
-              <div className="w-8 h-8 rounded-lg bg-secondary flex items-center justify-center">
-                <Briefcase className="w-4 h-4 text-foreground" />
-              </div>
-              <span className="text-sm font-medium text-muted-foreground">Our services</span>
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="text-center mb-12"
+        >
+          <div className="flex items-center justify-center gap-2 mb-4">
+            <div className="w-8 h-8 rounded-lg bg-secondary flex items-center justify-center">
+              <Briefcase className="w-4 h-4 text-foreground" />
             </div>
-            <h2 className="text-4xl md:text-5xl lg:text-6xl font-display font-medium text-foreground tracking-tight italic">
-              What we can do<br />for you
-            </h2>
-          </motion.div>
-
-          {/* Right - Description & CTA */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="max-w-md"
-          >
-            <p className="text-muted-foreground mb-6">
-              From strategy to execution, we provide comprehensive digital solutions tailored to your needs.
-            </p>
-            <Button variant="outline" className="gap-2 rounded-full">
-              See our services
-              <div className="w-8 h-8 rounded-full bg-foreground flex items-center justify-center -mr-2">
-                <ArrowUpRight className="w-4 h-4 text-background" />
-              </div>
-            </Button>
-          </motion.div>
-        </div>
+            <span className="text-sm font-medium text-muted-foreground">Our services</span>
+          </div>
+          <h2 className="text-5xl md:text-6xl lg:text-7xl font-display font-medium text-foreground leading-[1.1] tracking-tight mb-6">
+            What we can do<br />for you
+          </h2>
+          <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto">
+            From strategy to execution, we provide comprehensive digital solutions tailored to your needs.
+          </p>
+        </motion.div>
 
         {/* Services Cards - Horizontal Scroll */}
         <div className="relative -mx-6 px-6">
