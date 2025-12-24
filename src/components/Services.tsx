@@ -1,5 +1,5 @@
 import { motion, useScroll, useTransform } from "framer-motion";
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import {
   Megaphone,
   Users,
@@ -18,7 +18,10 @@ import {
   Sparkles,
   Film,
   Scissors,
+  ChevronDown,
+  ChevronUp,
 } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 interface ServiceCardProps {
   icon: LucideIcon;
@@ -85,6 +88,7 @@ const services = [
 ];
 
 const Services = () => {
+  const [showAll, setShowAll] = useState(false);
   const sectionRef = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -94,6 +98,9 @@ const Services = () => {
   const y1 = useTransform(scrollYProgress, [0, 1], [0, -100]);
   const y2 = useTransform(scrollYProgress, [0, 1], [0, 100]);
   const opacity = useTransform(scrollYProgress, [0, 0.2, 0.8, 1], [0.3, 1, 1, 0.3]);
+
+  // Show first 6 services initially, all when expanded
+  const visibleServices = showAll ? services : services.slice(0, 6);
 
   return (
     <section ref={sectionRef} id="services" className="relative py-24 md:py-32 overflow-hidden">
@@ -110,10 +117,6 @@ const Services = () => {
       <motion.div
         style={{ y: y2, opacity }}
         className="absolute bottom-20 right-10 w-96 h-96 rounded-full bg-gradient-to-br from-muted/15 to-transparent blur-3xl"
-      />
-      <motion.div
-        style={{ y: y1 }}
-        className="absolute top-1/2 left-1/4 w-64 h-64 rounded-full bg-gradient-radial opacity-30 blur-2xl"
       />
 
       <div className="container mx-auto px-6 relative z-10">
@@ -137,101 +140,51 @@ const Services = () => {
         </motion.div>
 
         {/* Bento Grid */}
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 max-w-6xl mx-auto">
-          {/* Row 1 - Digital Marketing (large) */}
-          <ServiceCard
-            icon={services[0].icon}
-            title={services[0].title}
-            className="col-span-2 min-h-[140px]"
-            index={0}
-          />
-          <ServiceCard
-            icon={services[1].icon}
-            title={services[1].title}
-            className="min-h-[140px]"
-            index={1}
-          />
-          <ServiceCard
-            icon={services[2].icon}
-            title={services[2].title}
-            className="min-h-[140px]"
-            index={2}
-          />
-
-          {/* Row 2 */}
-          <ServiceCard
-            icon={services[3].icon}
-            title={services[3].title}
-            className="min-h-[140px]"
-            index={3}
-          />
-          <ServiceCard
-            icon={services[4].icon}
-            title={services[4].title}
-            className="col-span-2 min-h-[140px]"
-            index={4}
-          />
-          <ServiceCard
-            icon={services[5].icon}
-            title={services[5].title}
-            className="min-h-[140px]"
-            index={5}
-          />
-
-          {/* Row 3 */}
-          <ServiceCard
-            icon={services[6].icon}
-            title={services[6].title}
-            className="min-h-[140px]"
-            index={6}
-          />
-          <ServiceCard
-            icon={services[7].icon}
-            title={services[7].title}
-            className="col-span-2 min-h-[140px]"
-            index={7}
-          />
-          <ServiceCard
-            icon={services[8].icon}
-            title={services[8].title}
-            className="min-h-[140px]"
-            index={8}
-          />
-
-          {/* Row 4 */}
-          <ServiceCard
-            icon={services[9].icon}
-            title={services[9].title}
-            className="col-span-2 min-h-[140px]"
-            index={9}
-          />
-          <ServiceCard
-            icon={services[10].icon}
-            title={services[10].title}
-            className="col-span-2 min-h-[140px]"
-            index={10}
-          />
-
-          {/* Row 5 */}
-          <ServiceCard
-            icon={services[11].icon}
-            title={services[11].title}
-            className="col-span-2 min-h-[140px]"
-            index={11}
-          />
-          <ServiceCard
-            icon={services[12].icon}
-            title={services[12].title}
-            className="min-h-[140px]"
-            index={12}
-          />
-          <ServiceCard
-            icon={services[13].icon}
-            title={services[13].title}
-            className="min-h-[140px]"
-            index={13}
-          />
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-3 max-w-5xl mx-auto">
+          {visibleServices.map((service, index) => (
+            <ServiceCard
+              key={service.title}
+              icon={service.icon}
+              title={service.title}
+              className={`min-h-[120px] ${
+                !showAll && index === 0 ? "md:col-span-2" : ""
+              } ${
+                !showAll && index === 3 ? "md:col-span-2" : ""
+              } ${
+                showAll && (index === 0 || index === 4 || index === 7 || index === 11) ? "md:col-span-2" : ""
+              }`}
+              index={index}
+            />
+          ))}
         </div>
+
+        {/* View More Button */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5, delay: 0.3 }}
+          className="flex justify-center mt-8"
+        >
+          <Button
+            variant="outline"
+            size="lg"
+            onClick={() => setShowAll(!showAll)}
+            className="gap-2"
+          >
+            {showAll ? (
+              <>
+                Show Less
+                <ChevronUp className="w-4 h-4" />
+              </>
+            ) : (
+              <>
+                View All Services
+                <ChevronDown className="w-4 h-4" />
+              </>
+            )}
+          </Button>
+        </motion.div>
       </div>
     </section>
   );

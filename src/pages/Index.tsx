@@ -3,7 +3,9 @@ import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import ScrollingServices from "@/components/ScrollingServices";
 import Services from "@/components/Services";
+import Portfolio from "@/components/Portfolio";
 import Process from "@/components/Process";
+import Testimonials from "@/components/Testimonials";
 import WhyEpiqU from "@/components/WhyEpiqU";
 import CTA from "@/components/CTA";
 import Footer from "@/components/Footer";
@@ -26,7 +28,9 @@ const Index = () => {
           <Hero />
           <ScrollingServices />
           <Services />
+          <Portfolio />
           <Process />
+          <Testimonials />
           <WhyEpiqU />
           <CTA />
         </main>
