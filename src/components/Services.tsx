@@ -1,36 +1,32 @@
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef, useState } from "react";
-import {
-  Megaphone,
-  Users,
-  Palette,
-  Globe,
-  Video,
-  Share2,
-  ArrowUpRight,
-  LucideIcon,
-  Paintbrush,
-  Camera,
-  PenTool,
-  Target,
-  FileText,
-  MessageSquare,
-  Sparkles,
-  Film,
-  Scissors,
-  ChevronDown,
-  ChevronUp,
-} from "lucide-react";
+import { ArrowUpRight, ChevronDown, ChevronUp } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
+// Import illustrations
+import digitalMarketingImg from "@/assets/services/digital-marketing.png";
+import influencerMarketingImg from "@/assets/services/influencer-marketing.png";
+import brandingImg from "@/assets/services/branding.png";
+import logoDesignImg from "@/assets/services/logo-design.png";
+import webDevelopmentImg from "@/assets/services/web-development.png";
+import ugcCreationImg from "@/assets/services/ugc-creation.png";
+import videoEditingImg from "@/assets/services/video-editing.png";
+import videoProductionImg from "@/assets/services/video-production.png";
+import socialMediaImg from "@/assets/services/social-media.png";
+import paidAdvertisingImg from "@/assets/services/paid-advertising.png";
+import resumeServicesImg from "@/assets/services/resume-services.png";
+import consultationImg from "@/assets/services/consultation.png";
+import customSolutionsImg from "@/assets/services/custom-solutions.png";
+import contentWritingImg from "@/assets/services/content-writing.png";
+
 interface ServiceCardProps {
-  icon: LucideIcon;
+  image: string;
   title: string;
   className?: string;
   index: number;
 }
 
-const ServiceCard = ({ icon: Icon, title, className = "", index }: ServiceCardProps) => {
+const ServiceCard = ({ image, title, className = "", index }: ServiceCardProps) => {
   return (
     <motion.div
       initial={{ opacity: 0, y: 30 }}
@@ -52,14 +48,18 @@ const ServiceCard = ({ icon: Icon, title, className = "", index }: ServiceCardPr
 
       {/* Content */}
       <div className="relative z-10 h-full flex flex-col justify-between">
-        <div className="flex items-start justify-between mb-3">
-          <div className="w-10 h-10 rounded-xl bg-secondary flex items-center justify-center group-hover:bg-foreground/10 transition-colors">
-            <Icon className="w-5 h-5 text-foreground" />
+        <div className="flex items-start justify-between">
+          <div className="w-16 h-16 md:w-20 md:h-20 rounded-xl overflow-hidden flex items-center justify-center">
+            <img 
+              src={image} 
+              alt={title} 
+              className="w-full h-full object-contain group-hover:scale-110 transition-transform duration-300"
+            />
           </div>
           <ArrowUpRight className="w-4 h-4 text-muted-foreground opacity-0 group-hover:opacity-100 transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
         </div>
         
-        <h3 className="text-sm md:text-base font-display font-medium text-foreground">
+        <h3 className="text-sm md:text-base font-display font-medium text-foreground mt-3">
           {title}
         </h3>
       </div>
@@ -71,20 +71,20 @@ const ServiceCard = ({ icon: Icon, title, className = "", index }: ServiceCardPr
 };
 
 const services = [
-  { icon: Megaphone, title: "Digital Marketing" },
-  { icon: Users, title: "Influencer Marketing" },
-  { icon: Palette, title: "Branding" },
-  { icon: Paintbrush, title: "Logo Design" },
-  { icon: Globe, title: "Web Development" },
-  { icon: Camera, title: "UGC Creation" },
-  { icon: Scissors, title: "Video Editing" },
-  { icon: Film, title: "Video Production & Shooting" },
-  { icon: Share2, title: "Social Media Management" },
-  { icon: Target, title: "Paid Advertising" },
-  { icon: FileText, title: "Resume & Profile Services" },
-  { icon: MessageSquare, title: "Business & Digital Consultation" },
-  { icon: Sparkles, title: "Custom Digital Solutions" },
-  { icon: PenTool, title: "Content Writing" },
+  { image: digitalMarketingImg, title: "Digital Marketing" },
+  { image: influencerMarketingImg, title: "Influencer Marketing" },
+  { image: brandingImg, title: "Branding" },
+  { image: logoDesignImg, title: "Logo Design" },
+  { image: webDevelopmentImg, title: "Web Development" },
+  { image: ugcCreationImg, title: "UGC Creation" },
+  { image: videoEditingImg, title: "Video Editing" },
+  { image: videoProductionImg, title: "Video Production & Shooting" },
+  { image: socialMediaImg, title: "Social Media Management" },
+  { image: paidAdvertisingImg, title: "Paid Advertising" },
+  { image: resumeServicesImg, title: "Resume & Profile Services" },
+  { image: consultationImg, title: "Business & Digital Consultation" },
+  { image: customSolutionsImg, title: "Custom Digital Solutions" },
+  { image: contentWritingImg, title: "Content Writing" },
 ];
 
 const Services = () => {
@@ -144,9 +144,9 @@ const Services = () => {
           {visibleServices.map((service, index) => (
             <ServiceCard
               key={service.title}
-              icon={service.icon}
+              image={service.image}
               title={service.title}
-              className={`min-h-[120px] ${
+              className={`min-h-[140px] ${
                 !showAll && index === 0 ? "md:col-span-2" : ""
               } ${
                 !showAll && index === 3 ? "md:col-span-2" : ""
