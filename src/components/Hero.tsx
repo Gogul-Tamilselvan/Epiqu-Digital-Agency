@@ -45,20 +45,28 @@ const Hero = () => {
             
             {/* Trust Badge */}
             <div className="flex items-center gap-3">
-              {/* Avatar Stack */}
+              {/* Company Logo Stack */}
               <div className="flex -space-x-3">
-                <div className="w-10 h-10 rounded-full border-2 border-background bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center text-xs font-medium text-white">
-                  JD
-                </div>
-                <div className="w-10 h-10 rounded-full border-2 border-background bg-gradient-to-br from-blue-400 to-indigo-500 flex items-center justify-center text-xs font-medium text-white">
-                  MK
-                </div>
-                <div className="w-10 h-10 rounded-full border-2 border-background bg-gradient-to-br from-green-400 to-emerald-500 flex items-center justify-center text-xs font-medium text-white">
-                  AS
-                </div>
-                <div className="w-10 h-10 rounded-full border-2 border-background bg-gradient-to-br from-pink-400 to-rose-500 flex items-center justify-center text-xs font-medium text-white">
-                  RW
-                </div>
+                <img 
+                  src="https://logo.clearbit.com/spotify.com" 
+                  alt="Spotify" 
+                  className="w-10 h-10 rounded-full border-2 border-background bg-card object-cover"
+                />
+                <img 
+                  src="https://logo.clearbit.com/airbnb.com" 
+                  alt="Airbnb" 
+                  className="w-10 h-10 rounded-full border-2 border-background bg-card object-cover"
+                />
+                <img 
+                  src="https://logo.clearbit.com/stripe.com" 
+                  alt="Stripe" 
+                  className="w-10 h-10 rounded-full border-2 border-background bg-card object-cover"
+                />
+                <img 
+                  src="https://logo.clearbit.com/shopify.com" 
+                  alt="Shopify" 
+                  className="w-10 h-10 rounded-full border-2 border-background bg-card object-cover"
+                />
               </div>
               
               {/* Rating */}
