@@ -1,11 +1,8 @@
-import { Calendar, MessageCircle, ArrowRight } from "lucide-react";
+import { MessageCircle, Calendar } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import Cal from "@calcom/embed-react";
 
 const Consultation = () => {
-  const handleBookCall = () => {
-    window.open("https://cal.com/gogultamilselvan-qglzbe/15-min-digital-kickstart", "_blank");
-  };
-
   const handleWhatsApp = () => {
     window.open("https://wa.me/918807180098", "_blank");
   };
@@ -20,7 +17,7 @@ const Consultation = () => {
       <div className="absolute inset-0 bg-gradient-to-b from-background via-secondary/30 to-background" />
 
       <div className="container mx-auto px-6 relative z-10">
-        <div className="max-w-3xl mx-auto text-center">
+        <div className="max-w-4xl mx-auto text-center">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-secondary text-secondary-foreground text-sm font-medium mb-6">
             <Calendar className="w-4 h-4" />
             Free Consultation
@@ -31,20 +28,23 @@ const Consultation = () => {
           </h2>
 
           <p className="text-lg text-muted-foreground mb-10 leading-relaxed max-w-2xl mx-auto">
-            Book a free consultation call or connect with us directly on WhatsApp or Instagram.
+            Book a free 15-minute consultation call or connect with us directly on WhatsApp or Instagram.
           </p>
 
-          {/* Main CTA */}
-          <Button
-            size="lg"
-            onClick={handleBookCall}
-            className="rounded-full px-8 py-6 text-base mb-6"
-          >
-            Book Free Consultation
-            <ArrowRight className="w-5 h-5 ml-2" />
-          </Button>
+          {/* Cal.com Embed */}
+          <div className="mb-10 rounded-2xl overflow-hidden border border-border/50 bg-card/50 backdrop-blur-sm">
+            <Cal
+              calLink="gogultamilselvan-qglzbe/15-min-digital-kickstart"
+              style={{ width: "100%", height: "100%", overflow: "scroll" }}
+              config={{
+                layout: "month_view",
+                theme: "dark",
+              }}
+            />
+          </div>
 
           {/* Social Options */}
+          <p className="text-sm text-muted-foreground mb-4">Or reach out directly:</p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <Button
               size="lg"
