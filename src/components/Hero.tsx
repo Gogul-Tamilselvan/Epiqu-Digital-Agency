@@ -37,7 +37,7 @@ const Hero = () => {
             <Button 
               size="lg" 
               className="min-w-[200px] gap-2 rounded-full bg-foreground text-background hover:bg-foreground/90 font-medium shadow-lg shadow-foreground/20"
-              onClick={() => document.getElementById('consultation')?.scrollIntoView({ behavior: 'smooth' })}
+              onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
             >
               Make Epic You
               <ArrowUpRight className="w-4 h-4" />
