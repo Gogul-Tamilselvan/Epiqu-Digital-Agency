@@ -15,9 +15,9 @@ const Hero = () => {
         <div className="max-w-4xl mx-auto text-center">
           {/* Announcement Badge */}
           {/* Announcement Badge */}
-          <div className="inline-flex items-center gap-2 glass-card px-5 py-2.5 rounded-full mb-8 border-border/50 bg-foreground/5 animate-fade-up">
-            <span className="text-sm font-medium text-foreground">Welcome to EpiqU — Your Growth Partner</span>
-            <ArrowRight className="w-4 h-4 text-foreground" />
+          <div className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full mb-8 border border-border/30 bg-muted/30 animate-fade-up">
+            <span className="text-sm text-muted-foreground">Welcome to EpiqU — Your Growth Partner</span>
+            <ArrowRight className="w-4 h-4 text-muted-foreground" />
           </div>
 
           {/* Headline */}
@@ -36,7 +36,7 @@ const Hero = () => {
           <div className="flex flex-col sm:flex-row items-center justify-center gap-6 animate-fade-up delay-300">
             <Button 
               size="lg" 
-              className="min-w-[180px] gap-2 rounded-full"
+              className="min-w-[200px] gap-2 rounded-full bg-foreground text-background hover:bg-foreground/90 font-medium shadow-lg shadow-foreground/20"
               onClick={() => document.getElementById('consultation')?.scrollIntoView({ behavior: 'smooth' })}
             >
               Make Epic You
