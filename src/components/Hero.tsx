@@ -109,9 +109,9 @@ const Hero = () => {
                     <h3 className="font-display font-semibold text-lg text-foreground">Dashboard</h3>
                     <div className="flex items-center gap-2">
                       <div className="w-8 h-8 rounded-full bg-gradient-to-br from-muted to-secondary flex items-center justify-center text-xs font-medium text-foreground">
-                        EU
+                        GT
                       </div>
-                      <span className="text-sm text-foreground hidden sm:block">EpiqU</span>
+                      <span className="text-sm text-foreground hidden sm:block">Gogul Tamillselvan</span>
                     </div>
                   </div>
 
