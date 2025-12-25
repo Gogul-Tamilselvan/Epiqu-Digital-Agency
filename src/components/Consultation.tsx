@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 
 const Consultation = () => {
   const handleBookCall = () => {
-    window.open("https://cal.com/your-username", "_blank");
+    window.open("https://cal.com/gogultamilselvan-qglzbe/15-min-digital-kickstart", "_blank");
   };
 
   const handleWhatsApp = () => {
