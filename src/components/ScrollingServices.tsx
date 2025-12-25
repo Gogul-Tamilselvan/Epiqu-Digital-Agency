@@ -1,14 +1,25 @@
 import { Sparkles } from "lucide-react";
 
-const services = [
+const servicesRow1 = [
   "Digital Marketing",
-  "Social Media",
   "Branding",
   "Web Development",
   "Video Production",
-  "SEO Strategy",
-  "Content Creation",
+  "UGC Creation",
+  "Paid Advertising",
+  "Logo Design",
+  "Custom Solutions",
+];
+
+const servicesRow2 = [
+  "Social Media",
   "Influencer Marketing",
+  "Video Editing",
+  "Content Writing",
+  "Resume Services",
+  "Business Consultation",
+  "SEO Strategy",
+  "Video Shooting",
 ];
 
 const ScrollingServices = () => {
@@ -18,7 +29,7 @@ const ScrollingServices = () => {
       <div className="relative -rotate-2 mb-4">
         <div className="bg-foreground py-4 overflow-hidden">
           <div className="animate-scroll-left flex whitespace-nowrap">
-            {[...services, ...services, ...services, ...services].map((service, index) => (
+            {[...servicesRow1, ...servicesRow1, ...servicesRow1, ...servicesRow1].map((service, index) => (
               <div key={index} className="flex items-center gap-4 px-6">
                 <Sparkles className="w-4 h-4 text-background" />
                 <span className="text-lg font-display font-semibold text-background uppercase tracking-wide">
@@ -34,7 +45,7 @@ const ScrollingServices = () => {
       <div className="relative rotate-2 -mt-2">
         <div className="bg-foreground py-4 overflow-hidden">
           <div className="animate-scroll-right flex whitespace-nowrap">
-            {[...services, ...services, ...services, ...services].map((service, index) => (
+            {[...servicesRow2, ...servicesRow2, ...servicesRow2, ...servicesRow2].map((service, index) => (
               <div key={index} className="flex items-center gap-4 px-6">
                 <Sparkles className="w-4 h-4 text-background" />
                 <span className="text-lg font-display font-semibold text-background uppercase tracking-wide">
