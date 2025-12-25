@@ -1,5 +1,6 @@
 import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
+import { useInView } from "@/hooks/useInView";
 
 const partners = [
   { name: "GoDaddy", color: "#00a4a6" },
@@ -9,6 +10,8 @@ const partners = [
 ];
 
 const TrustedBy = () => {
+  const { ref, isInView } = useInView({ threshold: 0.3 });
+
   return (
     <section className="relative py-12 md:py-16 overflow-hidden">
       {/* Background */}
@@ -16,12 +19,20 @@ const TrustedBy = () => {
 
       <div className="container mx-auto px-6 relative z-10">
         <div className="max-w-5xl mx-auto">
-          <div className="bg-card rounded-2xl p-6 md:p-8 shadow-sm animate-fade-up">
+          <div 
+            ref={ref as React.RefObject<HTMLDivElement>}
+            className={`bg-card rounded-2xl p-6 md:p-8 shadow-sm transition-all duration-700 ${
+              isInView ? 'opacity-100 translate-y-0 scale-100' : 'opacity-0 translate-y-8 scale-95'
+            }`}
+          >
             <div className="flex flex-col md:flex-row items-center gap-6 md:gap-10">
               {/* Left - Client Card */}
               <Link 
                 to="/our-clients"
-                className="flex items-center gap-4 border border-border rounded-xl p-4 md:p-5 bg-background min-w-[220px] hover:bg-secondary/50 transition-all duration-200 hover:scale-[1.02] cursor-pointer"
+                className={`flex items-center gap-4 border border-border rounded-xl p-4 md:p-5 bg-background min-w-[220px] hover:bg-secondary/50 transition-all duration-300 hover:scale-[1.02] cursor-pointer ${
+                  isInView ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-8'
+                }`}
+                style={{ transitionDelay: isInView ? '200ms' : '0ms' }}
               >
                 <div className="flex-1">
                   <h3 className="text-xl md:text-2xl font-display font-semibold text-primary">
@@ -39,8 +50,10 @@ const TrustedBy = () => {
                 {partners.map((partner, index) => (
                   <div
                     key={partner.name}
-                    className="flex items-center gap-2 group cursor-pointer animate-fade-up hover:scale-110 transition-transform duration-200"
-                    style={{ animationDelay: `${(index + 1) * 100}ms` }}
+                    className={`flex items-center gap-2 group cursor-pointer hover:scale-110 transition-all duration-500 ${
+                      isInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+                    }`}
+                    style={{ transitionDelay: isInView ? `${(index + 2) * 150}ms` : '0ms' }}
                   >
                     {partner.name === "GoDaddy" && (
                       <>
