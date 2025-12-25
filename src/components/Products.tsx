@@ -33,7 +33,7 @@ const Products = () => {
         >
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-border/40 bg-card/30 backdrop-blur-sm mb-4">
             <Sparkles className="w-4 h-4 text-primary" />
-            <span className="text-sm font-medium text-muted-foreground">Our Products</span>
+            <span className="text-sm font-medium text-muted-foreground">Try Our Products</span>
           </div>
           <h2 className="font-outfit text-3xl md:text-4xl font-bold text-foreground">
             Tools We've Built
