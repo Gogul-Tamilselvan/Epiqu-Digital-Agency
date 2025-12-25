@@ -36,7 +36,7 @@ const Products = () => {
             <span className="text-sm font-medium text-muted-foreground">Try Our Products</span>
           </div>
           <h2 className="font-outfit text-3xl md:text-4xl font-bold text-foreground">
-            Tools We've Built
+            Try Our Products
           </h2>
         </div>
 
