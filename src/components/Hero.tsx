@@ -39,7 +39,7 @@ const Hero = () => {
               className="min-w-[180px] gap-2 rounded-full"
               onClick={() => document.getElementById('consultation')?.scrollIntoView({ behavior: 'smooth' })}
             >
-              Get Started
+              Make Epic You
               <ArrowUpRight className="w-4 h-4" />
             </Button>
             
