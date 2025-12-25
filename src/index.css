@@ -37,32 +37,32 @@
   }
 
   .dark {
-    --background: 0 0% 4%;
+    --background: 0 0% 2%;
     --foreground: 0 0% 98%;
-    --card: 0 0% 7%;
+    --card: 0 0% 5%;
     --card-foreground: 0 0% 98%;
-    --popover: 0 0% 4%;
+    --popover: 0 0% 3%;
     --popover-foreground: 0 0% 98%;
     --primary: 0 0% 98%;
-    --primary-foreground: 0 0% 9%;
-    --secondary: 0 0% 12%;
+    --primary-foreground: 0 0% 2%;
+    --secondary: 0 0% 8%;
     --secondary-foreground: 0 0% 98%;
-    --muted: 0 0% 15%;
-    --muted-foreground: 0 0% 60%;
-    --accent: 0 0% 15%;
+    --muted: 0 0% 12%;
+    --muted-foreground: 0 0% 55%;
+    --accent: 0 0% 10%;
     --accent-foreground: 0 0% 98%;
     --destructive: 0 62% 50%;
     --destructive-foreground: 0 0% 98%;
-    --border: 0 0% 18%;
-    --input: 0 0% 18%;
+    --border: 0 0% 15%;
+    --input: 0 0% 15%;
     --ring: 0 0% 80%;
-    --sidebar-background: 0 0% 5%;
+    --sidebar-background: 0 0% 3%;
     --sidebar-foreground: 0 0% 60%;
     --sidebar-primary: 0 0% 98%;
-    --sidebar-primary-foreground: 0 0% 9%;
-    --sidebar-accent: 0 0% 12%;
+    --sidebar-primary-foreground: 0 0% 2%;
+    --sidebar-accent: 0 0% 8%;
     --sidebar-accent-foreground: 0 0% 98%;
-    --sidebar-border: 0 0% 18%;
+    --sidebar-border: 0 0% 15%;
     --sidebar-ring: 0 0% 80%;
   }
 }
@@ -105,11 +105,14 @@
   }
 
   .bg-gradient-subtle {
-    background: radial-gradient(ellipse 80% 80% at 50% -20%, hsl(0 0% 20% / 0.3), transparent);
+    background: 
+      radial-gradient(ellipse 100% 60% at 50% -10%, hsl(0 0% 12% / 0.5), transparent 60%),
+      radial-gradient(ellipse 80% 50% at 80% 20%, hsl(0 0% 10% / 0.3), transparent 50%),
+      radial-gradient(ellipse 60% 40% at 20% 80%, hsl(0 0% 8% / 0.2), transparent 40%);
   }
 
   .bg-gradient-radial {
-    background: radial-gradient(circle at 50% 50%, hsl(0 0% 15% / 0.1), transparent 70%);
+    background: radial-gradient(circle at 50% 50%, hsl(0 0% 10% / 0.15), transparent 70%);
   }
 
   .shadow-soft {
@@ -150,16 +153,17 @@
   /* Noise/Grain Effect */
   .noise-overlay {
     position: relative;
+    background-color: hsl(0 0% 2%);
   }
 
   .noise-overlay::before {
     content: '';
-    position: absolute;
+    position: fixed;
     inset: 0;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
-    opacity: 0.03;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    opacity: 0.025;
     pointer-events: none;
-    z-index: 1;
+    z-index: 0;
   }
 
   .grain-effect {
