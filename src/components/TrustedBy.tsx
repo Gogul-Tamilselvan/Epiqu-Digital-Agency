@@ -16,7 +16,7 @@ const TrustedBy = () => {
 
       <div className="container mx-auto px-6 relative z-10">
         <div className="max-w-5xl mx-auto">
-          <div className="bg-card rounded-2xl p-6 md:p-8 shadow-sm">
+          <div className="bg-card rounded-2xl p-6 md:p-8 shadow-sm animate-fade-up">
             <div className="flex flex-col md:flex-row items-center gap-6 md:gap-10">
               {/* Left - Client Card */}
               <Link 
@@ -36,10 +36,11 @@ const TrustedBy = () => {
 
               {/* Right - Partner Logos */}
               <div className="flex flex-wrap md:flex-nowrap items-center justify-center gap-8 md:gap-12 flex-1">
-                {partners.map((partner) => (
+                {partners.map((partner, index) => (
                   <div
                     key={partner.name}
-                    className="flex items-center gap-2 group cursor-pointer"
+                    className="flex items-center gap-2 group cursor-pointer animate-fade-up hover:scale-110 transition-transform duration-200"
+                    style={{ animationDelay: `${(index + 1) * 100}ms` }}
                   >
                     {partner.name === "GoDaddy" && (
                       <>

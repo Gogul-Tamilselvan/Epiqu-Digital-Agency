@@ -28,7 +28,7 @@ const WhyEpiqU = () => {
 
       <div className="container mx-auto px-6 relative z-10">
         <div className="max-w-3xl mx-auto text-center">
-          <div>
+          <div className="animate-fade-up">
             <span className="inline-block px-4 py-1.5 rounded-full bg-secondary text-secondary-foreground text-sm font-medium mb-4">
               Why Choose Us
             </span>
@@ -41,10 +41,11 @@ const WhyEpiqU = () => {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-left mb-10">
-            {reasons.map((reason) => (
+            {reasons.map((reason, index) => (
               <div
                 key={reason.title}
-                className="glass-card rounded-2xl p-6"
+                className="glass-card rounded-2xl p-6 animate-fade-up hover:scale-[1.02] transition-transform duration-300"
+                style={{ animationDelay: `${index * 100}ms` }}
               >
                 <div className="flex gap-4">
                   <div className="flex-shrink-0 w-6 h-6 rounded-full bg-foreground flex items-center justify-center mt-0.5">
@@ -59,7 +60,12 @@ const WhyEpiqU = () => {
             ))}
           </div>
 
-          <Button variant="default" size="lg">
+          <Button 
+            variant="default" 
+            size="lg"
+            className="animate-fade-up hover:scale-105 transition-transform duration-200"
+            style={{ animationDelay: '400ms' }}
+          >
             Start Your Journey
             <ArrowRight className="w-4 h-4" />
           </Button>
