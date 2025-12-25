@@ -92,14 +92,14 @@ const Hero = () => {
                   </div>
                   
                   <div className="space-y-1">
-                    <div className="text-sm text-muted-foreground py-2 px-3">Profile</div>
-                    <div className="text-sm text-foreground py-2 px-3 bg-secondary rounded-lg border border-border/30 flex items-center gap-2">
+                    <div className="text-sm text-muted-foreground py-2 px-3 rounded-lg cursor-pointer transition-all duration-200 hover:bg-secondary/50 hover:text-foreground">Profile</div>
+                    <div className="text-sm text-foreground py-2 px-3 bg-secondary rounded-lg border border-border/30 flex items-center gap-2 cursor-pointer">
                       Dashboard
                       <ArrowRight className="w-3 h-3 ml-auto" />
                     </div>
-                    <div className="text-sm text-muted-foreground py-2 px-3">Campaigns</div>
-                    <div className="text-sm text-muted-foreground py-2 px-3">Analytics</div>
-                    <div className="text-sm text-muted-foreground py-2 px-3">Settings</div>
+                    <div className="text-sm text-muted-foreground py-2 px-3 rounded-lg cursor-pointer transition-all duration-200 hover:bg-secondary/50 hover:text-foreground">Campaigns</div>
+                    <div className="text-sm text-muted-foreground py-2 px-3 rounded-lg cursor-pointer transition-all duration-200 hover:bg-secondary/50 hover:text-foreground">Analytics</div>
+                    <div className="text-sm text-muted-foreground py-2 px-3 rounded-lg cursor-pointer transition-all duration-200 hover:bg-secondary/50 hover:text-foreground">Settings</div>
                   </div>
                 </div>
 
@@ -117,7 +117,7 @@ const Hero = () => {
 
                   {/* Platform Stats Row */}
                   <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6">
-                    <div className="glass-card-dark rounded-xl p-3">
+                    <div className="glass-card-dark rounded-xl p-3 cursor-pointer transition-all duration-200 hover:bg-secondary/70 hover:scale-[1.02] hover:border-border/50">
                       <div className="flex items-center gap-2 mb-2">
                         <div className="w-6 h-6 rounded-full bg-red-600 flex items-center justify-center">
                           <Play className="w-3 h-3 text-white fill-white" />
@@ -131,7 +131,7 @@ const Hero = () => {
                       </div>
                     </div>
 
-                    <div className="glass-card-dark rounded-xl p-3">
+                    <div className="glass-card-dark rounded-xl p-3 cursor-pointer transition-all duration-200 hover:bg-secondary/70 hover:scale-[1.02] hover:border-border/50">
                       <div className="flex items-center gap-2 mb-2">
                         <div className="w-6 h-6 rounded-full bg-gradient-to-br from-purple-600 via-pink-500 to-orange-400 flex items-center justify-center">
                           <Heart className="w-3 h-3 text-white" />
@@ -145,7 +145,7 @@ const Hero = () => {
                       </div>
                     </div>
 
-                    <div className="glass-card-dark rounded-xl p-3">
+                    <div className="glass-card-dark rounded-xl p-3 cursor-pointer transition-all duration-200 hover:bg-secondary/70 hover:scale-[1.02] hover:border-border/50">
                       <div className="flex items-center gap-2 mb-2">
                         <div className="w-6 h-6 rounded-full bg-blue-600 flex items-center justify-center">
                           <Users className="w-3 h-3 text-white" />
@@ -159,7 +159,7 @@ const Hero = () => {
                       </div>
                     </div>
 
-                    <div className="glass-card-dark rounded-xl p-3">
+                    <div className="glass-card-dark rounded-xl p-3 cursor-pointer transition-all duration-200 hover:bg-secondary/70 hover:scale-[1.02] hover:border-border/50">
                       <div className="flex items-center gap-2 mb-2">
                         <div className="w-6 h-6 rounded-full bg-blue-500 flex items-center justify-center">
                           <span className="text-xs font-bold text-white">f</span>
@@ -176,13 +176,13 @@ const Hero = () => {
 
                   <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
                     {/* Social Engagement */}
-                    <div className="glass-card-dark rounded-xl p-4">
+                    <div className="glass-card-dark rounded-xl p-4 transition-all duration-200 hover:bg-secondary/60">
                       <div className="flex items-center justify-between mb-4">
                         <div className="text-sm font-medium text-foreground">Social Engagement</div>
-                        <span className="text-xs text-muted-foreground">View all</span>
+                        <span className="text-xs text-muted-foreground cursor-pointer hover:text-foreground transition-colors">View all</span>
                       </div>
                       <div className="space-y-3">
-                        <div className="flex items-center justify-between p-2 rounded-lg bg-muted/20">
+                        <div className="flex items-center justify-between p-2 rounded-lg bg-muted/20 cursor-pointer transition-all duration-200 hover:bg-muted/40 hover:scale-[1.01]">
                           <div className="flex items-center gap-3">
                             <div className="w-8 h-8 rounded-lg bg-red-500/20 flex items-center justify-center">
                               <Play className="w-4 h-4 text-red-400 fill-red-400" />
@@ -200,7 +200,7 @@ const Hero = () => {
                             </div>
                           </div>
                         </div>
-                        <div className="flex items-center justify-between p-2 rounded-lg bg-muted/20">
+                        <div className="flex items-center justify-between p-2 rounded-lg bg-muted/20 cursor-pointer transition-all duration-200 hover:bg-muted/40 hover:scale-[1.01]">
                           <div className="flex items-center gap-3">
                             <div className="w-8 h-8 rounded-lg bg-pink-500/20 flex items-center justify-center">
                               <Heart className="w-4 h-4 text-pink-400" />
@@ -218,7 +218,7 @@ const Hero = () => {
                             </div>
                           </div>
                         </div>
-                        <div className="flex items-center justify-between p-2 rounded-lg bg-muted/20">
+                        <div className="flex items-center justify-between p-2 rounded-lg bg-muted/20 cursor-pointer transition-all duration-200 hover:bg-muted/40 hover:scale-[1.01]">
                           <div className="flex items-center gap-3">
                             <div className="w-8 h-8 rounded-lg bg-blue-500/20 flex items-center justify-center">
                               <MessageCircle className="w-4 h-4 text-blue-400" />
@@ -240,13 +240,13 @@ const Hero = () => {
                     </div>
 
                     {/* Ad Performance */}
-                    <div className="glass-card-dark rounded-xl p-4">
+                    <div className="glass-card-dark rounded-xl p-4 transition-all duration-200 hover:bg-secondary/60">
                       <div className="flex items-center justify-between mb-4">
                         <div className="text-sm font-medium text-foreground">Ad Performance</div>
-                        <span className="text-xs text-muted-foreground">View all</span>
+                        <span className="text-xs text-muted-foreground cursor-pointer hover:text-foreground transition-colors">View all</span>
                       </div>
                       <div className="space-y-3">
-                        <div className="flex items-center justify-between">
+                        <div className="flex items-center justify-between p-2 rounded-lg cursor-pointer transition-all duration-200 hover:bg-muted/30 hover:scale-[1.01]">
                           <div className="flex items-center gap-3">
                             <div className="w-8 h-8 rounded-full bg-blue-500/20 flex items-center justify-center">
                               <span className="text-xs font-medium text-blue-400">M</span>
@@ -258,7 +258,7 @@ const Hero = () => {
                           </div>
                           <span className="text-xs text-foreground">$8,245.50</span>
                         </div>
-                        <div className="flex items-center justify-between">
+                        <div className="flex items-center justify-between p-2 rounded-lg cursor-pointer transition-all duration-200 hover:bg-muted/30 hover:scale-[1.01]">
                           <div className="flex items-center gap-3">
                             <div className="w-8 h-8 rounded-full bg-emerald-500/20 flex items-center justify-center">
                               <span className="text-xs font-medium text-emerald-400">G</span>
@@ -270,7 +270,7 @@ const Hero = () => {
                           </div>
                           <span className="text-xs text-foreground">$12,890.24</span>
                         </div>
-                        <div className="flex items-center justify-between">
+                        <div className="flex items-center justify-between p-2 rounded-lg cursor-pointer transition-all duration-200 hover:bg-muted/30 hover:scale-[1.01]">
                           <div className="flex items-center gap-3">
                             <div className="w-8 h-8 rounded-full bg-red-500/20 flex items-center justify-center">
                               <span className="text-xs font-medium text-red-400">Y</span>
