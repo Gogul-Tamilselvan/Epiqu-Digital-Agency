@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import RichTextEditor from "@/components/RichTextEditor";
 import { Switch } from "@/components/ui/switch";
 import {
   Dialog,
@@ -317,13 +318,13 @@ const AdminStories = () => {
                       </div>
 
                       <div className="space-y-2">
-                        <Label htmlFor="content">Content (HTML supported)</Label>
-                        <Textarea
+                        <Label htmlFor="content">Content</Label>
+                        <RichTextEditor
                           id="content"
                           value={form.content}
-                          onChange={(e) => setForm({ ...form, content: e.target.value })}
+                          onChange={(content) => setForm({ ...form, content })}
                           placeholder="<p>Write your story content here...</p>"
-                          rows={10}
+                          rows={12}
                           required
                         />
                       </div>
