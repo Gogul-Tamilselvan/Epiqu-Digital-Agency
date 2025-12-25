@@ -1,4 +1,5 @@
 import { ArrowRight } from "lucide-react";
+import { Link } from "react-router-dom";
 
 const partners = [
   { name: "GoDaddy", color: "#00a4a6" },
@@ -18,7 +19,10 @@ const TrustedBy = () => {
           <div className="bg-card rounded-2xl p-6 md:p-8 shadow-sm">
             <div className="flex flex-col md:flex-row items-center gap-6 md:gap-10">
               {/* Left - Client Card */}
-              <div className="flex items-center gap-4 border border-border rounded-xl p-4 md:p-5 bg-background min-w-[220px]">
+              <Link 
+                to="/our-clients"
+                className="flex items-center gap-4 border border-border rounded-xl p-4 md:p-5 bg-background min-w-[220px] hover:bg-secondary/50 transition-all duration-200 hover:scale-[1.02] cursor-pointer"
+              >
                 <div className="flex-1">
                   <h3 className="text-xl md:text-2xl font-display font-semibold text-primary">
                     10+ Clients
@@ -28,7 +32,7 @@ const TrustedBy = () => {
                   </p>
                 </div>
                 <ArrowRight className="w-5 h-5 text-foreground" />
-              </div>
+              </Link>
 
               {/* Right - Partner Logos */}
               <div className="flex flex-wrap md:flex-nowrap items-center justify-center gap-8 md:gap-12 flex-1">
