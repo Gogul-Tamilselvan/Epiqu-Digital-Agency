@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
-import { ArrowLeft, Calendar, Building2, Eye, Heart, Clock, Share2, Bookmark } from "lucide-react";
+import { ArrowLeft, Calendar, Eye, Heart, Clock, Share2, Bookmark, ChevronLeft, ChevronRight, Images } from "lucide-react";
 import { doc, getDoc, updateDoc, increment } from "firebase/firestore";
 import { db } from "@/lib/firebase";
 import Navbar from "@/components/Navbar";
@@ -24,6 +24,7 @@ const StoryDetail = () => {
   const [error, setError] = useState<string | null>(null);
   const [liked, setLiked] = useState(false);
   const [likeCount, setLikeCount] = useState(0);
+  const [galleryIndex, setGalleryIndex] = useState(0);
   const { toast } = useToast();
 
   useEffect(() => {
@@ -290,6 +291,75 @@ const StoryDetail = () => {
                 prose-img:rounded-2xl"
               dangerouslySetInnerHTML={{ __html: story.content }}
             />
+
+            {/* Results Gallery */}
+            {story.resultImages && story.resultImages.length > 0 && (
+              <div className="mt-16">
+                <div className="flex items-center gap-3 mb-6">
+                  <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
+                    <Images className="w-5 h-5 text-primary" />
+                  </div>
+                  <h2 className="text-2xl font-display font-medium text-foreground">
+                    Results Gallery
+                  </h2>
+                </div>
+                
+                {/* Main Gallery Image */}
+                <div className="relative aspect-video rounded-2xl overflow-hidden bg-secondary/30 mb-4">
+                  <img
+                    src={story.resultImages[galleryIndex]}
+                    alt={`Result ${galleryIndex + 1}`}
+                    className="w-full h-full object-contain"
+                  />
+                  
+                  {/* Navigation Arrows */}
+                  {story.resultImages.length > 1 && (
+                    <>
+                      <button
+                        onClick={() => setGalleryIndex((prev) => (prev === 0 ? story.resultImages!.length - 1 : prev - 1))}
+                        className="absolute left-4 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-background/80 backdrop-blur-sm border border-border/50 flex items-center justify-center hover:bg-background transition-colors"
+                      >
+                        <ChevronLeft className="w-6 h-6 text-foreground" />
+                      </button>
+                      <button
+                        onClick={() => setGalleryIndex((prev) => (prev === story.resultImages!.length - 1 ? 0 : prev + 1))}
+                        className="absolute right-4 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-background/80 backdrop-blur-sm border border-border/50 flex items-center justify-center hover:bg-background transition-colors"
+                      >
+                        <ChevronRight className="w-6 h-6 text-foreground" />
+                      </button>
+                    </>
+                  )}
+                  
+                  {/* Image Counter */}
+                  <div className="absolute bottom-4 right-4 px-3 py-1.5 bg-background/80 backdrop-blur-sm rounded-full text-sm font-medium">
+                    {galleryIndex + 1} / {story.resultImages.length}
+                  </div>
+                </div>
+                
+                {/* Thumbnails */}
+                {story.resultImages.length > 1 && (
+                  <div className="flex gap-3 overflow-x-auto pb-2">
+                    {story.resultImages.map((img, index) => (
+                      <button
+                        key={index}
+                        onClick={() => setGalleryIndex(index)}
+                        className={`shrink-0 w-24 h-16 rounded-lg overflow-hidden border-2 transition-all ${
+                          index === galleryIndex 
+                            ? "border-primary ring-2 ring-primary/20" 
+                            : "border-border/50 hover:border-foreground/30"
+                        }`}
+                      >
+                        <img
+                          src={img}
+                          alt={`Thumbnail ${index + 1}`}
+                          className="w-full h-full object-cover"
+                        />
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
 
             {/* Bottom Actions */}
             <div className="mt-16 pt-10 border-t border-border/50">

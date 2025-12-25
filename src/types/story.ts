@@ -6,6 +6,7 @@ export interface ClientStory {
   clientName: string;
   industry: string;
   coverImage: string;
+  resultImages?: string[];
   createdAt: Date;
   updatedAt: Date;
   published: boolean;

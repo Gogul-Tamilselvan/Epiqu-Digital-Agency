@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
-import { Plus, Edit, Trash2, Eye, EyeOff, LogOut } from "lucide-react";
+import { Plus, Edit, Trash2, Eye, EyeOff, LogOut, X, ImagePlus } from "lucide-react";
 import { collection, addDoc, updateDoc, deleteDoc, doc, serverTimestamp } from "firebase/firestore";
 import { db } from "@/lib/firebase";
 import { useAuth } from "@/hooks/useAuth";
@@ -39,6 +39,7 @@ interface StoryForm {
   clientName: string;
   industry: string;
   coverImage: string;
+  resultImages: string[];
   published: boolean;
 }
 
@@ -49,6 +50,7 @@ const initialForm: StoryForm = {
   clientName: "",
   industry: "",
   coverImage: "",
+  resultImages: [],
   published: false,
 };
 
@@ -118,10 +120,25 @@ const AdminStories = () => {
       clientName: story.clientName,
       industry: story.industry,
       coverImage: story.coverImage,
+      resultImages: story.resultImages || [],
       published: story.published,
     });
     setEditingId(story.id);
     setIsDialogOpen(true);
+  };
+
+  const addResultImage = () => {
+    setForm({ ...form, resultImages: [...form.resultImages, ""] });
+  };
+
+  const updateResultImage = (index: number, value: string) => {
+    const updated = [...form.resultImages];
+    updated[index] = value;
+    setForm({ ...form, resultImages: updated });
+  };
+
+  const removeResultImage = (index: number) => {
+    setForm({ ...form, resultImages: form.resultImages.filter((_, i) => i !== index) });
   };
 
   const handleDelete = async (id: string) => {
@@ -243,6 +260,48 @@ const AdminStories = () => {
                           placeholder="https://example.com/image.jpg"
                           required
                         />
+                      </div>
+
+                      {/* Result Images */}
+                      <div className="space-y-3">
+                        <div className="flex items-center justify-between">
+                          <Label>Result Images (Gallery)</Label>
+                          <Button
+                            type="button"
+                            variant="outline"
+                            size="sm"
+                            onClick={addResultImage}
+                            className="gap-1"
+                          >
+                            <ImagePlus className="w-4 h-4" /> Add Image
+                          </Button>
+                        </div>
+                        {form.resultImages.length === 0 ? (
+                          <p className="text-sm text-muted-foreground py-4 text-center border border-dashed border-border rounded-lg">
+                            No result images added yet. Click "Add Image" to showcase client results.
+                          </p>
+                        ) : (
+                          <div className="space-y-2">
+                            {form.resultImages.map((url, index) => (
+                              <div key={index} className="flex items-center gap-2">
+                                <Input
+                                  value={url}
+                                  onChange={(e) => updateResultImage(index, e.target.value)}
+                                  placeholder={`Result image ${index + 1} URL`}
+                                />
+                                <Button
+                                  type="button"
+                                  variant="ghost"
+                                  size="icon"
+                                  onClick={() => removeResultImage(index)}
+                                  className="shrink-0"
+                                >
+                                  <X className="w-4 h-4 text-destructive" />
+                                </Button>
+                              </div>
+                            ))}
+                          </div>
+                        )}
                       </div>
 
                       <div className="space-y-2">
