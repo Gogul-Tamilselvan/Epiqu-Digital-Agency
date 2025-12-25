@@ -47,26 +47,26 @@ const Hero = () => {
             <div className="flex items-center gap-3">
               {/* Company Logo Stack */}
               <div className="flex -space-x-3">
-                <img 
-                  src="https://logo.clearbit.com/spotify.com" 
-                  alt="Spotify" 
-                  className="w-10 h-10 rounded-full border-2 border-background bg-card object-cover"
-                />
-                <img 
-                  src="https://logo.clearbit.com/airbnb.com" 
-                  alt="Airbnb" 
-                  className="w-10 h-10 rounded-full border-2 border-background bg-card object-cover"
-                />
-                <img 
-                  src="https://logo.clearbit.com/stripe.com" 
-                  alt="Stripe" 
-                  className="w-10 h-10 rounded-full border-2 border-background bg-card object-cover"
-                />
-                <img 
-                  src="https://logo.clearbit.com/shopify.com" 
-                  alt="Shopify" 
-                  className="w-10 h-10 rounded-full border-2 border-background bg-card object-cover"
-                />
+                <div className="w-10 h-10 rounded-full border-2 border-background bg-[#1DB954] flex items-center justify-center">
+                  <svg className="w-5 h-5 text-white" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/>
+                  </svg>
+                </div>
+                <div className="w-10 h-10 rounded-full border-2 border-background bg-[#FF5A5F] flex items-center justify-center">
+                  <svg className="w-5 h-5 text-white" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12.001 18.275c-1.353-1.194-2.673-2.423-3.783-3.592C6.149 12.534 5.25 10.758 5.25 9c0-3.176 2.574-5.75 5.75-5.75S16.75 5.824 16.75 9c0 1.758-.899 3.534-2.968 5.683-1.11 1.169-2.43 2.398-3.781 3.592zm0 2.174l.567-.486c1.447-1.275 2.878-2.608 4.082-3.876C18.932 13.645 20 11.401 20 9c0-4.418-3.582-8-8-8S4 4.582 4 9c0 2.401 1.068 4.645 3.35 7.087 1.204 1.268 2.635 2.601 4.082 3.876l.569.486z"/>
+                  </svg>
+                </div>
+                <div className="w-10 h-10 rounded-full border-2 border-background bg-[#635BFF] flex items-center justify-center">
+                  <svg className="w-5 h-5 text-white" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M13.976 9.15c-2.172-.806-3.356-1.426-3.356-2.409 0-.831.683-1.305 1.901-1.305 2.227 0 4.515.858 6.09 1.631l.89-5.494C18.252.975 15.697 0 12.165 0 9.667 0 7.589.654 6.104 1.872 4.56 3.147 3.757 4.992 3.757 7.218c0 4.039 2.467 5.76 6.476 7.219 2.585.92 3.445 1.574 3.445 2.583 0 .98-.84 1.545-2.354 1.545-1.875 0-4.965-.921-6.99-2.109l-.9 5.555C5.175 22.99 8.385 24 11.714 24c2.641 0 4.843-.624 6.328-1.813 1.664-1.305 2.525-3.236 2.525-5.732 0-4.128-2.524-5.851-6.591-7.305z"/>
+                  </svg>
+                </div>
+                <div className="w-10 h-10 rounded-full border-2 border-background bg-[#96BF48] flex items-center justify-center">
+                  <svg className="w-5 h-5 text-white" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M15.337 23.979l7.216-1.561s-2.604-17.613-2.625-17.756c-.022-.142-.17-.227-.291-.206l-2.904.455c-.031-.085-.067-.17-.106-.254-.391-.86-1.12-1.311-2.022-1.311-.048 0-.095.002-.143.005-.062-.073-.125-.143-.19-.21-.697-.714-1.593-1.079-2.66-1.079h-.016c-2.287.01-3.926 1.857-4.389 4.971-.364 2.441-1.097 3.97-1.458 4.582-.206-.02-.414-.03-.625-.03-1.33 0-2.485.366-3.308 1.047C.844 13.427.399 14.485.399 15.747c0 2.194 1.387 3.412 2.852 4.012l.325 3.052c.033.31.284.547.596.568l10.844.668c.155.009.305-.042.421-.142.116-.101.182-.246.182-.397l-.282-2.529z"/>
+                  </svg>
+                </div>
               </div>
               
               {/* Rating */}
