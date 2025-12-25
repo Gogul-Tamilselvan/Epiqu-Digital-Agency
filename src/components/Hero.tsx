@@ -15,7 +15,7 @@ const Hero = () => {
         <div className="max-w-4xl mx-auto text-center">
           {/* Announcement Badge */}
           <div className="inline-flex items-center gap-2 glass-card px-5 py-2.5 rounded-full mb-8 border-border/30 animate-fade-up">
-            <span className="text-sm text-muted-foreground">Gateway to the Future of Marketing</span>
+            <span className="text-sm text-muted-foreground">Welcome to EpiqU — Your Growth Partner</span>
             <ArrowRight className="w-4 h-4 text-foreground" />
           </div>
 
