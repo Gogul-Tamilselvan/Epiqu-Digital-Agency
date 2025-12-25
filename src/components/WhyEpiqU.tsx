@@ -1,5 +1,6 @@
 import { Check, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useInView } from "@/hooks/useInView";
 
 const reasons = [
   {
@@ -21,14 +22,19 @@ const reasons = [
 ];
 
 const WhyEpiqU = () => {
+  const { ref, isInView } = useInView({ threshold: 0.2 });
+
   return (
     <section id="about" className="relative py-24 md:py-32 overflow-hidden">
       {/* Background */}
       <div className="absolute inset-0 bg-gradient-subtle" />
 
       <div className="container mx-auto px-6 relative z-10">
-        <div className="max-w-3xl mx-auto text-center">
-          <div className="animate-fade-up">
+        <div 
+          ref={ref as React.RefObject<HTMLDivElement>}
+          className="max-w-3xl mx-auto text-center"
+        >
+          <div className={`transition-all duration-700 ${isInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
             <span className="inline-block px-4 py-1.5 rounded-full bg-secondary text-secondary-foreground text-sm font-medium mb-4">
               Why Choose Us
             </span>
@@ -44,8 +50,10 @@ const WhyEpiqU = () => {
             {reasons.map((reason, index) => (
               <div
                 key={reason.title}
-                className="glass-card rounded-2xl p-6 animate-fade-up hover:scale-[1.02] transition-transform duration-300"
-                style={{ animationDelay: `${index * 100}ms` }}
+                className={`glass-card rounded-2xl p-6 hover:scale-[1.02] transition-all duration-500 ${
+                  isInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+                }`}
+                style={{ transitionDelay: isInView ? `${(index + 1) * 150}ms` : '0ms' }}
               >
                 <div className="flex gap-4">
                   <div className="flex-shrink-0 w-6 h-6 rounded-full bg-foreground flex items-center justify-center mt-0.5">
@@ -63,8 +71,10 @@ const WhyEpiqU = () => {
           <Button 
             variant="default" 
             size="lg"
-            className="animate-fade-up hover:scale-105 transition-transform duration-200"
-            style={{ animationDelay: '400ms' }}
+            className={`hover:scale-105 transition-all duration-500 ${
+              isInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+            }`}
+            style={{ transitionDelay: isInView ? '700ms' : '0ms' }}
           >
             Start Your Journey
             <ArrowRight className="w-4 h-4" />
