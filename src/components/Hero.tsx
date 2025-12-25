@@ -34,7 +34,11 @@ const Hero = () => {
 
           {/* Get Started CTA with Trust Badge */}
           <div className="flex flex-col sm:flex-row items-center justify-center gap-6 animate-fade-up delay-300">
-            <Button size="lg" className="min-w-[180px] gap-2 rounded-full">
+            <Button 
+              size="lg" 
+              className="min-w-[180px] gap-2 rounded-full"
+              onClick={() => document.getElementById('consultation')?.scrollIntoView({ behavior: 'smooth' })}
+            >
               Get Started
               <ArrowUpRight className="w-4 h-4" />
             </Button>
