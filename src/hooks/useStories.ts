@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { collection, query, orderBy, onSnapshot, where } from "firebase/firestore";
+import { collection, query, orderBy, onSnapshot } from "firebase/firestore";
 import { db } from "@/lib/firebase";
 import { ClientStory } from "@/types/story";
 
@@ -11,28 +11,37 @@ export const useStories = (publishedOnly = true) => {
   useEffect(() => {
     const storiesRef = collection(db, "stories");
     
-    let q = query(storiesRef, orderBy("createdAt", "desc"));
-    
-    if (publishedOnly) {
-      q = query(storiesRef, where("published", "==", true), orderBy("createdAt", "desc"));
-    }
+    // Fetch all stories and filter client-side to avoid needing a composite index
+    const q = query(storiesRef, orderBy("createdAt", "desc"));
 
     const unsubscribe = onSnapshot(
       q,
       (snapshot) => {
-        const storiesData = snapshot.docs.map((doc) => ({
-          id: doc.id,
-          ...doc.data(),
-          createdAt: doc.data().createdAt?.toDate() || new Date(),
-          updatedAt: doc.data().updatedAt?.toDate() || new Date(),
-        })) as ClientStory[];
+        console.log("Firestore snapshot received:", snapshot.docs.length, "documents");
+        
+        let storiesData = snapshot.docs.map((doc) => {
+          const data = doc.data();
+          console.log("Story document:", doc.id, data);
+          return {
+            id: doc.id,
+            ...data,
+            createdAt: data.createdAt?.toDate() || new Date(),
+            updatedAt: data.updatedAt?.toDate() || new Date(),
+          };
+        }) as ClientStory[];
+        
+        // Filter client-side if publishedOnly is true
+        if (publishedOnly) {
+          storiesData = storiesData.filter(story => story.published === true);
+          console.log("After filtering for published:", storiesData.length, "stories");
+        }
         
         setStories(storiesData);
         setLoading(false);
       },
       (err) => {
         console.error("Error fetching stories:", err);
-        setError("Failed to load stories");
+        setError("Failed to load stories: " + err.message);
         setLoading(false);
       }
     );
