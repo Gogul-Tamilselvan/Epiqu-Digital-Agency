@@ -5,6 +5,7 @@ import ScrollingServices from "@/components/ScrollingServices";
 import Services from "@/components/Services";
 import TrustedBy from "@/components/TrustedBy";
 import WhyEpiqU from "@/components/WhyEpiqU";
+import Products from "@/components/Products";
 import Consultation from "@/components/Consultation";
 import Footer from "@/components/Footer";
 
@@ -28,6 +29,7 @@ const Index = () => {
           <TrustedBy />
           <Services />
           <WhyEpiqU />
+          <Products />
           <Consultation />
         </main>
         <Footer />
