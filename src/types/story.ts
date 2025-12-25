@@ -9,4 +9,6 @@ export interface ClientStory {
   createdAt: Date;
   updatedAt: Date;
   published: boolean;
+  views: number;
+  likes: number;
 }
