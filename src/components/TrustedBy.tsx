@@ -21,7 +21,7 @@ const TrustedBy = () => {
               <div className="flex items-center gap-4 border border-border rounded-xl p-4 md:p-5 bg-background min-w-[220px]">
                 <div className="flex-1">
                   <h3 className="text-xl md:text-2xl font-display font-semibold text-primary">
-                    500+ Clients
+                    10+ Clients
                   </h3>
                   <p className="text-sm text-muted-foreground mt-1">
                     Don't just take our word<br />for it see your self
