@@ -1,14 +1,16 @@
 import { useState, useRef } from "react";
-import { 
-  Bold, 
-  Italic, 
-  Heading1, 
-  Heading2, 
-  List, 
-  ListOrdered, 
-  Link, 
+import { useState, useRef } from "react";
+import type { LucideIcon } from "lucide-react";
+import {
+  Bold,
+  Italic,
+  Heading1,
+  Heading2,
+  List,
+  ListOrdered,
+  Link,
   Quote,
-  Minus
+  Minus,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
