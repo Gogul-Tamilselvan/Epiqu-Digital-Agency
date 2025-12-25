@@ -1,4 +1,5 @@
 import { ArrowUpRight, Briefcase } from "lucide-react";
+import { useRef, useState, useEffect } from "react";
 
 // Import photos
 import digitalMarketingPhoto from "@/assets/services/digital-marketing-photo.jpg";
@@ -60,8 +61,77 @@ const services = [
 ];
 
 const Services = () => {
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const [isDragging, setIsDragging] = useState(false);
+  const [isPaused, setIsPaused] = useState(false);
+  const [startX, setStartX] = useState(0);
+  const [scrollLeft, setScrollLeft] = useState(0);
+
   // Duplicate services for seamless loop
-  const duplicatedServices = [...services, ...services];
+  const duplicatedServices = [...services, ...services, ...services];
+
+  // Auto scroll effect
+  useEffect(() => {
+    const scrollContainer = scrollRef.current;
+    if (!scrollContainer || isPaused || isDragging) return;
+
+    let animationId: number;
+    let scrollPos = scrollContainer.scrollLeft;
+    const speed = 0.5;
+
+    const animate = () => {
+      if (!scrollContainer || isPaused || isDragging) return;
+      
+      scrollPos += speed;
+      
+      // Reset to beginning when reaching the middle (seamless loop)
+      const singleSetWidth = scrollContainer.scrollWidth / 3;
+      if (scrollPos >= singleSetWidth * 2) {
+        scrollPos = singleSetWidth;
+      }
+      
+      scrollContainer.scrollLeft = scrollPos;
+      animationId = requestAnimationFrame(animate);
+    };
+
+    // Start from middle set for seamless looping
+    scrollContainer.scrollLeft = scrollContainer.scrollWidth / 3;
+    animationId = requestAnimationFrame(animate);
+
+    return () => cancelAnimationFrame(animationId);
+  }, [isPaused, isDragging]);
+
+  // Mouse/touch drag handlers
+  const handleMouseDown = (e: React.MouseEvent) => {
+    setIsDragging(true);
+    setStartX(e.pageX - (scrollRef.current?.offsetLeft || 0));
+    setScrollLeft(scrollRef.current?.scrollLeft || 0);
+  };
+
+  const handleMouseMove = (e: React.MouseEvent) => {
+    if (!isDragging || !scrollRef.current) return;
+    e.preventDefault();
+    const x = e.pageX - scrollRef.current.offsetLeft;
+    const walk = (x - startX) * 1.5;
+    scrollRef.current.scrollLeft = scrollLeft - walk;
+  };
+
+  const handleMouseUp = () => {
+    setIsDragging(false);
+  };
+
+  const handleTouchStart = (e: React.TouchEvent) => {
+    setIsDragging(true);
+    setStartX(e.touches[0].pageX - (scrollRef.current?.offsetLeft || 0));
+    setScrollLeft(scrollRef.current?.scrollLeft || 0);
+  };
+
+  const handleTouchMove = (e: React.TouchEvent) => {
+    if (!isDragging || !scrollRef.current) return;
+    const x = e.touches[0].pageX - scrollRef.current.offsetLeft;
+    const walk = (x - startX) * 1.5;
+    scrollRef.current.scrollLeft = scrollLeft - walk;
+  };
 
   return (
     <section id="services" className="relative py-24 md:py-32 overflow-hidden">
@@ -85,13 +155,28 @@ const Services = () => {
           </p>
         </div>
 
-        {/* Services Cards - CSS Auto Scrolling */}
+        {/* Services Cards - Manual + Auto Scrolling */}
         <div className="relative overflow-hidden">
           {/* Gradient masks for smooth edges */}
           <div className="absolute left-0 top-0 bottom-0 w-20 bg-gradient-to-r from-background to-transparent z-10 pointer-events-none" />
           <div className="absolute right-0 top-0 bottom-0 w-20 bg-gradient-to-l from-background to-transparent z-10 pointer-events-none" />
           
-          <div className="flex gap-4 animate-scroll-services">
+          <div
+            ref={scrollRef}
+            className={`flex gap-4 overflow-x-auto scrollbar-hide ${isDragging ? 'cursor-grabbing' : 'cursor-grab'}`}
+            style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
+            onMouseEnter={() => setIsPaused(true)}
+            onMouseLeave={() => {
+              setIsPaused(false);
+              setIsDragging(false);
+            }}
+            onMouseDown={handleMouseDown}
+            onMouseMove={handleMouseMove}
+            onMouseUp={handleMouseUp}
+            onTouchStart={handleTouchStart}
+            onTouchMove={handleTouchMove}
+            onTouchEnd={() => setIsDragging(false)}
+          >
             {duplicatedServices.map((service, index) => (
               <ServiceCard
                 key={`${service.title}-${index}`}
