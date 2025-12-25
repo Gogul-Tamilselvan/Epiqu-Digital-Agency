@@ -14,21 +14,22 @@ const Hero = () => {
       <div className="container mx-auto px-6 relative z-10">
         <div className="max-w-4xl mx-auto text-center">
           {/* Announcement Badge */}
-          <div className="inline-flex items-center gap-2 glass-card px-5 py-2.5 rounded-full mb-8 border-border/30 animate-fade-up">
-            <span className="text-sm text-muted-foreground">Welcome to EpiqU — Your Growth Partner</span>
+          {/* Announcement Badge */}
+          <div className="inline-flex items-center gap-2 glass-card px-5 py-2.5 rounded-full mb-8 border-border/50 bg-foreground/5 animate-fade-up">
+            <span className="text-sm font-medium text-foreground">Welcome to EpiqU — Your Growth Partner</span>
             <ArrowRight className="w-4 h-4 text-foreground" />
           </div>
 
           {/* Headline */}
           <h1 className="text-5xl md:text-6xl lg:text-7xl font-display font-medium leading-[1.1] tracking-tight mb-6 animate-fade-up delay-100">
-            <span className="text-foreground">Digital Marketing</span>
+            <span className="text-foreground">Elevate Your Brand</span>
             <br />
-            <span className="text-foreground">Sailing the World of Ads</span>
+            <span className="text-foreground">With EpiqU</span>
           </h1>
 
           {/* Subheadline */}
           <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-10 leading-relaxed animate-fade-up delay-200">
-            Explore cutting-edge solutions in Meta Ads, Google Ads, and performance marketing.
+            From digital marketing & branding to web development, video production, and influencer campaigns — we deliver 15+ end-to-end creative solutions to scale your business.
           </p>
 
           {/* Get Started CTA with Trust Badge */}
