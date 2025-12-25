@@ -3,20 +3,20 @@ import { Button } from "@/components/ui/button";
 
 const reasons = [
   {
-    title: "Tailored Solutions",
-    description: "Every strategy is custom-built for your unique goals and challenges.",
+    title: "Obsessed with Your Growth",
+    description: "We measure our success by yours. Your wins are our wins.",
   },
   {
-    title: "Proven Results",
-    description: "Track record of delivering measurable growth across industries.",
+    title: "No Cookie-Cutter Strategies",
+    description: "Generic playbooks don't cut it. We craft strategies that fit like a glove.",
   },
   {
-    title: "Dedicated Partnership",
-    description: "We work as an extension of your team, invested in your success.",
+    title: "Always in Your Corner",
+    description: "Think of us as your behind-the-scenes power team, available when you need us.",
   },
   {
-    title: "Full-Stack Expertise",
-    description: "From strategy to execution, we handle every aspect of digital.",
+    title: "End-to-End Execution",
+    description: "From the first spark of an idea to the final pixel, we've got you covered.",
   },
 ];
 
@@ -33,10 +33,10 @@ const WhyEpiqU = () => {
               Why Choose Us
             </span>
             <h2 className="text-4xl md:text-5xl font-display font-medium text-foreground tracking-tight mb-6">
-              Built different, delivers better
+              Why brands stick with us
             </h2>
             <p className="text-lg text-muted-foreground mb-12 leading-relaxed">
-              We don't believe in one-size-fits-all solutions. Every project receives our complete attention, combining creative excellence with strategic precision.
+              We're not just another agency. We're the team that rolls up sleeves, digs deep, and treats your brand like our own obsession.
             </p>
           </div>
 
