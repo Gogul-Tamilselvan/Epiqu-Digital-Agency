@@ -35,10 +35,10 @@ const Navbar = () => {
         {/* Nav Links */}
         <div className="flex items-center gap-8">
           <Link
-            to="/projects"
+            to="/our-clients"
             className="text-sm text-muted-foreground hover:text-foreground transition-colors"
           >
-            Projects
+            Our Clients
           </Link>
           <button
             onClick={handleContactClick}
@@ -72,11 +72,11 @@ const Navbar = () => {
           <div className="absolute top-full mt-2 left-0 right-0 bg-secondary/95 backdrop-blur-xl rounded-2xl p-4 border border-border/50">
             <div className="flex flex-col gap-2">
               <Link
-                to="/projects"
+                to="/our-clients"
                 className="text-sm text-muted-foreground hover:text-foreground transition-colors py-2"
                 onClick={() => setIsOpen(false)}
               >
-                Projects
+                Our Clients
               </Link>
               <button
                 onClick={handleContactClick}
