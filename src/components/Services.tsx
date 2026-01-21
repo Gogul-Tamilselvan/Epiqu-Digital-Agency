@@ -1,5 +1,5 @@
-import { ArrowUpRight, Briefcase } from "lucide-react";
-import { useRef, useState, useEffect } from "react";
+import { ArrowUpRight } from "lucide-react";
+import { useState } from "react";
 
 // Import photos
 import digitalMarketingPhoto from "@/assets/services/digital-marketing-photo.jpg";
@@ -13,179 +13,156 @@ import videoProductionPhoto from "@/assets/services/video-production-photo.jpg";
 import socialMediaPhoto from "@/assets/services/social-media-photo.jpg";
 import paidAdvertisingPhoto from "@/assets/services/paid-advertising-photo.jpg";
 
-interface ServiceCardProps {
-  image: string;
+const services = [
+  { 
+    image: digitalMarketingPhoto, 
+    title: "Digital Marketing",
+    description: "Strategic digital campaigns that drive growth, engagement, and measurable results for your brand."
+  },
+  { 
+    image: influencerMarketingPhoto, 
+    title: "Influencer Marketing",
+    description: "Connect with the right influencers to amplify your message and reach your target audience authentically."
+  },
+  { 
+    image: brandingPhoto, 
+    title: "Branding",
+    description: "Build a powerful brand identity that resonates with your audience and sets you apart from competitors."
+  },
+  { 
+    image: logoDesignPhoto, 
+    title: "Logo Design",
+    description: "Create memorable logos that capture your brand essence and leave a lasting impression."
+  },
+  { 
+    image: webDevelopmentPhoto, 
+    title: "Web Development",
+    description: "Custom websites and applications built with modern technologies for optimal performance."
+  },
+  { 
+    image: ugcCreationPhoto, 
+    title: "UGC Creation",
+    description: "Authentic user-generated content that builds trust and drives organic engagement."
+  },
+  { 
+    image: videoEditingPhoto, 
+    title: "Video Editing",
+    description: "Professional video editing that transforms raw footage into compelling visual stories."
+  },
+  { 
+    image: videoProductionPhoto, 
+    title: "Video Production",
+    description: "End-to-end video production services from concept to final delivery."
+  },
+  { 
+    image: socialMediaPhoto, 
+    title: "Social Media",
+    description: "Strategic social media management to grow your presence and engage your community."
+  },
+  { 
+    image: paidAdvertisingPhoto, 
+    title: "Paid Advertising",
+    description: "Data-driven ad campaigns across platforms to maximize your ROI and reach."
+  },
+];
+
+interface ServiceRowProps {
+  index: number;
   title: string;
+  description: string;
+  image: string;
+  isActive: boolean;
+  onHover: () => void;
+  onLeave: () => void;
 }
 
-const ServiceCard = ({ image, title }: ServiceCardProps) => {
+const ServiceRow = ({ index, title, description, image, isActive, onHover, onLeave }: ServiceRowProps) => {
+  const number = String(index + 1).padStart(2, '0');
+  
   return (
-    <div className="group relative flex-shrink-0 w-[220px] md:w-[260px] h-[320px] md:h-[380px] rounded-2xl overflow-hidden cursor-pointer">
-      {/* Image */}
-      <img
-        src={image}
-        alt={title}
-        loading="lazy"
-        className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-      />
-
-      {/* Gradient overlay */}
-      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
-
-      {/* Arrow button */}
-      <div className="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 transform translate-y-2 group-hover:translate-y-0">
-        <ArrowUpRight className="w-5 h-5 text-white" />
-      </div>
-
-      {/* Title */}
-      <div className="absolute bottom-0 left-0 right-0 p-5">
-        <h3 className="text-lg md:text-xl font-display font-medium text-white">
-          {title}
-        </h3>
+    <div 
+      className={`group relative border-b border-border/50 transition-all duration-500 cursor-pointer ${
+        isActive ? 'bg-foreground text-background' : 'bg-transparent hover:bg-foreground/5'
+      }`}
+      onMouseEnter={onHover}
+      onMouseLeave={onLeave}
+    >
+      <div className="container mx-auto px-6">
+        <div className="flex items-center py-6 md:py-8 gap-4 md:gap-8">
+          {/* Number */}
+          <span className={`text-sm font-medium w-8 ${isActive ? 'text-background/60' : 'text-muted-foreground'}`}>
+            {number}
+          </span>
+          
+          {/* Title */}
+          <h3 className={`text-xl md:text-2xl lg:text-3xl font-display font-medium uppercase tracking-wide min-w-[200px] md:min-w-[280px] ${
+            isActive ? 'text-background' : 'text-foreground'
+          }`}>
+            {title}
+          </h3>
+          
+          {/* Description */}
+          <p className={`hidden md:block flex-1 text-sm md:text-base max-w-md ${
+            isActive ? 'text-background/80' : 'text-muted-foreground'
+          }`}>
+            {description}
+          </p>
+          
+          {/* Image (shows on active) */}
+          <div className={`hidden lg:block relative w-32 h-20 overflow-hidden rounded-lg transition-all duration-500 ${
+            isActive ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-4'
+          }`}>
+            <img 
+              src={image} 
+              alt={title}
+              className="w-full h-full object-cover transform rotate-3 scale-110"
+            />
+          </div>
+          
+          {/* Arrow Button */}
+          <div className={`ml-auto w-10 h-10 md:w-12 md:h-12 rounded-full border flex items-center justify-center transition-all duration-300 ${
+            isActive 
+              ? 'border-background/30 bg-background text-foreground' 
+              : 'border-border group-hover:border-foreground group-hover:bg-foreground group-hover:text-background'
+          }`}>
+            <ArrowUpRight className="w-4 h-4 md:w-5 md:h-5" />
+          </div>
+        </div>
       </div>
     </div>
   );
 };
 
-const services = [
-  { image: digitalMarketingPhoto, title: "Digital Marketing" },
-  { image: influencerMarketingPhoto, title: "Influencer Marketing" },
-  { image: brandingPhoto, title: "Branding" },
-  { image: logoDesignPhoto, title: "Logo Design" },
-  { image: webDevelopmentPhoto, title: "Web Development" },
-  { image: ugcCreationPhoto, title: "UGC Creation" },
-  { image: videoEditingPhoto, title: "Video Editing" },
-  { image: videoProductionPhoto, title: "Video Production" },
-  { image: socialMediaPhoto, title: "Social Media" },
-  { image: paidAdvertisingPhoto, title: "Paid Advertising" },
-];
-
 const Services = () => {
-  const scrollRef = useRef<HTMLDivElement>(null);
-  const [isDragging, setIsDragging] = useState(false);
-  const [isPaused, setIsPaused] = useState(false);
-  const [startX, setStartX] = useState(0);
-  const [scrollLeft, setScrollLeft] = useState(0);
-
-  // Duplicate services for seamless loop
-  const duplicatedServices = [...services, ...services, ...services];
-
-  // Auto scroll effect
-  useEffect(() => {
-    const scrollContainer = scrollRef.current;
-    if (!scrollContainer || isPaused || isDragging) return;
-
-    let animationId: number;
-    let scrollPos = scrollContainer.scrollLeft;
-    const speed = 0.5;
-
-    const animate = () => {
-      if (!scrollContainer || isPaused || isDragging) return;
-      
-      scrollPos += speed;
-      
-      // Reset to beginning when reaching the middle (seamless loop)
-      const singleSetWidth = scrollContainer.scrollWidth / 3;
-      if (scrollPos >= singleSetWidth * 2) {
-        scrollPos = singleSetWidth;
-      }
-      
-      scrollContainer.scrollLeft = scrollPos;
-      animationId = requestAnimationFrame(animate);
-    };
-
-    // Start from middle set for seamless looping
-    scrollContainer.scrollLeft = scrollContainer.scrollWidth / 3;
-    animationId = requestAnimationFrame(animate);
-
-    return () => cancelAnimationFrame(animationId);
-  }, [isPaused, isDragging]);
-
-  // Mouse/touch drag handlers
-  const handleMouseDown = (e: React.MouseEvent) => {
-    setIsDragging(true);
-    setStartX(e.pageX - (scrollRef.current?.offsetLeft || 0));
-    setScrollLeft(scrollRef.current?.scrollLeft || 0);
-  };
-
-  const handleMouseMove = (e: React.MouseEvent) => {
-    if (!isDragging || !scrollRef.current) return;
-    e.preventDefault();
-    const x = e.pageX - scrollRef.current.offsetLeft;
-    const walk = (x - startX) * 1.5;
-    scrollRef.current.scrollLeft = scrollLeft - walk;
-  };
-
-  const handleMouseUp = () => {
-    setIsDragging(false);
-  };
-
-  const handleTouchStart = (e: React.TouchEvent) => {
-    setIsDragging(true);
-    setStartX(e.touches[0].pageX - (scrollRef.current?.offsetLeft || 0));
-    setScrollLeft(scrollRef.current?.scrollLeft || 0);
-  };
-
-  const handleTouchMove = (e: React.TouchEvent) => {
-    if (!isDragging || !scrollRef.current) return;
-    const x = e.touches[0].pageX - scrollRef.current.offsetLeft;
-    const walk = (x - startX) * 1.5;
-    scrollRef.current.scrollLeft = scrollLeft - walk;
-  };
+  const [activeIndex, setActiveIndex] = useState<number | null>(0);
 
   return (
-    <section id="services" className="relative py-24 md:py-32 overflow-hidden">
-      {/* Background */}
-      <div className="absolute inset-0 bg-background" />
-
-      <div className="container mx-auto px-6 relative z-10">
+    <section id="services" className="relative py-24 md:py-32 overflow-hidden bg-background">
+      <div className="container mx-auto px-6">
         {/* Header */}
-        <div className="text-center mb-12">
-          <div className="flex items-center justify-center gap-2 mb-4">
-            <div className="w-8 h-8 rounded-lg bg-secondary flex items-center justify-center">
-              <Briefcase className="w-4 h-4 text-foreground" />
-            </div>
-            <span className="text-sm font-medium text-muted-foreground">Our services</span>
-          </div>
-          <h2 className="text-5xl md:text-6xl lg:text-7xl font-display font-medium text-foreground leading-[1.1] tracking-tight mb-6">
-            What we can do<br />for you
+        <div className="text-center mb-16 md:mb-20">
+          <h2 className="text-4xl md:text-5xl lg:text-6xl font-display font-medium text-foreground leading-tight tracking-tight">
+            OUR AGENCY PROVIDES THESE
+            <br />
+            <span className="italic font-normal">SERVICES</span>
           </h2>
-          <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto">
-            From strategy to execution, we provide comprehensive digital solutions tailored to your needs.
-          </p>
         </div>
+      </div>
 
-        {/* Services Cards - Manual + Auto Scrolling */}
-        <div className="relative overflow-hidden">
-          {/* Gradient masks for smooth edges */}
-          <div className="absolute left-0 top-0 bottom-0 w-20 bg-gradient-to-r from-background to-transparent z-10 pointer-events-none" />
-          <div className="absolute right-0 top-0 bottom-0 w-20 bg-gradient-to-l from-background to-transparent z-10 pointer-events-none" />
-          
-          <div
-            ref={scrollRef}
-            className={`flex gap-4 overflow-x-auto scrollbar-hide ${isDragging ? 'cursor-grabbing' : 'cursor-grab'}`}
-            style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
-            onMouseEnter={() => setIsPaused(true)}
-            onMouseLeave={() => {
-              setIsPaused(false);
-              setIsDragging(false);
-            }}
-            onMouseDown={handleMouseDown}
-            onMouseMove={handleMouseMove}
-            onMouseUp={handleMouseUp}
-            onTouchStart={handleTouchStart}
-            onTouchMove={handleTouchMove}
-            onTouchEnd={() => setIsDragging(false)}
-          >
-            {duplicatedServices.map((service, index) => (
-              <ServiceCard
-                key={`${service.title}-${index}`}
-                image={service.image}
-                title={service.title}
-              />
-            ))}
-          </div>
-        </div>
+      {/* Services List */}
+      <div className="border-t border-border/50">
+        {services.map((service, index) => (
+          <ServiceRow
+            key={service.title}
+            index={index}
+            title={service.title}
+            description={service.description}
+            image={service.image}
+            isActive={activeIndex === index}
+            onHover={() => setActiveIndex(index)}
+            onLeave={() => setActiveIndex(null)}
+          />
+        ))}
       </div>
     </section>
   );
