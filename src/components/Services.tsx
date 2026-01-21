@@ -1,5 +1,5 @@
 import { ArrowUpRight } from "lucide-react";
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 
 // Import photos
 import digitalMarketingPhoto from "@/assets/services/digital-marketing-photo.jpg";
@@ -78,12 +78,39 @@ interface ServiceRowProps {
 
 const ServiceRow = ({ index, title, description, image, isActive, onHover, onLeave }: ServiceRowProps) => {
   const number = String(index + 1).padStart(2, '0');
+  const rowRef = useRef<HTMLDivElement>(null);
+  const [isVisible, setIsVisible] = useState(false);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.1, rootMargin: "0px 0px -50px 0px" }
+    );
+
+    if (rowRef.current) {
+      observer.observe(rowRef.current);
+    }
+
+    return () => observer.disconnect();
+  }, []);
   
   return (
     <div 
+      ref={rowRef}
       className={`group relative border-b border-border/50 transition-all duration-500 cursor-pointer ${
         isActive ? 'bg-foreground text-background' : 'bg-transparent hover:bg-foreground/5'
-      }`}
+      } ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}
+      style={{ 
+        transitionProperty: 'opacity, transform, background-color, color',
+        transitionDuration: '0.6s',
+        transitionDelay: isVisible ? `${index * 0.05}s` : '0s',
+        transitionTimingFunction: 'cubic-bezier(0.25, 0.46, 0.45, 0.94)'
+      }}
       onMouseEnter={onHover}
       onMouseLeave={onLeave}
     >
