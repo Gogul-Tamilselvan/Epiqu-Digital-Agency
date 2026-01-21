@@ -74,9 +74,10 @@ interface ServiceRowProps {
   isActive: boolean;
   onHover: () => void;
   onLeave: () => void;
+  scrollProgress: number;
 }
 
-const ServiceRow = ({ index, title, description, image, isActive, onHover, onLeave }: ServiceRowProps) => {
+const ServiceRow = ({ index, title, description, image, isActive, onHover, onLeave, scrollProgress }: ServiceRowProps) => {
   const number = String(index + 1).padStart(2, '0');
   const rowRef = useRef<HTMLDivElement>(null);
   const [isVisible, setIsVisible] = useState(false);
@@ -98,14 +99,18 @@ const ServiceRow = ({ index, title, description, image, isActive, onHover, onLea
 
     return () => observer.disconnect();
   }, []);
+
+  // Parallax offset based on index - alternating directions for visual interest
+  const parallaxOffset = (index % 2 === 0 ? 1 : -1) * scrollProgress * (20 + index * 2);
   
   return (
     <div 
       ref={rowRef}
       className={`group relative border-b border-border/50 transition-all duration-500 cursor-pointer ${
         isActive ? 'bg-foreground text-background' : 'bg-transparent hover:bg-foreground/5'
-      } ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}
+      } ${isVisible ? 'opacity-100' : 'opacity-0'}`}
       style={{ 
+        transform: `translateX(${parallaxOffset}px) translateY(${isVisible ? 0 : 32}px)`,
         transitionProperty: 'opacity, transform, background-color, color',
         transitionDuration: '0.6s',
         transitionDelay: isVisible ? `${index * 0.05}s` : '0s',
@@ -162,13 +167,44 @@ const ServiceRow = ({ index, title, description, image, isActive, onHover, onLea
 
 const Services = () => {
   const [activeIndex, setActiveIndex] = useState<number | null>(0);
+  const [scrollProgress, setScrollProgress] = useState(0);
+  const sectionRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      if (!sectionRef.current) return;
+      
+      const rect = sectionRef.current.getBoundingClientRect();
+      const windowHeight = window.innerHeight;
+      const sectionHeight = rect.height;
+      
+      // Calculate progress: 0 when section enters viewport, 1 when it leaves
+      const start = windowHeight;
+      const end = -sectionHeight;
+      const current = rect.top;
+      
+      const progress = Math.max(0, Math.min(1, (start - current) / (start - end)));
+      setScrollProgress(progress);
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    handleScroll(); // Initial call
+    
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   return (
-    <section id="services" className="relative py-24 md:py-32 overflow-hidden bg-background">
+    <section ref={sectionRef} id="services" className="relative py-24 md:py-32 overflow-hidden bg-background">
       <div className="container mx-auto px-6">
         {/* Header */}
         <div className="text-center mb-16 md:mb-20">
-          <h2 className="text-4xl md:text-5xl lg:text-6xl font-display font-medium text-foreground leading-tight tracking-tight">
+          <h2 
+            className="text-4xl md:text-5xl lg:text-6xl font-display font-medium text-foreground leading-tight tracking-tight"
+            style={{
+              transform: `translateY(${scrollProgress * -30}px)`,
+              opacity: 1 - scrollProgress * 0.3
+            }}
+          >
             OUR AGENCY PROVIDES THESE
             <br />
             <span className="italic font-normal">SERVICES</span>
@@ -188,6 +224,7 @@ const Services = () => {
             isActive={activeIndex === index}
             onHover={() => setActiveIndex(index)}
             onLeave={() => setActiveIndex(null)}
+            scrollProgress={scrollProgress}
           />
         ))}
       </div>
