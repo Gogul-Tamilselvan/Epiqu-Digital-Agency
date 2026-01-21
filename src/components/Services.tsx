@@ -100,8 +100,9 @@ const ServiceRow = ({ index, title, description, image, isActive, onHover, onLea
     return () => observer.disconnect();
   }, []);
 
-  // Parallax offset based on index - alternating directions for visual interest
-  const parallaxOffset = (index % 2 === 0 ? 1 : -1) * scrollProgress * (20 + index * 2);
+  // Parallax offset - reduced horizontal + added vertical movement
+  const horizontalOffset = (index % 2 === 0 ? 1 : -1) * scrollProgress * (10 + index * 1.5);
+  const verticalOffset = scrollProgress * (5 + index * 2) * -1;
   
   return (
     <div 
@@ -110,7 +111,7 @@ const ServiceRow = ({ index, title, description, image, isActive, onHover, onLea
         isActive ? 'bg-foreground text-background' : 'bg-transparent hover:bg-foreground/5'
       } ${isVisible ? 'opacity-100' : 'opacity-0'}`}
       style={{ 
-        transform: `translateX(${parallaxOffset}px) translateY(${isVisible ? 0 : 32}px)`,
+        transform: `translateX(${horizontalOffset}px) translateY(${isVisible ? verticalOffset : 32}px)`,
         transitionProperty: 'opacity, transform, background-color, color',
         transitionDuration: '0.6s',
         transitionDelay: isVisible ? `${index * 0.05}s` : '0s',
