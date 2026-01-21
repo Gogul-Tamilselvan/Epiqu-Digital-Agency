@@ -48,18 +48,23 @@ const StoryDetail = () => {
           
           setStory(storyData);
           setLikeCount(storyData.likes);
+          setLoading(false);
           
-          // Increment view count
-          await updateDoc(docRef, {
-            views: increment(1)
-          });
+          // Increment view count separately (don't fail the whole page if this fails)
+          try {
+            await updateDoc(docRef, {
+              views: increment(1)
+            });
+          } catch (viewErr) {
+            console.warn("Could not update view count:", viewErr);
+          }
         } else {
           setError("Story not found");
+          setLoading(false);
         }
       } catch (err) {
         console.error("Error fetching story:", err);
         setError("Failed to load story");
-      } finally {
         setLoading(false);
       }
     };
