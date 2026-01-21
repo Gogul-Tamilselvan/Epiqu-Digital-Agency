@@ -208,7 +208,7 @@ const Services = () => {
           >
             OUR AGENCY PROVIDES THESE
             <br />
-            <span className="italic font-normal">SERVICES</span>
+            <span className="font-normal">SERVICES</span>
           </h2>
         </div>
       </div>
