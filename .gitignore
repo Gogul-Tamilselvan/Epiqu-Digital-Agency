@@ -12,6 +12,11 @@ dist
 dist-ssr
 *.local
 
+# Environment variables — use Vercel dashboard for these
+.env
+.env.*
+!.env.example
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
