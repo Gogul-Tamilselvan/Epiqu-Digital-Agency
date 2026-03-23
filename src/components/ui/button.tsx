@@ -21,6 +21,8 @@ const buttonVariants = cva(
         // Pill variants
         pill: "rounded-full bg-secondary/80 text-secondary-foreground border border-border/50 hover:bg-secondary",
         pillDark: "rounded-full bg-primary text-primary-foreground hover:bg-primary/90",
+        // Epic Green pill variant matches reference image
+        epicGreen: "rounded-full border border-[#9CF08B] bg-[#0B1C0B]/80 backdrop-blur-sm text-[#9CF08B] hover:bg-[#9CF08B]/10 transition-colors h-auto p-1.5 pr-6 flex items-center gap-3",
       },
       size: {
         default: "h-10 px-5 py-2",

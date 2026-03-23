@@ -4,9 +4,11 @@ import Hero from "@/components/Hero";
 import ScrollingServices from "@/components/ScrollingServices";
 import Services from "@/components/Services";
 import TrustedBy from "@/components/TrustedBy";
+import AboutUs from "@/components/AboutUs";
 import WhyEpiqU from "@/components/WhyEpiqU";
-import Products from "@/components/Products";
-import Consultation from "@/components/Consultation";
+import Process from "@/components/Process";
+import Testimonials from "@/components/Testimonials";
+import CTA from "@/components/CTA";
 import Footer from "@/components/Footer";
 
 const Index = () => {
@@ -21,16 +23,18 @@ const Index = () => {
         <meta name="keywords" content="digital agency, branding, marketing, web development, digital solutions" />
       </Helmet>
 
-      <div className="noise-overlay min-h-screen bg-background">
+      <div className="min-h-screen">
         <Navbar />
         <main>
           <Hero />
           <ScrollingServices />
           <TrustedBy />
-          <Services />
+          <AboutUs />
           <WhyEpiqU />
-          <Products />
-          <Consultation />
+          <Process />
+          <Services />
+          <Testimonials />
+          <CTA />
         </main>
         <Footer />
       </div>

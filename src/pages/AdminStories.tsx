@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { Plus, Edit, Trash2, Eye, EyeOff, LogOut, X, ImagePlus } from "lucide-react";
-import { collection, addDoc, updateDoc, deleteDoc, doc, serverTimestamp } from "firebase/firestore";
+import { collection, addDoc, updateDoc, deleteDoc, doc, serverTimestamp, setDoc, getDoc } from "firebase/firestore";
 import { db } from "@/lib/firebase";
 import { useAuth } from "@/hooks/useAuth";
 import { useStories } from "@/hooks/useStories";
@@ -55,6 +55,9 @@ const initialForm: StoryForm = {
   published: false,
 };
 
+const generateSlug = (text: string) => 
+  text.toString().toLowerCase().trim().replace(/\s+/g, '-').replace(/[^\w\-]+/g, '').replace(/\-\-+/g, '-');
+
 const AdminStories = () => {
   const { user, loading: authLoading, logout } = useAuth();
   const { stories, loading: storiesLoading } = useStories(false);
@@ -89,9 +92,24 @@ const AdminStories = () => {
         });
         toast({ title: "Story updated successfully" });
       } else {
-        // Create new story
-        await addDoc(collection(db, "stories"), {
+        // Create new story with slug as ID
+        const slug = generateSlug(form.title || "story");
+        const docRef = doc(db, "stories", slug);
+        
+        const docSnap = await getDoc(docRef);
+        if (docSnap.exists()) {
+           toast({ 
+             title: "Slug already exists", 
+             description: "This story title or slug is already taken.", 
+             variant: "destructive" 
+           });
+           setIsSubmitting(false);
+           return;
+        }
+
+        await setDoc(docRef, {
           ...form,
+          slug,
           createdAt: serverTimestamp(),
           updatedAt: serverTimestamp(),
         });
@@ -186,7 +204,7 @@ const AdminStories = () => {
 
       <div className="noise-overlay min-h-screen bg-background">
         <Navbar />
-        <main className="pt-24 pb-16">
+        <main className="pt-40 pb-16">
           <div className="container mx-auto px-6">
             {/* Header */}
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8">
@@ -253,7 +271,7 @@ const AdminStories = () => {
                       </div>
 
                       <div className="space-y-2">
-                        <Label htmlFor="coverImage">Cover Image URL</Label>
+                        <Label htmlFor="coverImage">Cover Image Link (URL)</Label>
                         <Input
                           id="coverImage"
                           value={form.coverImage}
@@ -266,7 +284,7 @@ const AdminStories = () => {
                       {/* Result Images */}
                       <div className="space-y-3">
                         <div className="flex items-center justify-between">
-                          <Label>Result Images (Gallery)</Label>
+                          <Label>Result Links (Gallery URLs)</Label>
                           <Button
                             type="button"
                             variant="outline"
@@ -274,12 +292,12 @@ const AdminStories = () => {
                             onClick={addResultImage}
                             className="gap-1"
                           >
-                            <ImagePlus className="w-4 h-4" /> Add Image
+                            <ImagePlus className="w-4 h-4" /> Add Link
                           </Button>
                         </div>
                         {form.resultImages.length === 0 ? (
                           <p className="text-sm text-muted-foreground py-4 text-center border border-dashed border-border rounded-lg">
-                            No result images added yet. Click "Add Image" to showcase client results.
+                            No result image links added yet. Click "Add Link" to showcase client results.
                           </p>
                         ) : (
                           <div className="space-y-2">

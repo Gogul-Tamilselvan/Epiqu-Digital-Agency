@@ -14,14 +14,14 @@ const TrustedBy = () => {
 
   return (
     <section className="relative py-12 md:py-16 overflow-hidden">
-      {/* Background */}
-      <div className="absolute inset-0 bg-muted/30" />
+      {/* Removed old opaque background to show global glassy effect */}
+      <div className="absolute inset-0" />
 
       <div className="container mx-auto px-6 relative z-10">
         <div className="max-w-5xl mx-auto">
           <div 
             ref={ref as React.RefObject<HTMLDivElement>}
-            className={`bg-card rounded-2xl p-6 md:p-8 shadow-sm transition-all duration-700 ${
+            className={`bg-black/30 backdrop-blur-xl rounded-2xl p-6 md:p-8 shadow-2xl border border-white/10 transition-all duration-700 ${
               isInView ? 'opacity-100 translate-y-0 scale-100' : 'opacity-0 translate-y-8 scale-95'
             }`}
           >
@@ -29,20 +29,20 @@ const TrustedBy = () => {
               {/* Left - Client Card */}
               <Link 
                 to="/our-clients"
-                className={`flex items-center gap-4 border border-border rounded-xl p-4 md:p-5 bg-background min-w-[220px] hover:bg-secondary/50 transition-all duration-300 hover:scale-[1.02] cursor-pointer ${
+                className={`flex items-center gap-4 border border-white/10 rounded-xl p-4 md:p-5 bg-black/40 min-w-[220px] hover:bg-black/60 transition-all duration-300 hover:scale-[1.02] cursor-pointer shadow-lg ${
                   isInView ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-8'
                 }`}
                 style={{ transitionDelay: isInView ? '200ms' : '0ms' }}
               >
                 <div className="flex-1">
-                  <h3 className="text-xl md:text-2xl font-display font-semibold text-primary">
+                  <h3 className="text-xl md:text-2xl font-display font-semibold text-white">
                     10+ Clients
                   </h3>
-                  <p className="text-sm text-muted-foreground mt-1">
+                  <p className="text-sm text-zinc-400 mt-1">
                     Don't just take our word<br />for it see your self
                   </p>
                 </div>
-                <ArrowRight className="w-5 h-5 text-foreground" />
+                <ArrowRight className="w-5 h-5 text-zinc-400" />
               </Link>
 
               {/* Right - Partner Logos */}
@@ -83,7 +83,7 @@ const TrustedBy = () => {
                           <circle cx="8" cy="12" r="1.5" fill="#000"/>
                           <circle cx="16" cy="12" r="1.5" fill="#000"/>
                         </svg>
-                        <span className="text-lg font-semibold text-foreground">
+                        <span className="text-lg font-semibold text-white">
                           Tripadvisor
                         </span>
                       </>
@@ -97,7 +97,7 @@ const TrustedBy = () => {
                         </svg>
                         <span className="text-lg font-semibold">
                           <span style={{ color: "#4285f4" }}>Google</span>
-                          <span className="text-foreground"> Fonts</span>
+                          <span className="text-white"> Fonts</span>
                         </span>
                       </>
                     )}

@@ -1,234 +1,398 @@
-import { ArrowUpRight } from "lucide-react";
-import { useState, useRef, useEffect } from "react";
-
-// Import photos
-import digitalMarketingPhoto from "@/assets/services/digital-marketing-photo.jpg";
-import influencerMarketingPhoto from "@/assets/services/influencer-marketing-photo.jpg";
-import brandingPhoto from "@/assets/services/branding-photo.jpg";
-import logoDesignPhoto from "@/assets/services/logo-design-photo.jpg";
-import webDevelopmentPhoto from "@/assets/services/web-development-photo.jpg";
-import ugcCreationPhoto from "@/assets/services/ugc-creation-photo.jpg";
-import videoEditingPhoto from "@/assets/services/video-editing-photo.jpg";
-import videoProductionPhoto from "@/assets/services/video-production-photo.jpg";
-import socialMediaPhoto from "@/assets/services/social-media-photo.jpg";
-import paidAdvertisingPhoto from "@/assets/services/paid-advertising-photo.jpg";
+import { ArrowLeft, ArrowRight, Cloud, Cpu, AppWindow, Smartphone, Database, Network, Server, Webhook, BarChart, TrendingUp, Users, Star, Compass, Sparkles, PenTool, LayoutTemplate, Heart, Scissors, Video, MessageSquare, ThumbsUp, Target, MousePointerClick } from "lucide-react";
+import { useRef, useEffect } from "react";
 
 const services = [
   { 
-    image: digitalMarketingPhoto, 
     title: "Digital Marketing",
     description: "Strategic digital campaigns that drive growth, engagement, and measurable results for your brand."
   },
   { 
-    image: influencerMarketingPhoto, 
     title: "Influencer Marketing",
     description: "Connect with the right influencers to amplify your message and reach your target audience authentically."
   },
   { 
-    image: brandingPhoto, 
     title: "Branding",
     description: "Build a powerful brand identity that resonates with your audience and sets you apart from competitors."
   },
   { 
-    image: logoDesignPhoto, 
     title: "Logo Design",
     description: "Create memorable logos that capture your brand essence and leave a lasting impression."
   },
   { 
-    image: webDevelopmentPhoto, 
     title: "Web Development",
     description: "Custom websites and applications built with modern technologies for optimal performance."
   },
   { 
-    image: ugcCreationPhoto, 
     title: "UGC Creation",
     description: "Authentic user-generated content that builds trust and drives organic engagement."
   },
   { 
-    image: videoEditingPhoto, 
     title: "Video Editing",
     description: "Professional video editing that transforms raw footage into compelling visual stories."
   },
   { 
-    image: videoProductionPhoto, 
     title: "Video Production",
     description: "End-to-end video production services from concept to final delivery."
   },
   { 
-    image: socialMediaPhoto, 
     title: "Social Media",
     description: "Strategic social media management to grow your presence and engage your community."
   },
   { 
-    image: paidAdvertisingPhoto, 
     title: "Paid Advertising",
     description: "Data-driven ad campaigns across platforms to maximize your ROI and reach."
   },
+  { 
+    title: "SaaS Platforms",
+    description: "Multi-tenant, scalable"
+  },
+  { 
+    title: "AI Systems",
+    description: "LLMs, agents, automation"
+  },
+  { 
+    title: "Web Applications",
+    description: "React, Next.js, MERN"
+  },
+  { 
+    title: "Mobile Apps",
+    description: "Cross-platform native"
+  },
+  { 
+    title: "Data Platforms",
+    description: "Visualization & analytics"
+  },
+  { 
+    title: "API Systems",
+    description: "Microservices & integrations"
+  }
 ];
 
-interface ServiceRowProps {
-  index: number;
-  title: string;
-  description: string;
-  image: string;
-  isActive: boolean;
-  onHover: () => void;
-  onLeave: () => void;
-  scrollProgress: number;
-}
+const ServiceIllustration = ({ title }: { title: string }) => {
+  const containerClass = "w-full h-full bg-[#030604] flex items-center justify-center relative overflow-hidden group-hover:scale-[1.03] transition-transform duration-700";
+  const gridClass = "absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:20px_20px]";
 
-const ServiceRow = ({ index, title, description, image, isActive, onHover, onLeave, scrollProgress }: ServiceRowProps) => {
-  const number = String(index + 1).padStart(2, '0');
-  const rowRef = useRef<HTMLDivElement>(null);
-  const [isVisible, setIsVisible] = useState(false);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.1, rootMargin: "0px 0px -50px 0px" }
-    );
-
-    if (rowRef.current) {
-      observer.observe(rowRef.current);
-    }
-
-    return () => observer.disconnect();
-  }, []);
-
-  // Parallax offset - reduced horizontal + added vertical movement
-  const horizontalOffset = (index % 2 === 0 ? 1 : -1) * scrollProgress * (10 + index * 1.5);
-  const verticalOffset = scrollProgress * (5 + index * 2) * -1;
-  
-  return (
-    <div 
-      ref={rowRef}
-      className={`group relative border-b border-border/50 transition-all duration-500 cursor-pointer ${
-        isActive ? 'bg-foreground text-background' : 'bg-transparent hover:bg-foreground/5'
-      } ${isVisible ? 'opacity-100' : 'opacity-0'}`}
-      style={{ 
-        transform: `translateX(${horizontalOffset}px) translateY(${isVisible ? verticalOffset : 32}px)`,
-        transitionProperty: 'opacity, transform, background-color, color',
-        transitionDuration: '0.6s',
-        transitionDelay: isVisible ? `${index * 0.05}s` : '0s',
-        transitionTimingFunction: 'cubic-bezier(0.25, 0.46, 0.45, 0.94)'
-      }}
-      onMouseEnter={onHover}
-      onMouseLeave={onLeave}
-    >
-      <div className="container mx-auto px-6">
-        <div className="flex items-center py-6 md:py-8 gap-4 md:gap-8">
-          {/* Number */}
-          <span className={`text-sm font-medium w-8 ${isActive ? 'text-background/60' : 'text-muted-foreground'}`}>
-            {number}
-          </span>
-          
-          {/* Title */}
-          <h3 className={`text-xl md:text-2xl lg:text-3xl font-display font-medium uppercase tracking-wide min-w-[200px] md:min-w-[280px] ${
-            isActive ? 'text-background' : 'text-foreground'
-          }`}>
-            {title}
-          </h3>
-          
-          {/* Description */}
-          <p className={`hidden md:block flex-1 text-sm md:text-base max-w-md ${
-            isActive ? 'text-background/80' : 'text-muted-foreground'
-          }`}>
-            {description}
-          </p>
-          
-          {/* Image (shows on active) */}
-          <div className={`hidden lg:block relative w-32 h-20 overflow-hidden rounded-lg transition-all duration-500 ${
-            isActive ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-4'
-          }`}>
-            <img 
-              src={image} 
-              alt={title}
-              className="w-full h-full object-cover transform rotate-3 scale-110"
-            />
-          </div>
-          
-          {/* Arrow Button */}
-          <div className={`ml-auto w-10 h-10 md:w-12 md:h-12 rounded-full border flex items-center justify-center transition-all duration-300 ${
-            isActive 
-              ? 'border-background/30 bg-background text-foreground' 
-              : 'border-border group-hover:border-foreground group-hover:bg-foreground group-hover:text-background'
-          }`}>
-            <ArrowUpRight className="w-4 h-4 md:w-5 md:h-5" />
+  switch (title) {
+    case "Digital Marketing":
+      return (
+        <div className={containerClass}>
+          <div className={gridClass} />
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-32 h-32 bg-[#9CF08B]/20 rounded-full blur-3xl opacity-50 group-hover:opacity-100 transition-opacity duration-700" />
+          <BarChart className="w-16 h-16 text-[#9CF08B] relative z-10 group-hover:-translate-y-2 transition-transform duration-500" />
+          <div className="absolute top-6 right-8 w-10 h-10 bg-[#9CF08B]/10 backdrop-blur-md rounded-lg border border-[#9CF08B]/30 flex items-center justify-center rotate-12 group-hover:rotate-0 transition-transform duration-500">
+            <TrendingUp className="w-5 h-5 text-[#9CF08B]" />
           </div>
         </div>
-      </div>
-    </div>
-  );
+      );
+    case "Influencer Marketing":
+      return (
+        <div className={containerClass}>
+          <div className={gridClass} />
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-32 h-32 bg-purple-500/20 rounded-full blur-3xl opacity-50 group-hover:opacity-100 transition-opacity duration-700" />
+          <Users className="w-16 h-16 text-purple-400 relative z-10 group-hover:scale-110 transition-transform duration-500" />
+          <div className="absolute bottom-6 left-6 w-10 h-10 bg-purple-500/10 backdrop-blur-md rounded-full border border-purple-500/30 flex items-center justify-center -rotate-12 group-hover:rotate-12 transition-transform duration-500">
+            <Star className="w-4 h-4 text-purple-300 fill-purple-300" />
+          </div>
+        </div>
+      );
+    case "Branding":
+      return (
+        <div className={containerClass}>
+          <div className={gridClass} />
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-32 h-32 bg-amber-500/20 rounded-full blur-3xl opacity-50 group-hover:opacity-100 transition-opacity duration-700" />
+          <Compass className="w-16 h-16 text-amber-400 relative z-10 group-hover:rotate-45 transition-transform duration-700" />
+          <div className="absolute top-6 left-8 w-8 h-8 bg-amber-500/10 backdrop-blur-md rounded-full border border-amber-500/30 flex items-center justify-center animate-pulse">
+            <Sparkles className="w-4 h-4 text-amber-400" />
+          </div>
+        </div>
+      );
+    case "Logo Design":
+      return (
+        <div className={containerClass}>
+          <div className={gridClass} />
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-32 h-32 bg-pink-500/20 rounded-full blur-3xl opacity-50 group-hover:opacity-100 transition-opacity duration-700" />
+          <PenTool className="w-16 h-16 text-pink-400 relative z-10 group-hover:-rotate-12 transition-transform duration-500" />
+          <div className="absolute right-10 bottom-8 w-12 h-12 bg-transparent border-2 border-dashed border-pink-500/30 rounded-full flex items-center justify-center group-hover:rotate-90 transition-transform duration-1000">
+            <div className="w-4 h-4 bg-pink-400/50 rounded-sm group-hover:bg-pink-400 transition-colors duration-500" />
+          </div>
+        </div>
+      );
+    case "Web Development":
+      return (
+        <div className={containerClass}>
+          <div className={gridClass} />
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-32 h-32 bg-blue-500/20 rounded-full blur-3xl opacity-50 group-hover:opacity-100 transition-opacity duration-700" />
+          <LayoutTemplate className="w-16 h-16 text-blue-400 relative z-10 group-hover:-translate-y-1 transition-transform duration-500" />
+          <div className="absolute top-6 left-1/2 -translate-x-1/2 w-24 h-6 bg-blue-500/10 backdrop-blur-md rounded-md border border-blue-500/30 flex items-center px-2 gap-1.5 group-hover:-translate-y-1 transition-transform duration-500 shadow-xl">
+            <div className="w-2 h-2 rounded-full bg-red-400/80" />
+            <div className="w-2 h-2 rounded-full bg-amber-400/80" />
+            <div className="w-2 h-2 rounded-full bg-green-400/80" />
+          </div>
+        </div>
+      );
+    case "UGC Creation":
+      return (
+        <div className={containerClass}>
+          <div className={gridClass} />
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-32 h-32 bg-rose-500/20 rounded-full blur-3xl opacity-50 group-hover:opacity-100 transition-opacity duration-700" />
+          <Smartphone className="w-16 h-16 text-rose-400 relative z-10 group-hover:scale-110 transition-transform duration-500" />
+          <div className="absolute right-8 top-1/2 -translate-y-1/2 w-10 h-10 bg-rose-500/10 backdrop-blur-md rounded-full border border-rose-500/30 flex items-center justify-center translate-x-4 opacity-0 group-hover:opacity-100 group-hover:-translate-x-2 transition-all duration-500">
+            <Heart className="w-5 h-5 text-rose-400 fill-rose-400" />
+          </div>
+        </div>
+      );
+    case "Video Editing":
+      return (
+        <div className={containerClass}>
+          <div className={gridClass} />
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-32 h-32 bg-indigo-500/20 rounded-full blur-3xl opacity-50 group-hover:opacity-100 transition-opacity duration-700" />
+          <Scissors className="w-14 h-14 text-indigo-400 relative z-10 group-hover:-rotate-45 group-hover:scale-110 transition-transform duration-500" />
+          
+          <div className="absolute bottom-6 left-1/2 -translate-x-1/2 w-3/4 flex gap-1 items-end overflow-hidden px-4">
+             <div className="h-2 w-1/3 bg-indigo-500/40 rounded-sm relative right-0 group-hover:right-full transition-all duration-1000" />
+             <div className="h-4 w-1/4 bg-indigo-400/60 rounded-sm relative right-0 group-hover:right-full transition-all duration-1000 delay-100" />
+             <div className="h-3 w-5/12 bg-indigo-500/30 rounded-sm relative right-0 group-hover:right-full transition-all duration-1000 delay-200" />
+          </div>
+        </div>
+      );
+    case "Video Production":
+      return (
+        <div className={containerClass}>
+          <div className={gridClass} />
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-32 h-32 bg-emerald-500/20 rounded-full blur-3xl opacity-50 group-hover:opacity-100 transition-opacity duration-700" />
+          <Video className="w-16 h-16 text-emerald-400 relative z-10 group-hover:scale-110 transition-transform duration-500" />
+          <div className="absolute top-8 right-10 flex items-center gap-2 bg-emerald-500/10 backdrop-blur-md border border-emerald-500/30 px-2 py-1 rounded-md">
+            <div className="w-3 h-3 rounded-full bg-red-500 animate-pulse" />
+            <span className="text-[10px] font-bold text-emerald-400 tracking-widest">REC</span>
+          </div>
+        </div>
+      );
+    case "Social Media":
+      return (
+        <div className={containerClass}>
+          <div className={gridClass} />
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-32 h-32 bg-cyan-500/20 rounded-full blur-3xl opacity-50 group-hover:opacity-100 transition-opacity duration-700" />
+          <MessageSquare className="w-16 h-16 text-cyan-400 relative z-10 group-hover:-translate-y-2 transition-transform duration-500" />
+          <div className="absolute bottom-6 right-8 w-12 h-12 bg-cyan-500/10 backdrop-blur-md rounded-full border border-cyan-500/30 flex items-center justify-center rotate-12 group-hover:-rotate-12 transition-transform duration-500">
+            <ThumbsUp className="w-5 h-5 text-cyan-400" />
+          </div>
+        </div>
+      );
+    case "Paid Advertising":
+      return (
+        <div className={containerClass}>
+          <div className={gridClass} />
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-32 h-32 bg-orange-500/20 rounded-full blur-3xl opacity-50 group-hover:opacity-100 transition-opacity duration-700" />
+          <Target className="w-16 h-16 text-orange-400 relative z-10 group-hover:scale-110 transition-transform duration-500" />
+          <div className="absolute bottom-8 left-8 w-10 h-10 bg-orange-500/10 backdrop-blur-md rounded-lg border border-orange-500/30 flex items-center justify-center -translate-y-4 opacity-0 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-500">
+            <MousePointerClick className="w-5 h-5 text-orange-400" />
+          </div>
+        </div>
+      );
+    case "SaaS Platforms":
+      return (
+        <div className={containerClass}>
+          <div className={gridClass} />
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-32 h-32 bg-[#9CF08B]/20 rounded-full blur-3xl opacity-50 group-hover:opacity-100 transition-opacity duration-700" />
+          <Cloud className="w-16 h-16 text-[#9CF08B] relative z-10 group-hover:-translate-y-2 transition-transform duration-500" />
+          <div className="absolute top-6 right-8 w-10 h-10 bg-[#9CF08B]/10 backdrop-blur-md rounded-lg border border-[#9CF08B]/30 flex items-center justify-center rotate-12 group-hover:rotate-0 transition-transform duration-500">
+            <Server className="w-5 h-5 text-[#9CF08B]" />
+          </div>
+        </div>
+      );
+    case "AI Systems":
+      return (
+        <div className={containerClass}>
+          <div className={gridClass} />
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-32 h-32 bg-purple-500/20 rounded-full blur-3xl opacity-50 group-hover:opacity-100 transition-opacity duration-700" />
+          <Cpu className="w-16 h-16 text-purple-400 relative z-10 group-hover:scale-110 transition-transform duration-500" />
+          <div className="absolute bottom-6 left-6 w-10 h-10 bg-purple-500/10 backdrop-blur-md rounded-full border border-purple-500/30 flex items-center justify-center -rotate-12 group-hover:rotate-12 transition-transform duration-500">
+            <div className="w-4 h-4 rounded-full bg-purple-400 animate-pulse" />
+          </div>
+        </div>
+      );
+    case "Web Applications":
+      return (
+        <div className={containerClass}>
+          <div className={gridClass} />
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-32 h-32 bg-blue-500/20 rounded-full blur-3xl opacity-50 group-hover:opacity-100 transition-opacity duration-700" />
+          <AppWindow className="w-16 h-16 text-blue-400 relative z-10 group-hover:-translate-y-1 transition-transform duration-500" />
+          <div className="absolute top-6 left-1/2 -translate-x-1/2 w-24 h-6 bg-blue-500/10 backdrop-blur-md rounded-md border border-blue-500/30 flex items-center px-2 gap-1.5 group-hover:-translate-y-1 transition-transform duration-500 shadow-xl">
+            <div className="w-2 h-2 rounded-full bg-red-400/80" />
+            <div className="w-2 h-2 rounded-full bg-amber-400/80" />
+            <div className="w-2 h-2 rounded-full bg-green-400/80" />
+          </div>
+        </div>
+      );
+    case "Mobile Apps":
+      return (
+        <div className={containerClass}>
+          <div className={gridClass} />
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-32 h-32 bg-amber-500/20 rounded-full blur-3xl opacity-50 group-hover:opacity-100 transition-opacity duration-700" />
+          <Smartphone className="w-16 h-16 text-amber-400 relative z-10 group-hover:scale-110 transition-transform duration-500" />
+          <div className="absolute right-8 top-1/2 -translate-y-1/2 w-10 h-10 bg-amber-500/10 backdrop-blur-md rounded-full border border-amber-500/30 flex items-center justify-center translate-x-4 opacity-0 group-hover:opacity-100 group-hover:-translate-x-2 transition-all duration-500">
+            <div className="w-4 h-4 rounded-full bg-amber-400" />
+          </div>
+        </div>
+      );
+    case "Data Platforms":
+      return (
+        <div className={containerClass}>
+          <div className={gridClass} />
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-32 h-32 bg-cyan-500/20 rounded-full blur-3xl opacity-50 group-hover:opacity-100 transition-opacity duration-700" />
+          <Database className="w-16 h-16 text-cyan-400 relative z-10 group-hover:-rotate-12 transition-transform duration-500" />
+          <div className="absolute bottom-6 right-8 flex items-end gap-1">
+            <div className="w-2 h-4 bg-cyan-400/40 rounded-sm group-hover:h-6 transition-all duration-300" />
+            <div className="w-2 h-6 bg-cyan-400/60 rounded-sm group-hover:h-8 transition-all duration-300 delay-75" />
+            <div className="w-2 h-3 bg-cyan-400/80 rounded-sm group-hover:h-5 transition-all duration-300 delay-150" />
+            <div className="w-2 h-8 bg-cyan-400/100 rounded-sm group-hover:h-10 transition-all duration-300 delay-200" />
+          </div>
+        </div>
+      );
+    case "API Systems":
+      return (
+        <div className={containerClass}>
+          <div className={gridClass} />
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-32 h-32 bg-rose-500/20 rounded-full blur-3xl opacity-50 group-hover:opacity-100 transition-opacity duration-700" />
+          <Network className="w-16 h-16 text-rose-400 relative z-10 group-hover:scale-110 transition-transform duration-500" />
+          <div className="absolute top-6 left-8 w-10 h-10 bg-rose-500/10 backdrop-blur-md rounded-lg border border-rose-500/30 flex items-center justify-center animate-pulse">
+            <Webhook className="w-5 h-5 text-rose-400" />
+          </div>
+        </div>
+      );
+    default:
+      return <div className={containerClass} />;
+  }
 };
 
 const Services = () => {
-  const [activeIndex, setActiveIndex] = useState<number | null>(0);
-  const [scrollProgress, setScrollProgress] = useState(0);
-  const sectionRef = useRef<HTMLElement>(null);
+  const scrollRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const handleScroll = () => {
-      if (!sectionRef.current) return;
-      
-      const rect = sectionRef.current.getBoundingClientRect();
-      const windowHeight = window.innerHeight;
-      const sectionHeight = rect.height;
-      
-      // Calculate progress: 0 when section enters viewport, 1 when it leaves
-      const start = windowHeight;
-      const end = -sectionHeight;
-      const current = rect.top;
-      
-      const progress = Math.max(0, Math.min(1, (start - current) / (start - end)));
-      setScrollProgress(progress);
+    const scrollContainer = scrollRef.current;
+    if (!scrollContainer) return;
+
+    let animationId: number;
+    let isHovered = false;
+
+    const scroll = () => {
+      if (!isHovered && scrollContainer) {
+        scrollContainer.scrollLeft += 1; // Move slowly
+        
+        // Reset to start if we reach the end (approximate check)
+        if (scrollContainer.scrollLeft >= scrollContainer.scrollWidth - scrollContainer.clientWidth - 1) {
+          scrollContainer.scrollLeft = 0;
+        }
+      }
+      animationId = requestAnimationFrame(scroll);
     };
 
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    handleScroll(); // Initial call
+    animationId = requestAnimationFrame(scroll);
+
+    const handleMouseEnter = () => { isHovered = true; };
+    const handleMouseLeave = () => { isHovered = false; };
+
+    scrollContainer.addEventListener('mouseenter', handleMouseEnter);
+    scrollContainer.addEventListener('mouseleave', handleMouseLeave);
     
-    return () => window.removeEventListener('scroll', handleScroll);
+    // Also pause on touch for mobile users
+    scrollContainer.addEventListener('touchstart', handleMouseEnter, { passive: true });
+    scrollContainer.addEventListener('touchend', handleMouseLeave, { passive: true });
+
+    return () => {
+      cancelAnimationFrame(animationId);
+      if (scrollContainer) {
+        scrollContainer.removeEventListener('mouseenter', handleMouseEnter);
+        scrollContainer.removeEventListener('mouseleave', handleMouseLeave);
+        scrollContainer.removeEventListener('touchstart', handleMouseEnter);
+        scrollContainer.removeEventListener('touchend', handleMouseLeave);
+      }
+    };
   }, []);
 
+  const scrollLeft = () => {
+    if (scrollRef.current) {
+      scrollRef.current.scrollBy({ left: -350, behavior: 'smooth' });
+    }
+  };
+
+  const scrollRight = () => {
+    if (scrollRef.current) {
+      scrollRef.current.scrollBy({ left: 350, behavior: 'smooth' });
+    }
+  };
+
   return (
-    <section ref={sectionRef} id="services" className="relative py-24 md:py-32 overflow-hidden bg-background">
-      <div className="container mx-auto px-6">
-        {/* Header */}
-        <div className="text-center mb-16 md:mb-20">
-          <h2 
-            className="text-4xl md:text-5xl lg:text-6xl font-display font-medium text-foreground leading-tight tracking-tight"
-            style={{
-              transform: `translateY(${scrollProgress * -30}px)`,
-              opacity: 1 - scrollProgress * 0.3
-            }}
-          >
-            OUR AGENCY PROVIDES THESE
-            <br />
-            <span className="font-normal">SERVICES</span>
-          </h2>
+    <section id="services" className="relative py-24 md:py-32 overflow-hidden">
+      <div className="container mx-auto px-6 mb-12">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-8">
+          <div className="max-w-3xl">
+            <h2 className="text-4xl md:text-5xl lg:text-6xl font-display font-medium text-white leading-tight tracking-tight">
+              Our Agency Provides These <span className="text-[#9CF08B]">Services</span>
+            </h2>
+          </div>
+          
+          {/* Navigation Arrows */}
+          <div className="flex items-center gap-4">
+            <button 
+              onClick={scrollLeft}
+              className="w-12 h-12 rounded-full border border-white/10 bg-black/40 backdrop-blur-xl flex items-center justify-center text-white hover:bg-[#9CF08B] hover:text-[#050A06] hover:border-[#9CF08B] transition-all cursor-pointer"
+            >
+              <ArrowLeft className="w-5 h-5" />
+            </button>
+            <button 
+              onClick={scrollRight}
+              className="w-12 h-12 rounded-full border border-white/10 bg-black/40 backdrop-blur-xl flex items-center justify-center text-white hover:bg-[#9CF08B] hover:text-[#050A06] hover:border-[#9CF08B] transition-all cursor-pointer"
+            >
+              <ArrowRight className="w-5 h-5" />
+            </button>
+          </div>
         </div>
       </div>
 
-      {/* Services List */}
-      <div className="border-t border-border/50">
-        {services.map((service, index) => (
-          <ServiceRow
-            key={service.title}
-            index={index}
-            title={service.title}
-            description={service.description}
-            image={service.image}
-            isActive={activeIndex === index}
-            onHover={() => setActiveIndex(index)}
-            onLeave={() => setActiveIndex(null)}
-            scrollProgress={scrollProgress}
-          />
-        ))}
+      {/* Slider */}
+      <div className="pl-6 md:pl-0">
+        <div className="container mx-auto px-0 md:px-6">
+          <div 
+            ref={scrollRef}
+            className="flex gap-6 overflow-x-auto pb-8 scrollbar-hide"
+            style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
+          >
+            {/* Repeat services for continuous scrolling effect */}
+            {[...services, ...services, ...services].map((service, index) => (
+              <div 
+                key={`${service.title}-${index}`}
+                className="flex-none w-[280px] sm:w-[350px] md:w-[400px]"
+              >
+                <div className="bg-black/30 backdrop-blur-xl border border-white/10 rounded-2xl p-6 shadow-[0_8px_32px_rgba(0,0,0,0.3)] h-full flex flex-col group hover:bg-black/50 transition-colors duration-300 relative overflow-hidden">
+                  
+                  {/* Visual Illustration */}
+                  <div className="w-full h-48 sm:h-56 rounded-xl overflow-hidden mb-6 border border-white/5 shadow-inner">
+                    <ServiceIllustration title={service.title} />
+                  </div>
+
+                  {/* Text Content */}
+                  <div className="flex-1 flex flex-col">
+                    <h3 className="text-xl md:text-2xl font-display font-semibold text-white mb-3 group-hover:text-[#9CF08B] transition-colors">
+                      {service.title}
+                    </h3>
+                    <p className="text-zinc-400 text-sm md:text-base leading-relaxed">
+                      {service.description}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
       </div>
+      
+      {/* Hide scrollbar pseudo-element logic for Webkit */}
+      <style>{`
+        .scrollbar-hide::-webkit-scrollbar {
+          display: none;
+        }
+      `}</style>
     </section>
   );
 };

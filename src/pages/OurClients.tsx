@@ -18,10 +18,10 @@ const StoryCard = ({ story, index }: { story: any; index: number }) => {
   return (
     <Link
       to={`/our-clients/${story.id}`}
-      className="group block animate-fade-in"
+      className="group block animate-fade-in h-full"
       style={{ animationDelay: `${index * 0.08}s` }}
     >
-      <article className="relative h-full bg-secondary/30 backdrop-blur-sm rounded-3xl overflow-hidden border border-border/30 hover:border-foreground/20 transition-all duration-500 hover:bg-secondary/50">
+      <article className="relative h-full flex flex-col bg-[#111]/80 backdrop-blur-3xl rounded-[2.5rem] overflow-hidden border border-white/5 hover:border-[#9CF08B]/30 transition-all duration-500 shadow-[0_15px_40px_rgba(0,0,0,0.5)] hover:shadow-[0_20px_50px_rgba(156,240,139,0.1)] hover:-translate-y-2 group/article">
         {/* Cover Image with Gradient Overlay */}
         <div className="relative aspect-[4/3] overflow-hidden">
           <img
@@ -34,19 +34,19 @@ const StoryCard = ({ story, index }: { story: any; index: number }) => {
           
           {/* Industry Tag */}
           <div className="absolute top-4 left-4">
-            <span className="px-3 py-1.5 bg-background/80 backdrop-blur-md text-foreground rounded-full text-xs font-medium border border-border/50">
+            <span className="px-3 py-1.5 bg-black/60 backdrop-blur-md text-white rounded-full text-xs font-semibold uppercase tracking-wider border border-white/10">
               {story.industry}
             </span>
           </div>
 
           {/* Arrow Icon */}
-          <div className="absolute top-4 right-4 w-10 h-10 rounded-full bg-foreground/10 backdrop-blur-md flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 transform translate-y-2 group-hover:translate-y-0 border border-border/50">
-            <ArrowUpRight className="w-5 h-5 text-foreground" />
+          <div className="absolute top-4 right-4 w-10 h-10 rounded-full bg-black/60 backdrop-blur-md flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 transform translate-y-2 group-hover:translate-y-0 border border-white/10 shadow-lg group-hover/article:bg-[#9CF08B] group-hover/article:border-[#9CF08B]">
+            <ArrowUpRight className="w-5 h-5 text-white group-hover/article:text-[#050A06]" />
           </div>
         </div>
 
         {/* Content */}
-        <div className="p-5">
+        <div className="p-6 md:p-8 flex flex-col flex-1">
           {/* Stats Row */}
           <div className="flex items-center gap-4 text-xs text-muted-foreground mb-3">
             <span className="flex items-center gap-1.5">
@@ -64,24 +64,24 @@ const StoryCard = ({ story, index }: { story: any; index: number }) => {
           </div>
 
           {/* Title */}
-          <h3 className="text-lg font-display font-medium text-foreground mb-2 line-clamp-2 group-hover:text-primary transition-colors duration-300">
+          <h3 className="text-xl md:text-2xl font-display font-medium text-white mb-3 line-clamp-2 group-hover:text-[#9CF08B] transition-colors duration-300">
             {story.title}
           </h3>
 
           {/* Excerpt */}
-          <p className="text-muted-foreground text-sm line-clamp-2 mb-4">
+          <p className="text-zinc-400 text-sm leading-relaxed line-clamp-2 mb-6 font-medium">
             {story.excerpt}
           </p>
 
           {/* Footer */}
-          <div className="flex items-center justify-between pt-4 border-t border-border/30">
-            <div className="flex items-center gap-2">
-              <div className="w-8 h-8 rounded-full bg-foreground/10 flex items-center justify-center text-xs font-medium text-foreground">
+          <div className="flex items-center justify-between pt-5 mt-auto border-t border-white/10">
+            <div className="flex items-center gap-3">
+              <div className="w-9 h-9 rounded-full bg-[#9CF08B]/20 border border-[#9CF08B]/30 flex items-center justify-center text-sm font-bold text-[#9CF08B]">
                 {story.clientName?.charAt(0) || "C"}
               </div>
-              <span className="text-sm text-foreground/80">{story.clientName}</span>
+              <span className="text-sm font-bold text-white tracking-wide">{story.clientName}</span>
             </div>
-            <span className="text-xs text-muted-foreground">
+            <span className="text-xs font-medium text-zinc-500">
               {story.createdAt?.toLocaleDateString("en-US", {
                 month: "short",
                 day: "numeric",
@@ -95,7 +95,7 @@ const StoryCard = ({ story, index }: { story: any; index: number }) => {
 };
 
 const StorySkeleton = () => (
-  <div className="bg-secondary/30 rounded-3xl overflow-hidden border border-border/30">
+  <div className="bg-[#111]/80 backdrop-blur-3xl rounded-[2.5rem] overflow-hidden border border-white/5 flex flex-col h-[400px]">
     <Skeleton className="aspect-[4/3]" />
     <div className="p-5">
       <div className="flex gap-4 mb-3">
@@ -130,20 +130,24 @@ const OurClients = () => {
         />
       </Helmet>
 
-      <div className="noise-overlay min-h-screen bg-background">
+      <div className="min-h-screen bg-[#0A0E0B] relative overflow-hidden">
+        {/* Background Ambient Glows */}
+        <div className="absolute top-0 right-1/4 w-[600px] h-[600px] bg-[#9CF08B]/5 rounded-full blur-[150px] pointer-events-none" />
+        <div className="absolute bottom-1/4 left-1/4 w-[500px] h-[500px] bg-[#9CF08B]/5 rounded-full blur-[150px] pointer-events-none" />
+
         <Navbar />
-        <main className="pt-24 pb-16">
-          <div className="container mx-auto px-6">
+        <main className="pt-40 pb-24 relative z-10">
+          <div className="container mx-auto px-6 max-w-7xl">
             {/* Header */}
-            <div className="text-center mb-16 animate-fade-in">
-              <span className="inline-block px-4 py-1.5 bg-secondary/50 text-muted-foreground rounded-full text-sm font-medium mb-6 border border-border/50">
+            <div className="text-center mb-20 animate-fade-in">
+              <span className="inline-block px-4 py-1.5 bg-[#9CF08B]/10 border border-[#9CF08B]/30 text-[#9CF08B] rounded-full text-xs font-bold uppercase tracking-widest mb-6 shadow-[0_0_15px_rgba(156,240,139,0.1)]">
                 Success Stories
               </span>
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-display font-medium text-foreground tracking-tight mb-4">
+              <h1 className="text-4xl md:text-5xl lg:text-7xl font-display font-medium text-white tracking-tight mb-6">
                 Our Client Stories
               </h1>
-              <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-                Real transformations, real results. Discover how we've helped businesses achieve their digital goals.
+              <p className="text-lg md:text-xl text-zinc-400 max-w-2xl mx-auto font-medium">
+                Real transformations, real results. Discover how we've helped businesses achieve their digital goals and scale exponentially.
               </p>
             </div>
 

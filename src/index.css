@@ -37,32 +37,32 @@
   }
 
   .dark {
-    --background: 0 0% 2%;
+    --background: 135 30% 3%;
     --foreground: 0 0% 98%;
-    --card: 0 0% 5%;
+    --card: 135 15% 6%;
     --card-foreground: 0 0% 98%;
-    --popover: 0 0% 3%;
+    --popover: 135 15% 5%;
     --popover-foreground: 0 0% 98%;
     --primary: 0 0% 98%;
     --primary-foreground: 0 0% 2%;
-    --secondary: 0 0% 8%;
+    --secondary: 135 10% 9%;
     --secondary-foreground: 0 0% 98%;
-    --muted: 0 0% 12%;
+    --muted: 135 8% 13%;
     --muted-foreground: 0 0% 55%;
-    --accent: 0 0% 10%;
+    --accent: 135 10% 11%;
     --accent-foreground: 0 0% 98%;
     --destructive: 0 62% 50%;
     --destructive-foreground: 0 0% 98%;
-    --border: 0 0% 15%;
-    --input: 0 0% 15%;
+    --border: 135 8% 16%;
+    --input: 135 8% 16%;
     --ring: 0 0% 80%;
-    --sidebar-background: 0 0% 3%;
+    --sidebar-background: 135 15% 4%;
     --sidebar-foreground: 0 0% 60%;
     --sidebar-primary: 0 0% 98%;
     --sidebar-primary-foreground: 0 0% 2%;
-    --sidebar-accent: 0 0% 8%;
+    --sidebar-accent: 135 10% 9%;
     --sidebar-accent-foreground: 0 0% 98%;
-    --sidebar-border: 0 0% 15%;
+    --sidebar-border: 135 8% 16%;
     --sidebar-ring: 0 0% 80%;
   }
 }
@@ -74,10 +74,35 @@
 
   html {
     scroll-behavior: smooth;
+
+    /* ── Match the reference image's dark green grainy look ── */
+    background-color: #020503;
+    background-image: 
+      radial-gradient(ellipse 70% 60% at 20% 30%, rgba(2, 100, 40, 0.4) 0%, transparent 60%),
+      radial-gradient(ellipse 80% 50% at 80% 60%, rgba(5, 140, 60, 0.5) 0%, transparent 60%),
+      linear-gradient(120deg, transparent 20%, rgba(0, 180, 70, 0.15) 45%, rgba(0, 180, 70, 0.15) 55%, transparent 80%);
+    background-attachment: fixed;
+  }
+
+  /* ── Static grain overlay ── */
+  html::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9999;
+    /* Tiled SVG fractalNoise at small size creates visible grain */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+    background-size: 150px 150px;
+    background-repeat: repeat;
+    opacity: 0.18; /* Significantly higher opacity for reference match */
+    mix-blend-mode: overlay;
   }
 
   body {
     @apply bg-background text-foreground font-sans antialiased dark;
+    /* Transparent so html background shows through */
+    background: transparent;
   }
 
   h1, h2, h3, h4, h5, h6 {

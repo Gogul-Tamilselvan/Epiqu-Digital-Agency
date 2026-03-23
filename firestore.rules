@@ -1,0 +1,45 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ── ORDERS ──────────────────────────────────────────────────────────────
+    // Anyone can READ an order (needed for public order tracking)
+    // Only authenticated users (admin) can create/update/delete orders
+    match /orders/{orderId} {
+      allow read: if true;
+      allow write: if request.auth != null;
+    }
+
+    // ── BLOGS ───────────────────────────────────────────────────────────────
+    // Anyone can read blog posts
+    // Anyone can update (for likes counter) — only auth can create/delete
+    match /blogs/{blogId} {
+      allow read: if true;
+      allow update: if true;          // allows public like increments
+      allow create, delete: if request.auth != null;
+    }
+
+    // ── CLIENT STORIES ─────────────────────────────────────────────────────
+    // Anyone can read client posts
+    // Anyone can update (for likes counter) — only auth can create/delete
+    match /clients/{clientId} {
+      allow read: if true;
+      allow update: if true;          // allows public like increments
+      allow create, delete: if request.auth != null;
+    }
+
+    // ── PRODUCTS ────────────────────────────────────────────────────────────
+    // Anyone can read products in the store
+    // Only authenticated users (admin) can manage products
+    match /products/{productId} {
+      allow read: if true;
+      allow write: if request.auth != null;
+    }
+
+    // ── ALL OTHER COLLECTIONS ───────────────────────────────────────────────
+    // Everything else requires login (admin only)
+    match /{document=**} {
+      allow read, write: if request.auth != null;
+    }
+  }
+}

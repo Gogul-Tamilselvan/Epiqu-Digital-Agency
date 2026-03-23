@@ -1,99 +1,100 @@
-import { motion, useScroll, useTransform } from "framer-motion";
-import { useRef } from "react";
-import { Button } from "@/components/ui/button";
-import { ArrowRight, Mail } from "lucide-react";
+import { Instagram, Linkedin, Mail, MessageCircle, ArrowRight } from "lucide-react";
 
 const CTA = () => {
-  const sectionRef = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start end", "end start"]
-  });
-
-  const y = useTransform(scrollYProgress, [0, 1], [50, -50]);
-
   return (
-    <section ref={sectionRef} id="contact" className="relative py-24 md:py-32 overflow-hidden">
-      {/* Background */}
-      <div className="absolute inset-0 bg-gradient-subtle" />
-      <div className="absolute inset-0 dot-pattern opacity-20" />
-      <div className="absolute inset-0 noise-overlay" />
+    <section id="contact" className="relative py-24 md:py-32 overflow-hidden bg-[#0A0E0B]">
+      
 
-      {/* Parallax element */}
-      <motion.div
-        style={{ y }}
-        className="absolute inset-0 bg-gradient-radial opacity-30"
-      />
 
-      <div className="container mx-auto px-6 relative z-10">
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="max-w-4xl mx-auto"
-        >
-          <div className="glass-card rounded-3xl p-12 md:p-16 text-center shadow-soft">
-            {/* Icon */}
-            <motion.div
-              initial={{ opacity: 0, scale: 0.8 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: 0.2 }}
-              className="w-16 h-16 rounded-2xl bg-foreground mx-auto mb-8 flex items-center justify-center"
-            >
-              <Mail className="w-8 h-8 text-background" />
-            </motion.div>
+      <div className="container mx-auto px-4 md:px-6 relative z-10 max-w-6xl">
+        
+        {/* The Massive Floating Glass Card */}
+        <div className="relative bg-[#111]/80 backdrop-blur-3xl border border-white/5 p-8 md:p-16 lg:p-20 rounded-[2.5rem] md:rounded-[4rem] overflow-hidden shadow-[0_20px_60px_rgba(0,0,0,0.5)] flex flex-col items-center text-center group">
+          
+          {/* Internal Glowing Orbs triggering on card hover */}
+          <div className="absolute top-[-20%] right-[-10%] w-[500px] h-[500px] bg-[#9CF08B]/10 rounded-full blur-[120px] pointer-events-none group-hover:bg-[#9CF08B]/20 transition-colors duration-[2s]" />
+          <div className="absolute bottom-[-20%] left-[-10%] w-[400px] h-[400px] bg-[#9CF08B]/5 rounded-full blur-[120px] pointer-events-none group-hover:-translate-y-20 group-hover:translate-x-20 transition-transform duration-[3s] ease-out" />
+          
+          {/* Sweeping Light Beam Effect across the card */}
+          <div className="absolute top-0 left-[-100%] w-[150%] h-full bg-gradient-to-r from-transparent via-white/5 to-transparent skew-x-[-30deg] animate-[shimmer_7s_infinite] pointer-events-none z-0" />
 
-            <motion.h2
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: 0.3 }}
-              className="text-4xl md:text-5xl font-display font-medium text-foreground tracking-tight mb-4"
-            >
-              Ready to transform your digital presence?
-            </motion.h2>
-            
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: 0.4 }}
-              className="text-lg text-muted-foreground max-w-2xl mx-auto mb-10"
-            >
-              Let's discuss how we can help you achieve your goals. Book a free consultation and discover what's possible.
-            </motion.p>
-
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: 0.5 }}
-              className="flex flex-col sm:flex-row items-center justify-center gap-4"
-            >
-              <Button variant="default" size="xl">
-                Book a Consultation
-                <ArrowRight className="w-5 h-5" />
-              </Button>
-              <Button variant="outline" size="xl">
-                View Our Work
-              </Button>
-            </motion.div>
-
-            {/* Trust line */}
-            <motion.p
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: 0.6 }}
-              className="mt-8 text-sm text-muted-foreground"
-            >
-              No commitment required • Free 30-minute call • Response within 24 hours
-            </motion.p>
+          {/* Premium Logo/Icon Header */}
+          <div className="w-20 h-20 bg-black/40 border border-white/10 rounded-2xl flex items-center justify-center mb-10 shadow-[0_0_30px_rgba(156,240,139,0.1)] relative z-10 group-hover:border-[#9CF08B]/40 transition-colors duration-700">
+             <div className="grid grid-cols-2 gap-1.5 w-10 h-10">
+                <div className="bg-[#9CF08B] rounded-tl-lg rounded-br-sm shadow-[0_0_10px_#9CF08B]" />
+                <div className="bg-white rounded-tr-lg rounded-bl-sm" />
+                <div className="bg-white rounded-bl-lg rounded-tr-sm" />
+                <div className="bg-[#9CF08B] rounded-br-lg rounded-tl-sm shadow-[0_0_10px_#9CF08B]" />
+             </div>
           </div>
-        </motion.div>
+
+          <h2 className="text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-display font-medium text-white tracking-tight leading-[1.1] mb-6 max-w-4xl relative z-10 drop-shadow-xl">
+            Let's Scale Your <br className="hidden md:block"/> Business Together
+          </h2>
+
+          <p className="text-zinc-400 text-sm md:text-lg mb-14 max-w-3xl leading-relaxed relative z-10 font-medium tracking-wide">
+            Select your preferred method to connect. Our dedicated digital team is ready to analyze your brand and deploy high-converting growth strategies.
+          </p>
+
+          {/* Grid Layout for the 4 Contact Channels */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 w-full relative z-10">
+            
+            {/* WhatsApp */}
+            <a href="#whatsapp" className="group/btn flex flex-col items-center justify-center p-8 bg-black/40 backdrop-blur-md border border-white/5 rounded-[2rem] hover:border-[#9CF08B]/50 hover:bg-[#9CF08B]/5 hover:-translate-y-2 shadow-xl hover:shadow-[0_20px_40px_rgba(156,240,139,0.15)] transition-all duration-500">
+               <div className="w-14 h-14 bg-white/5 border border-white/10 rounded-full flex items-center justify-center group-hover/btn:bg-[#9CF08B]/20 group-hover/btn:border-[#9CF08B]/50 group-hover/btn:-translate-y-1 transition-all duration-500 mb-4 shadow-lg">
+                 <MessageCircle className="w-6 h-6 text-zinc-300 group-hover/btn:text-[#9CF08B] transition-colors duration-300" />
+               </div>
+               <span className="text-white font-display font-semibold text-lg tracking-wide group-hover/btn:text-[#9CF08B] transition-colors duration-300 mb-1">WhatsApp</span>
+               <span className="text-zinc-500 text-xs font-semibold uppercase tracking-widest flex items-center gap-1 group-hover/btn:text-white transition-colors duration-300">
+                 Message Us <ArrowRight className="w-3 h-3 group-hover/btn:translate-x-1 transition-transform" />
+               </span>
+            </a>
+
+            {/* Instagram */}
+            <a href="#instagram" className="group/btn flex flex-col items-center justify-center p-8 bg-black/40 backdrop-blur-md border border-white/5 rounded-[2rem] hover:border-[#9CF08B]/50 hover:bg-[#9CF08B]/5 hover:-translate-y-2 shadow-xl hover:shadow-[0_20px_40px_rgba(156,240,139,0.15)] transition-all duration-500">
+               <div className="w-14 h-14 bg-white/5 border border-white/10 rounded-full flex items-center justify-center group-hover/btn:bg-[#9CF08B]/20 group-hover/btn:border-[#9CF08B]/50 group-hover/btn:-translate-y-1 transition-all duration-500 mb-4 shadow-lg">
+                 <Instagram className="w-6 h-6 text-zinc-300 group-hover/btn:text-[#9CF08B] transition-colors duration-300" />
+               </div>
+               <span className="text-white font-display font-semibold text-lg tracking-wide group-hover/btn:text-[#9CF08B] transition-colors duration-300 mb-1">Instagram</span>
+               <span className="text-zinc-500 text-xs font-semibold uppercase tracking-widest flex items-center gap-1 group-hover/btn:text-white transition-colors duration-300">
+                 View Work <ArrowRight className="w-3 h-3 group-hover/btn:translate-x-1 transition-transform" />
+               </span>
+            </a>
+
+            {/* LinkedIn */}
+            <a href="#linkedin" className="group/btn flex flex-col items-center justify-center p-8 bg-black/40 backdrop-blur-md border border-white/5 rounded-[2rem] hover:border-[#9CF08B]/50 hover:bg-[#9CF08B]/5 hover:-translate-y-2 shadow-xl hover:shadow-[0_20px_40px_rgba(156,240,139,0.15)] transition-all duration-500">
+               <div className="w-14 h-14 bg-white/5 border border-white/10 rounded-full flex items-center justify-center group-hover/btn:bg-[#9CF08B]/20 group-hover/btn:border-[#9CF08B]/50 group-hover/btn:-translate-y-1 transition-all duration-500 mb-4 shadow-lg">
+                 <Linkedin className="w-6 h-6 text-zinc-300 group-hover/btn:text-[#9CF08B] transition-colors duration-300" />
+               </div>
+               <span className="text-white font-display font-semibold text-lg tracking-wide group-hover/btn:text-[#9CF08B] transition-colors duration-300 mb-1">LinkedIn</span>
+               <span className="text-zinc-500 text-xs font-semibold uppercase tracking-widest flex items-center gap-1 group-hover/btn:text-white transition-colors duration-300">
+                 Connect <ArrowRight className="w-3 h-3 group-hover/btn:translate-x-1 transition-transform" />
+               </span>
+            </a>
+
+            {/* Email Us */}
+            <a href="#email" className="group/btn flex flex-col items-center justify-center p-8 bg-black/40 backdrop-blur-md border border-white/5 rounded-[2rem] hover:border-[#9CF08B]/50 hover:bg-[#9CF08B]/5 hover:-translate-y-2 shadow-xl hover:shadow-[0_20px_40px_rgba(156,240,139,0.15)] transition-all duration-500">
+               <div className="w-14 h-14 bg-white/5 border border-white/10 rounded-full flex items-center justify-center group-hover/btn:bg-[#9CF08B]/20 group-hover/btn:border-[#9CF08B]/50 group-hover/btn:-translate-y-1 transition-all duration-500 mb-4 shadow-lg">
+                 <Mail className="w-6 h-6 text-zinc-300 group-hover/btn:text-[#9CF08B] transition-colors duration-300" />
+               </div>
+               <span className="text-white font-display font-semibold text-lg tracking-wide group-hover/btn:text-[#9CF08B] transition-colors duration-300 mb-1">Email Us</span>
+               <span className="text-zinc-500 text-xs font-semibold uppercase tracking-widest flex items-center gap-1 group-hover/btn:text-white transition-colors duration-300">
+                 Get Quote <ArrowRight className="w-3 h-3 group-hover/btn:translate-x-1 transition-transform" />
+               </span>
+            </a>
+
+          </div>
+
+        </div>
       </div>
+      
+      <style>{`
+        @keyframes shimmer {
+          0% { left: -100%; opacity: 0; }
+          40% { left: 200%; opacity: 1; }
+          100% { left: 200%; opacity: 0; }
+        }
+      `}</style>
     </section>
   );
 };

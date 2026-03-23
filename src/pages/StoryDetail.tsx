@@ -121,7 +121,7 @@ const StoryDetail = () => {
     return (
       <div className="noise-overlay min-h-screen bg-background">
         <Navbar />
-        <main className="pt-24 pb-16">
+        <main className="pt-40 pb-16">
           <div className="container mx-auto px-6 max-w-4xl">
             <Skeleton className="h-8 w-32 mb-8" />
             <Skeleton className="aspect-[21/9] rounded-3xl mb-8" />
@@ -174,7 +174,7 @@ const StoryDetail = () => {
 
       <div className="noise-overlay min-h-screen bg-background">
         <Navbar />
-        <main className="pt-24 pb-16">
+        <main className="pt-40 pb-16">
           <article className="container mx-auto px-6 max-w-4xl">
             {/* Back Link */}
             <Link
