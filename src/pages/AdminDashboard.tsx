@@ -270,18 +270,18 @@ const AdminDashboard = () => {
                   </h1>
                   <p className="text-zinc-400">Manage digital scope, publications, and SEO architecture.</p>
                </div>
-               <div className="flex items-center gap-4 bg-black/40 border border-white/5 p-1.5 rounded-xl">
-                 <Button onClick={generateSitemap} className="bg-[#9CF08B]/10 text-[#9CF08B] hover:bg-[#9CF08B] hover:text-black transition-colors border border-[#9CF08B]/20">
+               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 sm:gap-4 bg-black/40 border border-white/5 p-1.5 rounded-xl mt-4 md:mt-0 w-full md:w-auto">
+                 <Button onClick={generateSitemap} className="bg-[#9CF08B]/10 text-[#9CF08B] hover:bg-[#9CF08B] hover:text-black transition-colors border border-[#9CF08B]/20 whitespace-nowrap">
                     <Download className="w-4 h-4 mr-2" /> Download Sitemap.xml
                  </Button>
-                 <Button variant="ghost" onClick={handleLogout} className="text-zinc-500 hover:text-red-400 hover:bg-red-400/10">
+                 <Button variant="ghost" onClick={handleLogout} className="text-zinc-500 hover:text-red-400 hover:bg-red-400/10 whitespace-nowrap">
                     <LogOut className="w-4 h-4 mr-2" /> End Session
                  </Button>
                </div>
             </div>
 
             <Tabs defaultValue="analytics" className="w-full">
-               <TabsList className="bg-[#111] border border-white/5 mb-8 flex-wrap h-auto gap-1">
+               <TabsList className="bg-[#111] border border-white/5 mb-8 justify-start w-full overflow-x-auto hide-scrollbar h-auto gap-1 p-2">
                   <TabsTrigger value="analytics" className="data-[state=active]:bg-[#9CF08B] data-[state=active]:text-black transition-colors"><BarChart2 className="w-4 h-4 mr-2" /> Analytics</TabsTrigger>
                   <TabsTrigger value="products" className="data-[state=active]:bg-[#9CF08B] data-[state=active]:text-black transition-colors"><Package className="w-4 h-4 mr-2" /> Store Products</TabsTrigger>
                   <TabsTrigger value="orders" className="data-[state=active]:bg-[#9CF08B] data-[state=active]:text-black transition-colors"><ShoppingBag className="w-4 h-4 mr-2" /> Sales & Orders</TabsTrigger>
@@ -464,7 +464,7 @@ const AdminDashboard = () => {
                         const val = e.target.value;
                         setProductForm({...productForm, subtitle: val, metaDescription: !productForm.metaDescription || productForm.metaDescription === productForm.subtitle ? val : productForm.metaDescription});
                      }} required className="bg-black/40 border-white/10 text-white" /></div>
-                     <div className="grid grid-cols-2 gap-4">
+                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div className="space-y-1"><Label>Price</Label><Input value={productForm.price || ""} onChange={e=>setProductForm({...productForm, price: e.target.value})} placeholder="$199.00" required className="bg-black/40 border-white/10 text-white" /></div>
                         <div className="space-y-1"><Label>Reviews Tally</Label><Input value={productForm.reviews || ""} onChange={e=>setProductForm({...productForm, reviews: e.target.value})} placeholder="42 Reviews" className="bg-black/40 border-white/10 text-white" /></div>
                      </div>
@@ -498,7 +498,7 @@ const AdminDashboard = () => {
                         setBlogForm({...blogForm, title: val, slug: !blogForm.slug || blogForm.slug === generateSlug(blogForm.title||'') ? generateSlug(val) : blogForm.slug, metaTitle: !blogForm.metaTitle || blogForm.metaTitle === blogForm.title ? val : blogForm.metaTitle});
                      }} required className="bg-black/40 border-white/10 text-white text-lg font-medium" /></div>
                      <div className="space-y-1"><Label>Cover Image Link (URL)</Label><Input value={blogForm.coverImage || ""} onChange={e=>setBlogForm({...blogForm, coverImage: e.target.value})} placeholder="https://example.com/image.jpg" className="bg-black/40 border-white/10 text-white" /></div>
-                     <div className="grid grid-cols-2 gap-4">
+                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div className="space-y-1"><Label>Author Name</Label><Input value={blogForm.author || ""} onChange={e=>setBlogForm({...blogForm, author: e.target.value})} required className="bg-black/40 border-white/10 text-white" /></div>
                      </div>
                      <div className="space-y-1"><Label>Excerpt (Subheadline)</Label><Textarea value={blogForm.excerpt || ""} onChange={e=>{
@@ -532,7 +532,7 @@ const AdminDashboard = () => {
                      }} required className="bg-black/40 border-white/10 text-white text-lg font-medium" /></div>
                      <div className="space-y-1"><Label>Cover Image Link (URL)</Label><Input value={storyForm.coverImage || ""} onChange={e=>setStoryForm({...storyForm, coverImage: e.target.value})} placeholder="https://example.com/image.jpg" className="bg-black/40 border-white/10 text-white" /></div>
                      
-                     <div className="grid grid-cols-2 gap-4">
+                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div className="space-y-1"><Label>Client Name</Label><Input value={storyForm.clientName || ""} onChange={e=>setStoryForm({...storyForm, clientName: e.target.value})} required className="bg-black/40 border-white/10 text-white" /></div>
                         <div className="space-y-1"><Label>Industry</Label><Input value={storyForm.industry || ""} onChange={e=>setStoryForm({...storyForm, industry: e.target.value})} required className="bg-black/40 border-white/10 text-white" /></div>
                      </div>

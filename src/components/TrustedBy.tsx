@@ -1,111 +1,109 @@
 import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useInView } from "@/hooks/useInView";
+import { useState, useEffect } from "react";
 
-const partners = [
-  { name: "GoDaddy", color: "#00a4a6" },
-  { name: "hotjar", color: "#fd3a5c" },
-  { name: "Tripadvisor", color: "#34e0a1" },
-  { name: "Google Fonts", color: "#4285f4" },
-];
+const logoModules = import.meta.glob('@/assets/logo/*.{png,webp,jpg,jpeg,svg}', { eager: true });
+const partners = Object.values(logoModules).map((mod: any) => mod.default);
 
 const TrustedBy = () => {
   const { ref, isInView } = useInView({ threshold: 0.3 });
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [isTransitioning, setIsTransitioning] = useState(true);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setCurrentIndex((prev) => prev + 1);
+    }, 2500); // 2.5 seconds pause between slides
+    return () => clearInterval(timer);
+  }, []);
+
+  useEffect(() => {
+    if (currentIndex === partners.length) {
+      const timeout = setTimeout(() => {
+        setIsTransitioning(false);
+        setCurrentIndex(0);
+      }, 700); // Wait for transition duration
+      return () => clearTimeout(timeout);
+    } else if (currentIndex === 0 && !isTransitioning) {
+      const timeout = setTimeout(() => {
+        setIsTransitioning(true);
+      }, 50);
+      return () => clearTimeout(timeout);
+    }
+  }, [currentIndex, isTransitioning]);
 
   return (
-    <section className="relative py-12 md:py-16 overflow-hidden">
-      {/* Removed old opaque background to show global glassy effect */}
-      <div className="absolute inset-0" />
+    <section className="relative py-16 md:py-24 overflow-hidden border-t border-white/5 relative z-10">
+      {/* Subtle Background Glow */}
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-[#9CF08B]/5 blur-[120px] rounded-full pointer-events-none" />
 
       <div className="container mx-auto px-6 relative z-10">
-        <div className="max-w-5xl mx-auto">
+        <div className="max-w-5xl mx-auto flex flex-col items-center">
+          
           <div 
             ref={ref as React.RefObject<HTMLDivElement>}
-            className={`bg-black/30 backdrop-blur-xl rounded-2xl p-6 md:p-8 shadow-2xl border border-white/10 transition-all duration-700 ${
-              isInView ? 'opacity-100 translate-y-0 scale-100' : 'opacity-0 translate-y-8 scale-95'
+            className={`text-center mb-12 transition-all duration-700 ${
+              isInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
             }`}
           >
-            <div className="flex flex-col md:flex-row items-center gap-6 md:gap-10">
-              {/* Left - Client Card */}
-              <Link 
-                to="/our-clients"
-                className={`flex items-center gap-4 border border-white/10 rounded-xl p-4 md:p-5 bg-black/40 min-w-[220px] hover:bg-black/60 transition-all duration-300 hover:scale-[1.02] cursor-pointer shadow-lg ${
-                  isInView ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-8'
-                }`}
-                style={{ transitionDelay: isInView ? '200ms' : '0ms' }}
-              >
-                <div className="flex-1">
-                  <h3 className="text-xl md:text-2xl font-display font-semibold text-white">
-                    10+ Clients
-                  </h3>
-                  <p className="text-sm text-zinc-400 mt-1">
-                    Don't just take our word<br />for it see your self
-                  </p>
-                </div>
-                <ArrowRight className="w-5 h-5 text-zinc-400" />
-              </Link>
+            <div className="inline-flex items-center justify-center gap-2 px-3 py-1 rounded-full bg-[#9CF08B]/10 border border-[#9CF08B]/20 mb-6">
+              <span className="w-2 h-2 rounded-full bg-[#9CF08B] animate-pulse" />
+              <span className="text-[11px] font-semibold tracking-wider text-[#9CF08B] uppercase">Trusted Partners</span>
+            </div>
+            <h2 className="text-2xl md:text-4xl font-display font-semibold text-white mb-4">
+              Trusted by Ambitious Brands
+            </h2>
+            <p className="text-zinc-400 text-sm md:text-base max-w-lg mx-auto leading-relaxed">
+              Don’t just take our word for it — see the proof yourself. Join the brands that trust us to deliver extraordinary results.
+            </p>
+          </div>
 
-              {/* Right - Partner Logos */}
-              <div className="flex flex-wrap md:flex-nowrap items-center justify-center gap-8 md:gap-12 flex-1">
-                {partners.map((partner, index) => (
-                  <div
-                    key={partner.name}
-                    className={`flex items-center gap-2 group cursor-pointer hover:scale-110 transition-all duration-500 ${
-                      isInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
-                    }`}
-                    style={{ transitionDelay: isInView ? `${(index + 2) * 150}ms` : '0ms' }}
-                  >
-                    {partner.name === "GoDaddy" && (
-                      <>
-                        <svg className="w-6 h-6" viewBox="0 0 24 24" fill={partner.color}>
-                          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
-                        </svg>
-                        <span className="text-lg font-semibold" style={{ color: partner.color }}>
-                          GoDaddy
-                        </span>
-                      </>
-                    )}
-                    {partner.name === "hotjar" && (
-                      <>
-                        <svg className="w-5 h-5" viewBox="0 0 24 24" fill={partner.color}>
-                          <path d="M12 2l3 6 6.5 1-4.7 4.6 1.1 6.4-5.9-3.1-5.9 3.1 1.1-6.4L2.5 9l6.5-1z"/>
-                        </svg>
-                        <span className="text-lg font-semibold" style={{ color: partner.color }}>
-                          hotjar
-                        </span>
-                      </>
-                    )}
-                    {partner.name === "Tripadvisor" && (
-                      <>
-                        <svg className="w-6 h-6" viewBox="0 0 24 24">
-                          <circle cx="8" cy="12" r="3" fill="#34e0a1"/>
-                          <circle cx="16" cy="12" r="3" fill="#34e0a1"/>
-                          <circle cx="8" cy="12" r="1.5" fill="#000"/>
-                          <circle cx="16" cy="12" r="1.5" fill="#000"/>
-                        </svg>
-                        <span className="text-lg font-semibold text-white">
-                          Tripadvisor
-                        </span>
-                      </>
-                    )}
-                    {partner.name === "Google Fonts" && (
-                      <>
-                        <svg className="w-6 h-6" viewBox="0 0 24 24">
-                          <circle cx="8" cy="8" r="4" fill="#ea4335"/>
-                          <circle cx="16" cy="8" r="4" fill="#4285f4"/>
-                          <circle cx="12" cy="16" r="4" fill="#34a853"/>
-                        </svg>
-                        <span className="text-lg font-semibold">
-                          <span style={{ color: "#4285f4" }}>Google</span>
-                          <span className="text-white"> Fonts</span>
-                        </span>
-                      </>
-                    )}
-                  </div>
-                ))}
-              </div>
+          {/* Partner Logos Carousel Slider */}
+          <div 
+            className={`w-full relative mt-4 overflow-hidden mask-image-linear-gradient ${
+              isInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+            } transition-all duration-700`}
+            style={{ 
+              transitionDelay: '200ms',
+              maskImage: 'linear-gradient(to right, transparent, black 10%, black 90%, transparent)',
+              WebkitMaskImage: 'linear-gradient(to right, transparent, black 10%, black 90%, transparent)'
+            }}
+          >
+            <div 
+              className={`flex items-center w-max ${isTransitioning ? 'transition-transform duration-700 ease-in-out' : ''}`}
+              style={{ transform: `translateX(calc(-${currentIndex} * (100% / ${partners.length * 2})))` }}
+            >
+              {[...partners, ...partners].map((logoUrl, index) => (
+                <div
+                  key={`partner-${index}`}
+                  className={`flex items-center justify-center shrink-0 w-[150px] md:w-[200px] h-24 px-4 group select-none`}
+                >
+                  <img 
+                    src={logoUrl} 
+                    alt="Client Logo" 
+                    draggable={false}
+                    onContextMenu={(e) => e.preventDefault()}
+                    className="h-10 md:h-12 w-auto max-w-[120px] md:max-w-[160px] object-contain transition-all duration-500 grayscale opacity-60 group-hover:grayscale-0 group-hover:opacity-100 group-hover:scale-110" 
+                  />
+                </div>
+              ))}
             </div>
           </div>
+
+          {/* CTA Link below logos */}
+          <div className={`mt-10 transition-all duration-700 ${
+            isInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+          }`} style={{ transitionDelay: '800ms' }}>
+            <Link 
+              to="/our-clients"
+              className="group flex items-center gap-2 text-sm font-medium text-zinc-400 hover:text-[#9CF08B] transition-colors"
+            >
+              View all our case studies
+              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+            </Link>
+          </div>
+
         </div>
       </div>
     </section>

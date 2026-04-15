@@ -29,11 +29,11 @@ const CTA = () => {
           </div>
 
           <h2 className="text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-display font-medium text-white tracking-tight leading-[1.1] mb-6 max-w-4xl relative z-10 drop-shadow-xl">
-            Let's Scale Your <br className="hidden md:block"/> Business Together
+            Let’s Scale Your <br className="hidden md:block"/> Business Together
           </h2>
 
           <p className="text-zinc-400 text-sm md:text-lg mb-14 max-w-3xl leading-relaxed relative z-10 font-medium tracking-wide">
-            Select your preferred method to connect. Our dedicated digital team is ready to analyze your brand and deploy high-converting growth strategies.
+            Ready to stop playing small and start building something legendary? Choose your preferred way to connect — our team is ready the moment you are.
           </p>
 
           {/* Grid Layout for the 4 Contact Channels */}

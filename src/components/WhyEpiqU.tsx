@@ -31,7 +31,7 @@ const WhyEpiqU = () => {
             Why Choose Us
           </span>
           <h2 className="text-4xl md:text-5xl lg:text-6xl font-display font-medium text-white tracking-tight leading-tight">
-            The EpiqU Advantage
+            The EpiqU Edge: Where Intelligence Meets Bold Creativity
           </h2>
         </div>
 
@@ -81,7 +81,7 @@ const WhyEpiqU = () => {
             </div>
 
             <p className="text-zinc-400 text-sm leading-relaxed px-2">
-              Unlock the true potential of your data. EpiqU transforms complex marketing signals into stunning visual insights, making it easier than ever to derive actionable strategy.
+              Turn mountains of data into crystal-clear, jaw-dropping visuals. Make decisions in seconds that move your business forward in leaps.
             </p>
           </div>
 
@@ -121,7 +121,7 @@ const WhyEpiqU = () => {
             </div>
             
             <p className="text-zinc-400 text-sm leading-relaxed px-2">
-              Leverage advanced algorithms to forecast trends and stay ahead of the competition. EpiqU empowers you to make proactive decisions based on predictive intelligence.
+              Advanced algorithms + real market intelligence = you stay three steps ahead of trends and competitors.
             </p>
           </div>
 
@@ -171,7 +171,7 @@ const WhyEpiqU = () => {
             </div>
 
             <p className="text-zinc-400 text-sm leading-relaxed px-2">
-              With EpiqU, integrate seamlessly with your preferred data sources for instant, up-to-the-minute engagement. Experience true real-time brand scaling.
+              Instant integration across every platform. Live tracking. Total control. Your brand never sleeps — neither does your growth.
             </p>
           </div>
 

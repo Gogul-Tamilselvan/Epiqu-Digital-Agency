@@ -124,7 +124,7 @@ export const AdminAnalytics = ({ blogs, stories, products }: Props) => {
         <h2 className="text-lg font-display font-medium text-white mb-5 flex items-center gap-2">
           <BarChart2 className="w-5 h-5 text-[#9CF08B]" /> Overview
         </h2>
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
           <MetricCard
             label="Total Blog Views"
             value={totalBlogViews.toLocaleString()}
@@ -161,7 +161,7 @@ export const AdminAnalytics = ({ blogs, stories, products }: Props) => {
       </div>
 
       {/* Second row KPIs */}
-      <div className="grid grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
         <MetricCard
           label="Published Blogs"
           value={publishedBlogs.length}
@@ -264,7 +264,7 @@ export const AdminAnalytics = ({ blogs, stories, products }: Props) => {
         {topProductsByDownloads.length === 0 ? (
           <p className="text-zinc-500 text-sm py-8 text-center">No products published yet</p>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-y-4 md:gap-x-10">
             <div>
               {topProductsByDownloads.slice(0, 3).map((p, i) => (
                 <LeaderRow

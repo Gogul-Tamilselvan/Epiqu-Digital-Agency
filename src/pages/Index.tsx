@@ -30,8 +30,8 @@ const Index = () => {
           <ScrollingServices />
           <TrustedBy />
           <AboutUs />
-          <WhyEpiqU />
           <Process />
+          <WhyEpiqU />
           <Services />
           <Testimonials />
           <CTA />

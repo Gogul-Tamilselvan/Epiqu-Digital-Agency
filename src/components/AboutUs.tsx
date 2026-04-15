@@ -1,4 +1,5 @@
 import { Settings, Sparkles, ArrowRight } from "lucide-react";
+import { Link } from "react-router-dom";
 
 const AboutUs = () => {
   return (
@@ -8,28 +9,20 @@ const AboutUs = () => {
         <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-10 mb-12">
           <div className="max-w-2xl">
             <span className="text-[#9CF08B] font-semibold tracking-widest uppercase text-xs mb-4 block">About Us</span>
-            <div className="flex flex-wrap items-center gap-y-1 gap-x-4 mb-1">
-              <h2 className="text-3xl md:text-4xl lg:text-5xl font-display text-white/60 leading-tight">
-                EpiqU Provides
-              </h2>
-            </div>
-            <div className="flex items-center gap-3 md:gap-4 flex-wrap">
-              <h2 className="text-4xl md:text-5xl lg:text-6xl font-display font-medium text-white leading-tight">
-                Innovative
-              </h2>
-              {/* Green geometric shape in place of orange icon */}
-              <div className="w-10 h-10 md:w-12 md:h-12 bg-[#9CF08B] rounded-xl flex items-center justify-center rotate-12 shadow-[0_0_20px_rgba(156,240,139,0.2)]">
+            <h2 className="text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-display font-bold text-white leading-[1.1] tracking-tight mb-6 mt-1">
+              EpiqU Delivers <br className="hidden lg:block" />
+              <span className="text-white/60 font-medium">Game-Changing</span>
+              <span className="inline-flex align-middle mx-3 w-10 h-10 md:w-12 md:h-12 bg-[#9CF08B] rounded-xl lg:rounded-2xl items-center justify-center -rotate-6 shadow-[0_0_30px_rgba(156,240,139,0.2)]">
                 <Sparkles className="w-5 h-5 md:w-6 md:h-6 text-[#050A06]" />
-              </div>
-              <h2 className="text-4xl md:text-5xl lg:text-6xl font-display font-bold text-white leading-tight">
-                Solutions
-              </h2>
-            </div>
+              </span>
+              <br className="hidden md:block lg:hidden" />
+              Digital Solutions
+            </h2>
           </div>
           
           <div className="max-w-md">
             <p className="text-zinc-400 text-base md:text-lg leading-relaxed border-l-[3px] border-[#9CF08B]/40 pl-5">
-              Step into the world of endless digital possibilities with EpiqU. Whether you're scaling operations, building a brand, or maximizing ROI, we give you the tools that adapt perfectly to your business.
+              Step into a world where your brand doesn’t just compete — it dominates. Whether you’re scaling fast, launching fresh, or ready to own your industry, EpiqU gives you the tools, creativity, and intelligence to win.
             </p>
           </div>
         </div>
@@ -55,12 +48,12 @@ const AboutUs = () => {
                 </div>
               </div>
 
-              <div className="relative z-10 mt-auto">
-                <p className="text-base text-zinc-100 mb-2 font-medium">Powered by smart strategies</p>
-                <div className="flex items-baseline gap-1 mb-1">
-                  <h3 className="text-5xl lg:text-6xl font-display font-semibold text-white tracking-tight">$10M+</h3>
+              <div className="relative z-10 mt-auto pt-6">
+                <p className="text-base md:text-lg text-zinc-100 mb-4 font-display font-medium leading-snug">Mastering the digital landscape with architectural precision.</p>
+                <div className="flex items-baseline gap-1 mb-2">
+                  <h3 className="text-5xl lg:text-6xl font-display font-bold text-white tracking-tighter">500+</h3>
                 </div>
-                <p className="text-zinc-400 text-xs md:text-sm">Revenue optimized for our clients</p>
+                <p className="text-zinc-400 text-sm md:text-base font-medium">Digital Assets Crafted & Deployed</p>
               </div>
             </div>
 
@@ -88,19 +81,19 @@ const AboutUs = () => {
                   <img src="https://i.pravatar.cc/100?img=45" alt="CEO" className="w-full h-full object-cover" />
                 </div>
               </div>
-              <p className="text-zinc-100 text-sm md:text-base font-medium relative z-10">Trusted by 50+ Brands</p>
+              <p className="text-zinc-100 text-sm md:text-base font-medium relative z-10">Trusted by 33+ Brands</p>
             </div>
 
             <div className="bg-black/30 backdrop-blur-md border border-white/5 rounded-[2rem] p-8 flex-1 flex flex-col justify-between relative overflow-hidden group shadow-[0_8px_32px_rgba(0,0,0,0.3)] hover:bg-black/40 transition-colors">
               <div className="absolute top-0 right-0 w-full h-full bg-gradient-to-br from-white/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-              <p className="text-xl md:text-2xl text-zinc-100 relative z-10 leading-snug font-medium max-w-[90%]">
-                Seamless digital execution and reliable performance.
+              <p className="text-xl md:text-2xl text-zinc-100 relative z-10 leading-tight font-display font-medium mb-8">
+                Seamless digital execution. Zero drama. Maximum impact.
               </p>
-              <div className="relative z-10 mt-12 lg:mt-0">
-                <h3 className="text-6xl md:text-7xl lg:text-8xl leading-none font-display font-semibold text-white tracking-tighter mb-1 opacity-95">
-                  99<span className="text-4xl lg:text-5xl text-zinc-500 ml-1 font-sans font-medium">%</span>
+              <div className="relative z-10 mt-auto">
+                <h3 className="text-6xl lg:text-7xl leading-none font-display font-bold text-white tracking-tighter mb-2">
+                  33<span className="text-3xl lg:text-5xl text-zinc-500 ml-1 font-display">+</span>
                 </h3>
-                <p className="text-zinc-400 text-sm md:text-base">Client Retention</p>
+                <p className="text-zinc-400 text-sm md:text-base font-medium">Visionary Brands Trusted Us</p>
               </div>
             </div>
           </div>
@@ -118,23 +111,26 @@ const AboutUs = () => {
             {/* Glow */}
             <div className="absolute -bottom-24 -right-24 w-64 h-64 bg-[#9CF08B]/10 rounded-full blur-[80px] group-hover:bg-[#9CF08B]/20 transition-colors duration-700" />
             
-            <p className="text-xl md:text-2xl text-zinc-100 relative z-10 leading-relaxed mb-12 lg:max-w-sm font-medium">
-              We've powered 100+ projects worldwide, helping modern teams streamline workflows and scale intelligently.
+            <p className="text-xl md:text-3xl text-zinc-100 relative z-10 leading-tight mb-12 lg:max-w-sm font-display font-medium">
+              Because once you go EpiqU, ordinary feels boring.
             </p>
             
             <div className="relative z-10 mt-auto flex flex-col sm:flex-row lg:flex-col sm:items-end lg:items-start xl:flex-row xl:items-end justify-between gap-6">
               <div>
-                <h3 className="text-6xl font-display font-semibold text-white tracking-tight flex items-baseline">
-                  4.9
-                  <span className="text-3xl text-zinc-500 ml-1 font-sans font-medium">/5</span>
+                <h3 className="text-6xl lg:text-7xl font-display font-bold text-white tracking-tighter flex items-baseline leading-none mb-2">
+                  99
+                  <span className="text-4xl text-zinc-500 ml-1 font-display">%</span>
                 </h3>
-                <p className="text-zinc-500 font-semibold mt-2 uppercase tracking-widest text-[10px]">Trusted globally</p>
+                <p className="text-zinc-400 font-bold mt-2 uppercase tracking-widest text-xs">Client Retention</p>
               </div>
               
-              <button className="bg-[#9CF08B] text-[#050A06] font-semibold text-sm px-6 py-3 rounded-full flex items-center justify-center gap-2 hover:bg-white transition-all duration-300 transform hover:scale-[1.03] active:scale-95 whitespace-nowrap shadow-[0_0_20px_rgba(156,240,139,0.2)]">
-                Learn More
+              <Link 
+                to="/contact" 
+                className="bg-[#9CF08B] text-[#050A06] font-semibold text-sm px-6 py-3 rounded-full flex items-center justify-center gap-2 hover:bg-white transition-all duration-300 transform hover:scale-[1.03] active:scale-95 whitespace-nowrap shadow-[0_0_20px_rgba(156,240,139,0.2)]"
+              >
+                Contact Us
                 <ArrowRight className="w-4 h-4" />
-              </button>
+              </Link>
             </div>
           </div>
 

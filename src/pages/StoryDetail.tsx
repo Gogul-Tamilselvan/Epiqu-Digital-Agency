@@ -196,7 +196,7 @@ const StoryDetail = () => {
               
               {/* Industry Badge */}
               <div className="absolute top-6 left-6">
-                <span className="px-4 py-2 bg-background/80 backdrop-blur-md text-foreground rounded-full text-sm font-medium border border-border/50">
+                <span className="px-4 py-2 bg-background/90 text-foreground rounded-full text-sm font-medium border border-border/50">
                   {story.industry}
                 </span>
               </div>
@@ -322,13 +322,13 @@ const StoryDetail = () => {
                     <>
                       <button
                         onClick={() => setGalleryIndex((prev) => (prev === 0 ? story.resultImages!.length - 1 : prev - 1))}
-                        className="absolute left-4 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-background/80 backdrop-blur-sm border border-border/50 flex items-center justify-center hover:bg-background transition-colors"
+                        className="absolute left-4 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-background/90 border border-border/50 flex items-center justify-center hover:bg-background transition-colors"
                       >
                         <ChevronLeft className="w-6 h-6 text-foreground" />
                       </button>
                       <button
                         onClick={() => setGalleryIndex((prev) => (prev === story.resultImages!.length - 1 ? 0 : prev + 1))}
-                        className="absolute right-4 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-background/80 backdrop-blur-sm border border-border/50 flex items-center justify-center hover:bg-background transition-colors"
+                        className="absolute right-4 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-background/90 border border-border/50 flex items-center justify-center hover:bg-background transition-colors"
                       >
                         <ChevronRight className="w-6 h-6 text-foreground" />
                       </button>
@@ -336,7 +336,7 @@ const StoryDetail = () => {
                   )}
                   
                   {/* Image Counter */}
-                  <div className="absolute bottom-4 right-4 px-3 py-1.5 bg-background/80 backdrop-blur-sm rounded-full text-sm font-medium">
+                  <div className="absolute bottom-4 right-4 px-3 py-1.5 bg-background/90 rounded-full text-sm font-medium">
                     {galleryIndex + 1} / {story.resultImages.length}
                   </div>
                 </div>

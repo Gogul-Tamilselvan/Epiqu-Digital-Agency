@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { collection, query, orderBy, onSnapshot, where } from 'firebase/firestore';
 import { db } from '@/lib/firebase';
+import { hardcodedBlogs } from '@/data/blogs';
 
 export interface Blog {
   id: string;
@@ -38,16 +39,17 @@ export const useBlogs = (publishedOnly = false) => {
             ...doc.data()
           })) as Blog[];
 
-          // Sort in memory to bypass Firebase Composite Index requirement
-          if (publishedOnly) {
-             blogsData.sort((a, b) => {
-                const dA = a.createdAt?.toMillis ? a.createdAt.toMillis() : 0;
-                const dB = b.createdAt?.toMillis ? b.createdAt.toMillis() : 0;
-                return dB - dA;
-             });
-          }
+          // Combine with hardcoded blogs
+          const allBlogs = [...blogsData, ...hardcodedBlogs];
 
-          setBlogs(blogsData);
+          // Sort in memory to bypass Firebase Composite Index requirement
+          allBlogs.sort((a, b) => {
+            const dA = a.createdAt?.toMillis ? a.createdAt.toMillis() : (a.createdAt instanceof Date ? a.createdAt.getTime() : 0);
+            const dB = b.createdAt?.toMillis ? b.createdAt.toMillis() : (b.createdAt instanceof Date ? b.createdAt.getTime() : 0);
+            return dB - dA;
+          });
+
+          setBlogs(publishedOnly ? allBlogs.filter(b => b.published) : allBlogs);
           setLoading(false);
         },
         (err) => {

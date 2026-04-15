@@ -4,6 +4,7 @@ import { Helmet } from "react-helmet-async";
 import { doc, getDoc, updateDoc, increment } from "firebase/firestore";
 import { db } from "@/lib/firebase";
 import { Blog } from "@/hooks/useBlogs";
+import { hardcodedBlogs } from "@/data/blogs";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { ArrowLeft, Clock, Eye, Heart, Share2, Bookmark } from "lucide-react";
@@ -27,6 +28,16 @@ export default function BlogDetail() {
     const fetchBlog = async () => {
       try {
         if (!id) return;
+        
+        // First check hardcoded blogs
+        const hardcoded = hardcodedBlogs.find(b => b.id === id);
+        if (hardcoded) {
+          setBlog(hardcoded);
+          setLikeCount(hardcoded.likes || 0);
+          setLoading(false);
+          return;
+        }
+
         const docRef = doc(db, "blogs", id);
         const docSnap = await getDoc(docRef);
         
@@ -60,6 +71,21 @@ export default function BlogDetail() {
     const likedBlogs = JSON.parse(localStorage.getItem("likedBlogs") || "[]");
     
     try {
+      const hardcoded = hardcodedBlogs.find(b => b.id === id);
+      if (hardcoded) {
+        // Just state update for hardcoded
+        if (liked) {
+          setLikeCount(prev => Math.max(0, prev - 1));
+          setLiked(false);
+          localStorage.setItem("likedBlogs", JSON.stringify(likedBlogs.filter((b: string) => b !== id)));
+        } else {
+          setLikeCount(prev => prev + 1);
+          setLiked(true);
+          localStorage.setItem("likedBlogs", JSON.stringify([...likedBlogs, id]));
+        }
+        return;
+      }
+
       const docRef = doc(db, "blogs", id);
       
       if (liked) {
@@ -146,7 +172,11 @@ export default function BlogDetail() {
                     {formatNumber(likeCount)} LIKES
                  </span>
                  <span className="text-zinc-500 w-full sm:w-auto text-left mt-2 sm:mt-0 border-l-0 sm:border-l border-white/20 sm:pl-4">
-                    {blog.createdAt?.toDate ? blog.createdAt.toDate().toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" }) : ""}
+                    {blog.createdAt?.toDate 
+                      ? blog.createdAt.toDate().toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" }) 
+                      : (blog.createdAt instanceof Date 
+                          ? blog.createdAt.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" }) 
+                          : "")}
                  </span>
               </div>
               <h1 className="text-4xl md:text-5xl lg:text-6xl font-display font-medium text-white mb-6 leading-tight">
@@ -205,7 +235,13 @@ export default function BlogDetail() {
 
             {/* Content Body */}
             <div 
-              className="prose prose-invert prose-lg max-w-none prose-p:text-zinc-300 prose-headings:text-white prose-headings:font-display prose-a:text-[#9CF08B] hover:prose-a:text-white prose-blockquote:border-[#9CF08B] prose-blockquote:bg-[#9CF08B]/5 prose-blockquote:py-1 prose-blockquote:px-6 prose-blockquote:rounded-r-xl"
+              className="prose prose-invert prose-lg max-w-none 
+                prose-p:text-zinc-300 prose-p:leading-relaxed prose-p:mb-8
+                prose-headings:text-white prose-headings:font-display prose-headings:mt-12 prose-headings:mb-6
+                prose-a:text-[#9CF08B] hover:prose-a:text-white 
+                prose-blockquote:border-[#9CF08B] prose-blockquote:bg-[#9CF08B]/5 prose-blockquote:py-2 prose-blockquote:px-6 prose-blockquote:rounded-r-xl prose-blockquote:my-10
+                prose-strong:text-[#9CF08B] prose-strong:font-bold
+                prose-img:rounded-3xl prose-img:my-12"
               dangerouslySetInnerHTML={{ __html: blog.content || "" }}
             />
 

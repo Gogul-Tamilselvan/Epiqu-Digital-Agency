@@ -118,7 +118,11 @@ const Blog = () => {
                             <span className="text-sm font-bold text-white tracking-wide">{blog.author || "EpiqU Editorial"}</span>
                           </div>
                           <span className="text-xs font-semibold text-zinc-500 uppercase tracking-wider">
-                            {blog.createdAt?.toDate ? blog.createdAt.toDate().toLocaleDateString("en-US", { month: "short", day: "numeric" }) : "Today"}
+                            {blog.createdAt?.toDate 
+                              ? blog.createdAt.toDate().toLocaleDateString("en-US", { month: "short", day: "numeric" }) 
+                              : (blog.createdAt instanceof Date 
+                                  ? blog.createdAt.toLocaleDateString("en-US", { month: "short", day: "numeric" }) 
+                                  : "Today")}
                           </span>
                         </div>
                       </div>

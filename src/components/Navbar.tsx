@@ -10,17 +10,6 @@ const Navbar = () => {
   const navigate = useNavigate();
   const { itemCount } = useCart();
 
-  const handleContactClick = () => {
-    if (location.pathname === "/") {
-      // Already on home page, just scroll
-      document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
-    } else {
-      // Navigate to home then scroll
-      navigate("/#contact");
-    }
-    setIsOpen(false);
-  };
-
   return (
     <nav className="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-2rem)] max-w-[600px]">
       {/* Desktop Navigation - Pill Shape Glassmorphism */}
@@ -32,16 +21,15 @@ const Navbar = () => {
             <div className="w-1.5 h-1.5 bg-white rounded-full" />
           </div>
           <span className="font-display font-bold text-base text-white">EpiqU</span>
-          <span className="text-[11px] text-zinc-400 font-medium tracking-wide hidden lg:inline mt-0.5 ml-1">Digital services</span>
         </Link>
 
         {/* Nav Links */}
         <div className="flex items-center gap-5 lg:gap-8">
           <Link
-            to="/store"
+            to="/our-clients"
             className="text-sm font-medium text-zinc-400 hover:text-[#9CF08B] transition-colors"
           >
-            Store
+            Clients
           </Link>
           <Link
             to="/blog"
@@ -50,17 +38,17 @@ const Navbar = () => {
             Blog
           </Link>
           <Link
-            to="/our-clients"
+            to="/store"
             className="text-sm font-medium text-zinc-400 hover:text-[#9CF08B] transition-colors"
           >
-            Clients
+            Store
           </Link>
-          <button
-            onClick={handleContactClick}
+          <Link
+            to="/contact"
             className="text-sm font-medium text-zinc-400 hover:text-white transition-colors"
           >
-            Contact Us
-          </button>
+            Contact
+          </Link>
           {/* Cart Icon Desktop */}
           <CartDrawer>
             <button className="text-zinc-400 hover:text-[#9CF08B] transition-colors relative cursor-pointer outline-none">
@@ -111,11 +99,11 @@ const Navbar = () => {
           <div className="absolute top-full mt-2 left-0 right-0 bg-black/40 backdrop-blur-xl rounded-2xl p-4 border border-white/10 shadow-2xl">
             <div className="flex flex-col gap-2">
               <Link
-                to="/store"
+                to="/our-clients"
                 className="text-sm font-medium text-zinc-400 hover:text-[#9CF08B] transition-colors py-2 px-2 rounded-lg hover:bg-[#9CF08B]/5"
                 onClick={() => setIsOpen(false)}
               >
-                Store
+                Clients
               </Link>
               <Link
                 to="/blog"
@@ -125,18 +113,19 @@ const Navbar = () => {
                 Blog
               </Link>
               <Link
-                to="/our-clients"
+                to="/store"
                 className="text-sm font-medium text-zinc-400 hover:text-[#9CF08B] transition-colors py-2 px-2 rounded-lg hover:bg-[#9CF08B]/5"
                 onClick={() => setIsOpen(false)}
               >
-                Our Clients
+                Store
               </Link>
-              <button
-                onClick={handleContactClick}
+              <Link
+                to="/contact"
                 className="text-sm font-medium text-zinc-400 hover:text-white transition-colors py-2 px-2 text-left rounded-lg hover:bg-white/5"
+                onClick={() => setIsOpen(false)}
               >
                 Contact Us
-              </button>
+              </Link>
             </div>
           </div>
         )}

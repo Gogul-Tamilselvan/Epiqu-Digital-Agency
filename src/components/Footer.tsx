@@ -69,7 +69,7 @@ const Footer = () => {
               <h4 className="text-white font-medium mb-1">Company</h4>
               <a href="#" className="text-zinc-400 hover:text-[#9CF08B] text-sm transition-colors font-medium">About</a>
               <a href="#" className="text-zinc-400 hover:text-[#9CF08B] text-sm transition-colors font-medium">Careers</a>
-              <a href="#" className="text-zinc-400 hover:text-[#9CF08B] text-sm transition-colors font-medium">Contact</a>
+              <Link to="/contact" className="text-zinc-400 hover:text-[#9CF08B] text-sm transition-colors font-medium">Contact</Link>
               <a href="#" className="text-zinc-400 hover:text-[#9CF08B] text-sm transition-colors font-medium">Partners</a>
             </div>
 

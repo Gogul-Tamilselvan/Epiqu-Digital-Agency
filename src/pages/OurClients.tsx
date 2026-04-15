@@ -21,7 +21,7 @@ const StoryCard = ({ story, index }: { story: any; index: number }) => {
       className="group block animate-fade-in h-full"
       style={{ animationDelay: `${index * 0.08}s` }}
     >
-      <article className="relative h-full flex flex-col bg-[#111]/80 backdrop-blur-3xl rounded-[2.5rem] overflow-hidden border border-white/5 hover:border-[#9CF08B]/30 transition-all duration-500 shadow-[0_15px_40px_rgba(0,0,0,0.5)] hover:shadow-[0_20px_50px_rgba(156,240,139,0.1)] hover:-translate-y-2 group/article">
+      <article className="relative h-full flex flex-col bg-[#111] rounded-[2.5rem] overflow-hidden border border-white/5 hover:border-[#9CF08B]/30 transition-all duration-500 shadow-[0_15px_40px_rgba(0,0,0,0.5)] hover:shadow-[0_20px_50px_rgba(156,240,139,0.1)] hover:-translate-y-2 group/article">
         {/* Cover Image with Gradient Overlay */}
         <div className="relative aspect-[4/3] overflow-hidden">
           <img
@@ -34,13 +34,13 @@ const StoryCard = ({ story, index }: { story: any; index: number }) => {
           
           {/* Industry Tag */}
           <div className="absolute top-4 left-4">
-            <span className="px-3 py-1.5 bg-black/60 backdrop-blur-md text-white rounded-full text-xs font-semibold uppercase tracking-wider border border-white/10">
+            <span className="px-3 py-1.5 bg-black text-white rounded-full text-xs font-semibold uppercase tracking-wider border border-white/10">
               {story.industry}
             </span>
           </div>
 
           {/* Arrow Icon */}
-          <div className="absolute top-4 right-4 w-10 h-10 rounded-full bg-black/60 backdrop-blur-md flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 transform translate-y-2 group-hover:translate-y-0 border border-white/10 shadow-lg group-hover/article:bg-[#9CF08B] group-hover/article:border-[#9CF08B]">
+          <div className="absolute top-4 right-4 w-10 h-10 rounded-full bg-black flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 transform translate-y-2 group-hover:translate-y-0 border border-white/10 shadow-lg group-hover/article:bg-[#9CF08B] group-hover/article:border-[#9CF08B]">
             <ArrowUpRight className="w-5 h-5 text-white group-hover/article:text-[#050A06]" />
           </div>
         </div>
@@ -95,7 +95,7 @@ const StoryCard = ({ story, index }: { story: any; index: number }) => {
 };
 
 const StorySkeleton = () => (
-  <div className="bg-[#111]/80 backdrop-blur-3xl rounded-[2.5rem] overflow-hidden border border-white/5 flex flex-col h-[400px]">
+  <div className="bg-[#111] rounded-[2.5rem] overflow-hidden border border-white/5 flex flex-col h-[400px]">
     <Skeleton className="aspect-[4/3]" />
     <div className="p-5">
       <div className="flex gap-4 mb-3">

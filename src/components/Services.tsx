@@ -3,68 +3,36 @@ import { useRef, useEffect } from "react";
 
 const services = [
   { 
-    title: "Digital Marketing",
-    description: "Strategic digital campaigns that drive growth, engagement, and measurable results for your brand."
-  },
-  { 
-    title: "Influencer Marketing",
-    description: "Connect with the right influencers to amplify your message and reach your target audience authentically."
-  },
-  { 
     title: "Branding",
-    description: "Build a powerful brand identity that resonates with your audience and sets you apart from competitors."
-  },
-  { 
-    title: "Logo Design",
-    description: "Create memorable logos that capture your brand essence and leave a lasting impression."
+    description: "From forgettable to unforgettable — logos, identity, and story that make you stand out instantly."
   },
   { 
     title: "Web Development",
-    description: "Custom websites and applications built with modern technologies for optimal performance."
+    description: "High-speed, conversion-focused websites that look premium and perform even better."
   },
   { 
-    title: "UGC Creation",
-    description: "Authentic user-generated content that builds trust and drives organic engagement."
-  },
-  { 
-    title: "Video Editing",
-    description: "Professional video editing that transforms raw footage into compelling visual stories."
-  },
-  { 
-    title: "Video Production",
-    description: "End-to-end video production services from concept to final delivery."
-  },
-  { 
-    title: "Social Media",
-    description: "Strategic social media management to grow your presence and engage your community."
+    title: "Video Production & UGC",
+    description: "Cinematic brand films and scroll-stopping user-generated content that sells while you sleep."
   },
   { 
     title: "Paid Advertising",
-    description: "Data-driven ad campaigns across platforms to maximize your ROI and reach."
+    description: "Precision ad campaigns across Meta, Google & YouTube that deliver measurable ROI."
   },
   { 
-    title: "SaaS Platforms",
-    description: "Multi-tenant, scalable"
+    title: "Content Writing",
+    description: "Words that connect, persuade, and convert — SEO-optimized and human-first."
   },
   { 
-    title: "AI Systems",
-    description: "LLMs, agents, automation"
+    title: "Video Editing",
+    description: "Fast, cinematic edits that make your content go viral."
   },
   { 
-    title: "Web Applications",
-    description: "React, Next.js, MERN"
+    title: "Resume & Career Services",
+    description: "Because personal brands deserve epic treatment too."
   },
   { 
-    title: "Mobile Apps",
-    description: "Cross-platform native"
-  },
-  { 
-    title: "Data Platforms",
-    description: "Visualization & analytics"
-  },
-  { 
-    title: "API Systems",
-    description: "Microservices & integrations"
+    title: "Business Consultation",
+    description: "Strategic guidance to scale smarter, faster, and bolder."
   }
 ];
 
@@ -130,14 +98,18 @@ const ServiceIllustration = ({ title }: { title: string }) => {
           </div>
         </div>
       );
-    case "UGC Creation":
+    case "Video Production & UGC":
       return (
         <div className={containerClass}>
           <div className={gridClass} />
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-32 h-32 bg-rose-500/20 rounded-full blur-3xl opacity-50 group-hover:opacity-100 transition-opacity duration-700" />
-          <Smartphone className="w-16 h-16 text-rose-400 relative z-10 group-hover:scale-110 transition-transform duration-500" />
-          <div className="absolute right-8 top-1/2 -translate-y-1/2 w-10 h-10 bg-rose-500/10 backdrop-blur-md rounded-full border border-rose-500/30 flex items-center justify-center translate-x-4 opacity-0 group-hover:opacity-100 group-hover:-translate-x-2 transition-all duration-500">
-            <Heart className="w-5 h-5 text-rose-400 fill-rose-400" />
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-32 h-32 bg-emerald-500/20 rounded-full blur-3xl opacity-50 group-hover:opacity-100 transition-opacity duration-700" />
+          <div className="flex items-center gap-4 relative z-10">
+            <Video className="w-12 h-12 text-emerald-400 group-hover:scale-110 transition-transform duration-500" />
+            <Smartphone className="w-12 h-12 text-rose-400 group-hover:scale-110 transition-transform duration-500" />
+          </div>
+          <div className="absolute top-8 right-10 flex items-center gap-2 bg-emerald-500/10 backdrop-blur-md border border-emerald-500/30 px-2 py-1 rounded-md">
+            <div className="w-3 h-3 rounded-full bg-red-500 animate-pulse" />
+            <span className="text-[10px] font-bold text-emerald-400 tracking-widest">LIVE</span>
           </div>
         </div>
       );
@@ -189,74 +161,36 @@ const ServiceIllustration = ({ title }: { title: string }) => {
           </div>
         </div>
       );
-    case "SaaS Platforms":
+    case "Content Writing":
       return (
         <div className={containerClass}>
           <div className={gridClass} />
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-32 h-32 bg-[#9CF08B]/20 rounded-full blur-3xl opacity-50 group-hover:opacity-100 transition-opacity duration-700" />
-          <Cloud className="w-16 h-16 text-[#9CF08B] relative z-10 group-hover:-translate-y-2 transition-transform duration-500" />
-          <div className="absolute top-6 right-8 w-10 h-10 bg-[#9CF08B]/10 backdrop-blur-md rounded-lg border border-[#9CF08B]/30 flex items-center justify-center rotate-12 group-hover:rotate-0 transition-transform duration-500">
-            <Server className="w-5 h-5 text-[#9CF08B]" />
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-32 h-32 bg-sky-500/20 rounded-full blur-3xl opacity-50 group-hover:opacity-100 transition-opacity duration-700" />
+          <PenTool className="w-16 h-16 text-sky-400 relative z-10 group-hover:-rotate-6 transition-transform duration-500" />
+          <div className="absolute bottom-6 right-8 w-12 h-12 bg-sky-500/10 backdrop-blur-md rounded-lg border border-sky-500/30 flex items-center justify-center rotate-12 group-hover:rotate-0 transition-transform duration-500">
+            <MessageSquare className="w-5 h-5 text-sky-400" />
           </div>
         </div>
       );
-    case "AI Systems":
+    case "Resume & Career Services":
       return (
         <div className={containerClass}>
           <div className={gridClass} />
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-32 h-32 bg-purple-500/20 rounded-full blur-3xl opacity-50 group-hover:opacity-100 transition-opacity duration-700" />
-          <Cpu className="w-16 h-16 text-purple-400 relative z-10 group-hover:scale-110 transition-transform duration-500" />
-          <div className="absolute bottom-6 left-6 w-10 h-10 bg-purple-500/10 backdrop-blur-md rounded-full border border-purple-500/30 flex items-center justify-center -rotate-12 group-hover:rotate-12 transition-transform duration-500">
-            <div className="w-4 h-4 rounded-full bg-purple-400 animate-pulse" />
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-32 h-32 bg-indigo-500/20 rounded-full blur-3xl opacity-50 group-hover:opacity-100 transition-opacity duration-700" />
+          <Users className="w-16 h-16 text-indigo-400 relative z-10 group-hover:scale-110 transition-transform duration-500" />
+          <div className="absolute top-6 left-8 w-10 h-10 bg-indigo-500/10 backdrop-blur-md rounded-lg border border-indigo-500/30 flex items-center justify-center">
+            <Star className="w-5 h-5 text-indigo-400 fill-indigo-400" />
           </div>
         </div>
       );
-    case "Web Applications":
+    case "Business Consultation":
       return (
         <div className={containerClass}>
           <div className={gridClass} />
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-32 h-32 bg-blue-500/20 rounded-full blur-3xl opacity-50 group-hover:opacity-100 transition-opacity duration-700" />
-          <AppWindow className="w-16 h-16 text-blue-400 relative z-10 group-hover:-translate-y-1 transition-transform duration-500" />
-          <div className="absolute top-6 left-1/2 -translate-x-1/2 w-24 h-6 bg-blue-500/10 backdrop-blur-md rounded-md border border-blue-500/30 flex items-center px-2 gap-1.5 group-hover:-translate-y-1 transition-transform duration-500 shadow-xl">
-            <div className="w-2 h-2 rounded-full bg-red-400/80" />
-            <div className="w-2 h-2 rounded-full bg-amber-400/80" />
-            <div className="w-2 h-2 rounded-full bg-green-400/80" />
-          </div>
-        </div>
-      );
-    case "Mobile Apps":
-      return (
-        <div className={containerClass}>
-          <div className={gridClass} />
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-32 h-32 bg-amber-500/20 rounded-full blur-3xl opacity-50 group-hover:opacity-100 transition-opacity duration-700" />
-          <Smartphone className="w-16 h-16 text-amber-400 relative z-10 group-hover:scale-110 transition-transform duration-500" />
-          <div className="absolute right-8 top-1/2 -translate-y-1/2 w-10 h-10 bg-amber-500/10 backdrop-blur-md rounded-full border border-amber-500/30 flex items-center justify-center translate-x-4 opacity-0 group-hover:opacity-100 group-hover:-translate-x-2 transition-all duration-500">
-            <div className="w-4 h-4 rounded-full bg-amber-400" />
-          </div>
-        </div>
-      );
-    case "Data Platforms":
-      return (
-        <div className={containerClass}>
-          <div className={gridClass} />
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-32 h-32 bg-cyan-500/20 rounded-full blur-3xl opacity-50 group-hover:opacity-100 transition-opacity duration-700" />
-          <Database className="w-16 h-16 text-cyan-400 relative z-10 group-hover:-rotate-12 transition-transform duration-500" />
-          <div className="absolute bottom-6 right-8 flex items-end gap-1">
-            <div className="w-2 h-4 bg-cyan-400/40 rounded-sm group-hover:h-6 transition-all duration-300" />
-            <div className="w-2 h-6 bg-cyan-400/60 rounded-sm group-hover:h-8 transition-all duration-300 delay-75" />
-            <div className="w-2 h-3 bg-cyan-400/80 rounded-sm group-hover:h-5 transition-all duration-300 delay-150" />
-            <div className="w-2 h-8 bg-cyan-400/100 rounded-sm group-hover:h-10 transition-all duration-300 delay-200" />
-          </div>
-        </div>
-      );
-    case "API Systems":
-      return (
-        <div className={containerClass}>
-          <div className={gridClass} />
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-32 h-32 bg-rose-500/20 rounded-full blur-3xl opacity-50 group-hover:opacity-100 transition-opacity duration-700" />
-          <Network className="w-16 h-16 text-rose-400 relative z-10 group-hover:scale-110 transition-transform duration-500" />
-          <div className="absolute top-6 left-8 w-10 h-10 bg-rose-500/10 backdrop-blur-md rounded-lg border border-rose-500/30 flex items-center justify-center animate-pulse">
-            <Webhook className="w-5 h-5 text-rose-400" />
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-32 h-32 bg-emerald-500/20 rounded-full blur-3xl opacity-50 group-hover:opacity-100 transition-opacity duration-700" />
+          <TrendingUp className="w-16 h-16 text-emerald-400 relative z-10 group-hover:-translate-y-1 transition-transform duration-500" />
+          <div className="absolute bottom-8 right-10 w-12 h-12 bg-emerald-500/10 backdrop-blur-md rounded-full border border-emerald-500/30 flex items-center justify-center group-hover:rotate-12 transition-transform duration-500">
+            <Compass className="w-6 h-6 text-emerald-400" />
           </div>
         </div>
       );
@@ -328,7 +262,7 @@ const Services = () => {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-8">
           <div className="max-w-3xl">
             <h2 className="text-4xl md:text-5xl lg:text-6xl font-display font-medium text-white leading-tight tracking-tight">
-              Our Agency Provides These <span className="text-[#9CF08B]">Services</span>
+              Our Agency Turns <span className="text-[#9CF08B]">Ideas Into Income</span>
             </h2>
           </div>
           
