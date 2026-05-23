@@ -1,3 +1,4 @@
+"use client";
 
 import { ShoppingCart, Star, Box } from "lucide-react";
 import Navbar from "@/components/Navbar";
