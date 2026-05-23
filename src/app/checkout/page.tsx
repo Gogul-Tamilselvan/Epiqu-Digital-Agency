@@ -42,8 +42,26 @@ export default function Checkout() {
 
   const logOrder = async (paymentId: string, method: string): Promise<string> => {
     const tid = generateTrackingId();
-    // Simulate order logging here if needed in the future
-    console.log("Order logged with ID:", tid);
+    const snapshot = [...cart];
+    const emailSnapshot = email;
+
+    try {
+      await fetch('/api/checkout', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          to_email: emailSnapshot,
+          tracking_id: tid,
+          items: snapshot.map(i => `${i.product.title} (x${i.quantity})`).join(", "),
+          total: `₹${subtotal.toLocaleString("en-IN")}`,
+          payment_method: method === "paypal" ? "PayPal" : "Razorpay",
+        }),
+      });
+      console.log("Order logged with ID:", tid);
+    } catch (err) {
+      console.error("Failed to send order email:", err);
+    }
+
     return tid;
   };
 
