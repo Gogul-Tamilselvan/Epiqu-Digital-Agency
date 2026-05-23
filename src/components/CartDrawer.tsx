@@ -15,7 +15,7 @@ import { useRouter } from "next/navigation";;
 
 export const CartDrawer = ({ children }: { children: React.ReactNode }) => {
   const { cart, removeFromCart, updateQuantity, subtotal, itemCount } = useCart();
-  const navigate = useRouter();
+  const router = useRouter();
   const [open, setOpen] = useState(false);
 
   return (
@@ -112,7 +112,7 @@ export const CartDrawer = ({ children }: { children: React.ReactNode }) => {
               </div>
 
               <button 
-                onClick={() => { setOpen(false); navigate("/checkout"); }}
+                onClick={() => { setOpen(false); router.push("/checkout"); }}
                 className="w-full py-4 bg-[#0041c1] hover:bg-white text-[#ffffff] rounded-2xl font-bold flex items-center justify-center gap-2 transition-all duration-300 shadow-[0_0_20px_rgba(0, 65, 193,0.3)] hover:shadow-[0_0_30px_rgba(255,255,255,0.4)] hover:-translate-y-1 group"
               >
                  <CreditCard className="w-5 h-5" />
