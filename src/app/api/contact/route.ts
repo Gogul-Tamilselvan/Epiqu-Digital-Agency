@@ -3,13 +3,53 @@ import nodemailer from "nodemailer";
 
 export async function POST(req: NextRequest) {
   try {
-    const { name, email, subject, message } = await req.json();
+    const { name, email, subject, message, website_url, token } = await req.json();
+
+    // 1. Honeypot Check (Trap for dumb bots)
+    if (website_url) {
+      console.warn("Honeypot triggered");
+      // Silently return success to trick the bot
+      return NextResponse.json({ success: true });
+    }
+
+    // 2. reCAPTCHA Check (Trap for sophisticated bots)
+    if (!token) {
+      return NextResponse.json({ error: "Missing security token." }, { status: 400 });
+    }
+
+    const recaptchaSecret = process.env.RECAPTCHA_SECRET_KEY;
+    if (!recaptchaSecret) {
+      console.error("Missing RECAPTCHA_SECRET_KEY");
+      return NextResponse.json({ error: "Server configuration error." }, { status: 500 });
+    }
+
+    const recaptchaRes = await fetch(`https://www.google.com/recaptcha/api/siteverify`, {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: `secret=${recaptchaSecret}&response=${token}`,
+    });
+    
+    const recaptchaData = await recaptchaRes.json();
+    
+    if (!recaptchaData.success || recaptchaData.score < 0.5) {
+      console.warn("reCAPTCHA validation failed", recaptchaData);
+      return NextResponse.json({ error: "Security validation failed. Bot detected." }, { status: 403 });
+    }
 
     // Validate fields
     if (!name || !email || !subject || !message) {
       return NextResponse.json(
         { error: "All fields are required." },
         { status: 400 }
+      );
+    }
+
+    // Validate Environment Variable
+    if (!process.env.SMTP_PASSWORD) {
+      console.error("Missing SMTP_PASSWORD environment variable");
+      return NextResponse.json(
+        { error: "Server configuration error. Please try again later." },
+        { status: 500 }
       );
     }
 
@@ -20,7 +60,7 @@ export async function POST(req: NextRequest) {
       secure: true,
       auth: {
         user: "hello@epiqu.in",
-        pass: "NXdiVCskBUfQ",
+        pass: process.env.SMTP_PASSWORD,
       },
     });
 

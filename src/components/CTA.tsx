@@ -3,16 +3,20 @@
 import { Mail, MessageCircle, ArrowRight, User, Send, CheckCircle2, ChevronDown } from "lucide-react";
 import { useState } from "react";
 import { EpicButton } from "./ui/EpicButton";
+import { useGoogleReCaptcha } from "react-google-recaptcha-v3";
 
 const CTA = () => {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
     service: "Web Development",
-    message: ""
+    message: "",
+    website_url: ""
   });
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const { executeRecaptcha } = useGoogleReCaptcha();
 
   const services = [
     "Web Development",
@@ -21,10 +25,32 @@ const CTA = () => {
     "Custom Software"
   ];
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setIsSubmitted(true);
-    setTimeout(() => setIsSubmitted(false), 5000);
+    if (!executeRecaptcha) return;
+    setIsSubmitting(true);
+    
+    try {
+      const token = await executeRecaptcha("cta_form");
+      
+      await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ 
+          ...formData, 
+          subject: formData.service, 
+          token 
+        }),
+      });
+
+      setIsSubmitted(true);
+      setFormData({ name: "", email: "", service: "Web Development", message: "", website_url: "" });
+      setTimeout(() => setIsSubmitted(false), 5000);
+    } catch (error) {
+      console.error(error);
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -97,8 +123,21 @@ const CTA = () => {
                 </button>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="flex flex-col gap-6">
-                <div className="space-y-2">
+                <form onSubmit={handleSubmit} className="flex flex-col gap-6">
+                  {/* Honeypot field (invisible to humans) */}
+                  <div className="absolute opacity-0 -left-[9999px] h-0 w-0" aria-hidden="true">
+                    <label htmlFor="website_url_cta">Website</label>
+                    <input
+                      type="text"
+                      id="website_url_cta"
+                      name="website_url_cta"
+                      tabIndex={-1}
+                      value={formData.website_url}
+                      onChange={(e) => setFormData({ ...formData, website_url: e.target.value })}
+                      autoComplete="off"
+                    />
+                  </div>
+                  <div className="space-y-2">
                   <label className="text-xs font-bold text-zinc-300 uppercase tracking-widest ml-1">Full Name</label>
                   <div className="relative group">
                     <User className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-500 group-focus-within:text-[#0041c1] transition-colors" />
@@ -175,8 +214,8 @@ const CTA = () => {
                   />
                 </div>
 
-                <EpicButton type="submit" className="w-full justify-center py-6 mt-2">
-                  Send Message
+                <EpicButton type="submit" disabled={isSubmitting} className="w-full justify-center py-6 mt-2 disabled:opacity-70">
+                  {isSubmitting ? "Sending..." : "Send Message"}
                 </EpicButton>
               </form>
             )}

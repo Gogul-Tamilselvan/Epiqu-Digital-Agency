@@ -4,6 +4,7 @@ import { useState } from "react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { Mail, Phone, MapPin, Send, MessageCircle } from "lucide-react";
+import { useGoogleReCaptcha } from "react-google-recaptcha-v3";
 
 const Contact = () => {
   const [formData, setFormData] = useState({
@@ -11,20 +12,31 @@ const Contact = () => {
     email: "",
     subject: "Strategic Branding",
     message: "",
+    website_url: "", // Honeypot field
   });
   const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
   const [errorMsg, setErrorMsg] = useState("");
+
+  const { executeRecaptcha } = useGoogleReCaptcha();
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setStatus("sending");
     setErrorMsg("");
 
+    if (!executeRecaptcha) {
+      setStatus("error");
+      setErrorMsg("Security verification pending. Please try again in a moment.");
+      return;
+    }
+
     try {
+      const token = await executeRecaptcha("contact_page");
+
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({ ...formData, token }),
       });
 
       const data = await res.json();
@@ -114,6 +126,20 @@ const Contact = () => {
                   <h3 className="text-2xl font-display font-medium text-white mb-8">Send Us a Message</h3>
 
                   <form onSubmit={handleSubmit} className="space-y-6">
+                    {/* Honeypot field (invisible to humans) */}
+                    <div className="absolute opacity-0 -left-[9999px] h-0 w-0" aria-hidden="true">
+                      <label htmlFor="website_url">Website</label>
+                      <input
+                        type="text"
+                        id="website_url"
+                        name="website_url"
+                        tabIndex={-1}
+                        value={formData.website_url}
+                        onChange={(e) => setFormData({ ...formData, website_url: e.target.value })}
+                        autoComplete="off"
+                      />
+                    </div>
+                    
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                       <div className="space-y-2">
                         <label className="text-[10px] font-bold text-zinc-500 uppercase tracking-[0.1em] ml-1">Full Name</label>

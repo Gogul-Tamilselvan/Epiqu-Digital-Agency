@@ -53,7 +53,7 @@ const sendConfirmationEmail = async (params: {
 
 export default function Checkout() {
   const { cart, subtotal, clearCart } = useCart();
-  const navigate = useRouter();
+  const router = useRouter();
   const { toast } = useToast();
   const { currency, formatPrice, parseToINR } = useCurrency();
 
@@ -180,7 +180,7 @@ export default function Checkout() {
         <main className="flex-1 flex flex-col items-center justify-center text-center px-6 pt-40">
           <h1 className="text-4xl text-white font-display mb-4">Your cart is empty</h1>
           <p className="text-zinc-500 mb-8">Add products to proceed to checkout.</p>
-          <button onClick={() => navigate("/store")} className="px-6 py-3 bg-[#0041c1] text-black font-semibold rounded-full hover:bg-white transition-colors">
+          <button onClick={() => router.push("/store")} className="px-6 py-3 bg-[#0041c1] text-black font-semibold rounded-full hover:bg-white transition-colors">
             Return to Store
           </button>
         </main>
@@ -238,12 +238,12 @@ export default function Checkout() {
 
                 <div className="flex gap-3 justify-center mt-2 flex-wrap">
                   <button
-                    onClick={() => navigate("/store#track")}
+                    onClick={() => router.push("/store#track")}
                     className="px-6 py-3 bg-[#0041c1]/10 border border-[#0041c1]/30 text-[#0041c1] font-semibold rounded-full hover:bg-[#0041c1]/20 transition-colors"
                   >
                     Track My Order
                   </button>
-                  <button onClick={() => navigate("/store")} className="px-6 py-3 border border-white/20 text-white font-semibold rounded-full hover:bg-white/5 transition-colors inline-flex items-center gap-2">
+                  <button onClick={() => router.push("/store")} className="px-6 py-3 border border-white/20 text-white font-semibold rounded-full hover:bg-white/5 transition-colors inline-flex items-center gap-2">
                     <ArrowLeft className="w-4 h-4" /> Back to Store
                   </button>
                 </div>

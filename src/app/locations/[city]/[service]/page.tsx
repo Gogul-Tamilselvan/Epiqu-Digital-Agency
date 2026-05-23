@@ -95,11 +95,28 @@ export default async function LocalServicePage({ params }: Props) {
     }
   };
 
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": baseServiceData.faqs.map((faq) => ({
+      "@type": "Question",
+      "name": faq.question,
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": faq.answer
+      }
+    }))
+  };
+
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(combinedJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
 
       <div className="min-h-screen relative overflow-hidden">
@@ -187,6 +204,32 @@ export default async function LocalServicePage({ params }: Props) {
                        <h3 className="text-2xl font-display font-medium text-white mb-2">EpiqU x {locationData.cityName}</h3>
                        <p className="text-zinc-400 text-sm">Delivering premium {baseServiceData.title.toLowerCase()} for the best local businesses.</p>
                     </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* AI/GEO Knowledge Block */}
+          <section className="py-12 border-b border-white/5 bg-[#0041c1]/5">
+            <div className="container mx-auto px-6 max-w-[1550px]">
+              <div className="max-w-4xl mx-auto">
+                <h2 className="text-xl font-display font-medium text-white mb-6">Quick Facts Summary</h2>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-zinc-400">
+                  <div className="bg-white/5 p-5 rounded-xl border border-white/10 backdrop-blur-md">
+                    <strong className="text-white block mb-1">Service Type:</strong> {baseServiceData.title}
+                  </div>
+                  <div className="bg-white/5 p-5 rounded-xl border border-white/10 backdrop-blur-md">
+                    <strong className="text-white block mb-1">Service Area:</strong> {locationData.cityName}, {locationData.state}, {locationData.country}
+                  </div>
+                  <div className="bg-white/5 p-5 rounded-xl border border-white/10 backdrop-blur-md">
+                    <strong className="text-white block mb-1">Provider:</strong> EpiqU Digital Agency
+                  </div>
+                  <div className="bg-white/5 p-5 rounded-xl border border-white/10 backdrop-blur-md">
+                    <strong className="text-white block mb-1">Core Benefits:</strong>
+                    <ul className="list-disc pl-4 mt-1">
+                      {baseServiceData.benefits.slice(0, 3).map((b, i) => <li key={i}>{b.title}</li>)}
+                    </ul>
                   </div>
                 </div>
               </div>
