@@ -28,8 +28,8 @@ export const useBlogs = (publishedOnly = false) => {
     let allBlogs = [...hardcodedBlogs];
 
     allBlogs.sort((a, b) => {
-      const dA = a.createdAt?.toMillis ? a.createdAt.toMillis() : (a.createdAt instanceof Date ? a.createdAt.getTime() : 0);
-      const dB = b.createdAt?.toMillis ? b.createdAt.toMillis() : (b.createdAt instanceof Date ? b.createdAt.getTime() : 0);
+      const dA = (a.createdAt as any)?.toMillis ? (a.createdAt as any).toMillis() : (a.createdAt instanceof Date ? a.createdAt.getTime() : 0);
+      const dB = (b.createdAt as any)?.toMillis ? (b.createdAt as any).toMillis() : (b.createdAt instanceof Date ? b.createdAt.getTime() : 0);
       return dB - dA;
     });
 
