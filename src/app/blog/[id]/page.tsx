@@ -19,7 +19,8 @@ const formatNumber = (num: number): string => {
 };
 
 export default function BlogDetail() {
-  const { id } = useParams();
+  const params = useParams();
+  const id = params?.id as string;
   const [blog, setBlog] = useState<Blog | null>(null);
   const [loading, setLoading] = useState(true);
   const [liked, setLiked] = useState(false);
