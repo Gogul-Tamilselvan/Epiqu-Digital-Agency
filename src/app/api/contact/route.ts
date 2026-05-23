@@ -33,7 +33,9 @@ export async function POST(req: NextRequest) {
     
     if (!recaptchaData.success || recaptchaData.score < 0.5) {
       console.warn("reCAPTCHA validation failed", recaptchaData);
-      return NextResponse.json({ error: "Security validation failed. Bot detected." }, { status: 403 });
+      return NextResponse.json({ 
+        error: `Security validation failed. Details: ${JSON.stringify(recaptchaData)}` 
+      }, { status: 403 });
     }
 
     // Validate fields
