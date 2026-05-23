@@ -32,8 +32,8 @@ const sendConfirmationEmail = async (params: {
 }) => {
   try {
     await emailjs.send(
-      import.meta.env.VITE_EMAILJS_SERVICE_ID,
-      import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
+      process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID as string,
+      process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID as string,
       {
         to_email: params.to_email,
         to_name: params.to_email.split("@")[0],
@@ -43,7 +43,7 @@ const sendConfirmationEmail = async (params: {
         payment_method: params.payment_method,
         store_url: window.location.origin + "/store",
       },
-      import.meta.env.VITE_EMAILJS_PUBLIC_KEY
+      process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY as string
     );
     console.log("Confirmation email sent to:", params.to_email);
   } catch (err) {
@@ -113,7 +113,7 @@ export default function Checkout() {
       const emailSnapshot = email;
 
       const options = {
-        key: import.meta.env.VITE_RAZORPAY_KEY_ID || "rzp_test_SUeuOC3hy6ifw3",
+        key: process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID || "rzp_test_SUeuOC3hy6ifw3",
         amount: Math.round(subtotal * 100),
         currency: "INR",
         name: "EpiqU Digital Solutions",
