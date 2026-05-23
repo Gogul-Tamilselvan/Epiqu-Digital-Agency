@@ -43,7 +43,7 @@ const Contact = () => {
 
       if (res.ok) {
         setStatus("success");
-        setFormData({ name: "", email: "", subject: "Strategic Branding", message: "" });
+        setFormData({ name: "", email: "", subject: "Strategic Branding", message: "", website_url: "" });
       } else {
         setStatus("error");
         setErrorMsg(data.error || "Something went wrong.");
