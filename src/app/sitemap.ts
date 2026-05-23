@@ -36,7 +36,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }));
 
   const storyRoutes = clientStories
-    .filter(story => story.isPublished)
+    .filter(story => story.published)
     .map((story) => ({
       url: `${baseUrl}/our-clients/${story.id}`,
       lastModified: new Date(story.createdAt || new Date()),
