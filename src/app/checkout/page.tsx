@@ -10,8 +10,6 @@ import { useCart } from "@/context/CartContext";
 import { useToast } from "@/hooks/use-toast";
 import { Input } from "@/components/ui/input";
 import { useCurrency } from "@/hooks/useCurrency";
-import emailjs from "@emailjs/browser";
-
 const PAYPAL_ME_LINK = "https://www.paypal.com/paypalme/gogultamilselvan";
 
 // Generate a unique tracking ID like EPIQU-A1B2C3D4
@@ -20,35 +18,6 @@ const generateTrackingId = () => {
   let id = "EPIQU-";
   for (let i = 0; i < 8; i++) id += chars[Math.floor(Math.random() * chars.length)];
   return id;
-};
-
-// Send confirmation email via EmailJS
-const sendConfirmationEmail = async (params: {
-  to_email: string;
-  tracking_id: string;
-  items: string;
-  total: string;
-  payment_method: string;
-}) => {
-  try {
-    await emailjs.send(
-      process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID as string,
-      process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID as string,
-      {
-        to_email: params.to_email,
-        to_name: params.to_email.split("@")[0],
-        tracking_id: params.tracking_id,
-        items: params.items,
-        total: params.total,
-        payment_method: params.payment_method,
-        store_url: window.location.origin + "/store",
-      },
-      process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY as string
-    );
-    console.log("Confirmation email sent to:", params.to_email);
-  } catch (err) {
-    console.warn("EmailJS send failed:", err);
-  }
 };
 
 export default function Checkout() {
@@ -73,18 +42,8 @@ export default function Checkout() {
 
   const logOrder = async (paymentId: string, method: string): Promise<string> => {
     const tid = generateTrackingId();
-    const snapshot = [...cart];
-    const emailSnapshot = email;
-
-    // Send confirmation email with tracking ID
-    await sendConfirmationEmail({
-      to_email: emailSnapshot,
-      tracking_id: tid,
-      items: snapshot.map(i => `${i.product.title} (x${i.quantity})`).join(", "),
-      total: `₹${subtotal.toLocaleString("en-IN")}`,
-      payment_method: method === "paypal" ? "PayPal" : "Razorpay",
-    });
-
+    // Simulate order logging here if needed in the future
+    console.log("Order logged with ID:", tid);
     return tid;
   };
 
