@@ -12,7 +12,7 @@ export const useStories = (publishedOnly = true) => {
   useEffect(() => {
     // Simulate network delay
     const timer = setTimeout(() => {
-      setStories(publishedOnly ? clientStories.filter(s => s.isPublished) : clientStories);
+      setStories(publishedOnly ? clientStories.filter(s => s.published) : clientStories);
       setLoading(false);
     }, 500);
     return () => clearTimeout(timer);
