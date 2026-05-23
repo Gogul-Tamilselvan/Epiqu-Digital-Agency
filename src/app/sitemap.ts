@@ -3,6 +3,7 @@ import { hardcodedBlogs } from '@/data/blogs';
 import { clientStories } from '@/data/stories';
 import { locations } from '@/data/locations';
 import { localServices } from '@/data/localServices';
+import { services } from '@/data/services';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://epiqu.in";
@@ -63,5 +64,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     });
   });
 
-  return [...routes, ...blogRoutes, ...storyRoutes, ...locationRoutes, ...localServiceRoutes];
+  const mainServiceRoutes = services.map((service) => ({
+    url: `${baseUrl}/services/${service.id}`,
+    lastModified: new Date(),
+    changeFrequency: 'monthly' as const,
+    priority: 0.9,
+  }));
+
+  return [...routes, ...mainServiceRoutes, ...blogRoutes, ...storyRoutes, ...locationRoutes, ...localServiceRoutes];
 }
