@@ -1,3 +1,5 @@
+"use client";
+
 import { createContext, useContext, useState, useEffect, ReactNode } from "react";
 import { Product } from "@/hooks/useProducts";
 import { useToast } from "@/hooks/use-toast";

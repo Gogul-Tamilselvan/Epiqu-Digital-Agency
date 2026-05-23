@@ -1,31 +1,46 @@
+"use client";
 import { Button } from "@/components/ui/button";
 import { EpicButton } from "@/components/ui/EpicButton";
 import { ArrowRight, ArrowUpRight, TrendingUp, Users, Play, Heart, MessageCircle } from "lucide-react";
 
 const Hero = () => {
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-40 pb-16">
+    <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-40 pb-16 will-change-transform">
       {/* Background Effects */}
-      <div className="absolute inset-0 bg-gradient-subtle" />
+      <div className="absolute inset-0 bg-gradient-subtle pointer-events-none" />
 
       {/* Static glow effects */}
-      <div className="absolute top-1/4 right-1/4 w-[600px] h-[600px] rounded-full bg-gradient-to-br from-muted/20 to-transparent blur-3xl" />
-      <div className="absolute bottom-1/3 left-1/4 w-[400px] h-[400px] rounded-full bg-gradient-to-br from-muted/10 to-transparent blur-3xl" />
+      <div className="absolute top-1/4 right-1/4 w-[600px] h-[600px] rounded-full bg-gradient-to-br from-muted/20 to-transparent blur-3xl pointer-events-none" />
+      <div className="absolute bottom-1/3 left-1/4 w-[400px] h-[400px] rounded-full bg-gradient-to-br from-muted/10 to-transparent blur-3xl pointer-events-none" />
 
       <div className="container mx-auto px-6 relative z-10">
-        <div className="max-w-4xl mx-auto text-center">
+        <div className="max-w-5xl mx-auto text-center">
 
+          {/* Redesigned Badge Pill */}
+          <div 
+            onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
+            className="inline-flex items-center gap-3 px-1 py-1 pr-4 rounded-full border border-white/10 bg-white/5 backdrop-blur-md mb-12 group hover:bg-white/10 hover:border-white/20 transition-all duration-300 cursor-pointer animate-fade-up"
+          >
+            <span className="bg-[#0041c1] text-white text-[10px] font-bold uppercase tracking-widest px-3 py-1.5 rounded-full shadow-[0_0_15px_rgba(0,65,193,0.3)]">
+              New
+            </span>
+            <span className="text-sm font-medium text-zinc-300 group-hover:text-white transition-colors duration-300">
+              360° Growth Solutions for Bold Brands
+            </span>
+            <ArrowRight className="w-3.5 h-3.5 text-zinc-500 group-hover:text-white group-hover:translate-x-0.5 transition-all duration-300" />
+          </div>
 
           {/* Headline */}
-          <h1 className="text-5xl md:text-6xl lg:text-7xl font-display font-medium leading-[1.1] tracking-tight mb-6 animate-fade-up delay-100">
-            <span className="text-foreground">Your Brand Was Born</span>
+          <h1 className="text-4xl md:text-6xl lg:text-7xl font-display font-bold leading-[1.1] tracking-tight mb-6 animate-fade-up delay-100">
+            <span className="text-white">Your Brand Was Born</span>
             <br />
-            <span className="text-foreground">to Be Epic</span>
+            <span className="text-white">to Be </span>
+            <span className="inline-block relative px-3 py-1 rounded-xl bg-primary/20 text-primary font-bold">Epic</span>
           </h1>
 
           {/* Subheadline */}
-          <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-10 leading-relaxed animate-fade-up delay-200">
-            From magnetic branding and high-impact digital marketing to lightning-fast websites, cinematic videos, UGC that sells itself, and precision ad campaigns. we deliver 360° solutions that don’t just grow your business… they make it unforgettable.
+          <p className="text-lg md:text-xl text-zinc-300 max-w-2xl mx-auto mb-10 leading-relaxed animate-fade-up delay-200">
+            From magnetic branding and high-impact digital marketing to lightning-fast websites, cinematic videos, UGC that sells itself, and precision ad campaigns. we deliver 360° solutions that don't just grow your business… they make it unforgettable.
           </p>
 
           {/* Get Started CTA with Trust Badge */}
@@ -66,13 +81,11 @@ const Hero = () => {
               {/* Rating */}
               <div className="flex flex-col items-center text-center gap-1.5">
                 <div className="flex items-center justify-center gap-1.5">
-                  {/* 4 full stars */}
                   {[...Array(4)].map((_, i) => (
                     <svg key={i} className="w-4 h-4 text-amber-400 fill-amber-400" viewBox="0 0 20 20">
                       <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
                     </svg>
                   ))}
-                  {/* Half star */}
                   <svg className="w-4 h-4" viewBox="0 0 20 20">
                     <defs>
                       <linearGradient id="halfStar">
@@ -95,98 +108,98 @@ const Hero = () => {
         </div>
 
         {/* Dashboard Preview */}
-        <div className="mt-16 max-w-6xl mx-auto animate-fade-up delay-400">
+        <div className="mt-16 max-w-[1440px] mx-auto animate-fade-up delay-400">
 
-          <div className="glass-card rounded-2xl p-3 shadow-soft">
-            <div className="bg-card rounded-xl overflow-hidden">
+          <div className="bg-white/[0.04] border border-white/10 rounded-2xl p-3 shadow-[0_20px_60px_rgba(0,0,0,0.3)]">
+            <div className="bg-white/[0.03] rounded-xl overflow-hidden border border-white/5">
               <div className="flex">
                 {/* Sidebar */}
-                <div className="hidden lg:flex flex-col w-52 border-r border-border/50 p-4">
+                <div className="hidden lg:flex flex-col w-52 border-r border-white/10 p-4">
                   <div className="flex items-center gap-2 mb-8">
                     <div className="flex items-center gap-1">
                       <div className="w-2 h-2 bg-foreground rounded-sm" />
                       <div className="w-2 h-2 bg-foreground rounded-sm" />
                     </div>
-                    <span className="font-display font-semibold text-foreground">EpiqU</span>
+                    <span className="font-display font-semibold text-white">EpiqU</span>
                   </div>
 
                   <div className="space-y-1">
-                    <div className="text-sm text-muted-foreground py-2 px-3 rounded-lg cursor-pointer transition-all duration-200 hover:bg-secondary/50 hover:text-foreground">Profile</div>
-                    <div className="text-sm text-foreground py-2 px-3 bg-secondary rounded-lg border border-border/30 flex items-center gap-2 cursor-pointer">
+                    <div className="text-sm text-zinc-400 py-2 px-3 rounded-lg cursor-pointer transition-all duration-200 hover:bg-white/5 hover:text-white">Profile</div>
+                    <div className="text-sm text-white py-2 px-3 bg-white/10 rounded-lg border border-white/15 flex items-center gap-2 cursor-pointer">
                       Dashboard
                       <ArrowRight className="w-3 h-3 ml-auto" />
                     </div>
-                    <div className="text-sm text-muted-foreground py-2 px-3 rounded-lg cursor-pointer transition-all duration-200 hover:bg-secondary/50 hover:text-foreground">Campaigns</div>
-                    <div className="text-sm text-muted-foreground py-2 px-3 rounded-lg cursor-pointer transition-all duration-200 hover:bg-secondary/50 hover:text-foreground">Analytics</div>
-                    <div className="text-sm text-muted-foreground py-2 px-3 rounded-lg cursor-pointer transition-all duration-200 hover:bg-secondary/50 hover:text-foreground">Settings</div>
+                    <div className="text-sm text-zinc-400 py-2 px-3 rounded-lg cursor-pointer transition-all duration-200 hover:bg-white/5 hover:text-white">Campaigns</div>
+                    <div className="text-sm text-zinc-400 py-2 px-3 rounded-lg cursor-pointer transition-all duration-200 hover:bg-white/5 hover:text-white">Analytics</div>
+                    <div className="text-sm text-zinc-400 py-2 px-3 rounded-lg cursor-pointer transition-all duration-200 hover:bg-white/5 hover:text-white">Settings</div>
                   </div>
                 </div>
 
                 {/* Main Content */}
                 <div className="flex-1 p-4 lg:p-6">
                   <div className="flex items-center justify-between mb-6">
-                    <h3 className="font-display font-semibold text-lg text-foreground">Growth Dashboard</h3>
+                    <h3 className="font-display font-semibold text-lg text-white">Growth Dashboard</h3>
                     <div className="flex items-center gap-2">
-                      <div className="w-8 h-8 rounded-full bg-gradient-to-br from-muted to-secondary flex items-center justify-center text-xs font-medium text-foreground">
+                      <div className="w-8 h-8 rounded-full bg-gradient-to-br from-muted to-secondary flex items-center justify-center text-xs font-medium text-white">
                         EQ
                       </div>
-                      <span className="text-sm text-foreground hidden sm:block">EpiqU</span>
+                      <span className="text-sm text-white hidden sm:block">EpiqU</span>
                     </div>
                   </div>
 
                   {/* Platform Stats Row */}
                   <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6">
-                    <div className="glass-card-dark rounded-xl p-3 cursor-pointer transition-all duration-200 hover:bg-secondary/70 hover:scale-[1.02] hover:border-border/50">
+                    <div className="bg-white/[0.05] border border-white/10 rounded-xl p-3 cursor-pointer transition-all duration-200 hover:bg-white/10 hover:scale-[1.02] hover:border-border/50">
                       <div className="flex items-center gap-2 mb-2">
                         <div className="w-6 h-6 rounded-full bg-red-600 flex items-center justify-center">
                           <Play className="w-3 h-3 text-white fill-white" />
                         </div>
-                        <span className="text-xs text-muted-foreground">YouTube</span>
+                        <span className="text-xs text-zinc-400">YouTube</span>
                       </div>
-                      <div className="text-xl font-display font-semibold text-foreground">124K</div>
-                      <div className="flex items-center gap-1 text-green-500">
+                      <div className="text-xl font-display font-semibold text-white">124K</div>
+                      <div className="flex items-center gap-1 text-blue-400">
                         <TrendingUp className="w-3 h-3" />
                         <span className="text-xs">+18.2%</span>
                       </div>
                     </div>
 
-                    <div className="glass-card-dark rounded-xl p-3 cursor-pointer transition-all duration-200 hover:bg-secondary/70 hover:scale-[1.02] hover:border-border/50">
+                    <div className="bg-white/[0.05] border border-white/10 rounded-xl p-3 cursor-pointer transition-all duration-200 hover:bg-white/10 hover:scale-[1.02] hover:border-border/50">
                       <div className="flex items-center gap-2 mb-2">
                         <div className="w-6 h-6 rounded-full bg-gradient-to-br from-purple-600 via-pink-500 to-orange-400 flex items-center justify-center">
                           <Heart className="w-3 h-3 text-white" />
                         </div>
-                        <span className="text-xs text-muted-foreground">Instagram</span>
+                        <span className="text-xs text-zinc-400">Instagram</span>
                       </div>
-                      <div className="text-xl font-display font-semibold text-foreground">89.5K</div>
-                      <div className="flex items-center gap-1 text-green-500">
+                      <div className="text-xl font-display font-semibold text-white">89.5K</div>
+                      <div className="flex items-center gap-1 text-blue-400">
                         <TrendingUp className="w-3 h-3" />
                         <span className="text-xs">+24.8%</span>
                       </div>
                     </div>
 
-                    <div className="glass-card-dark rounded-xl p-3 cursor-pointer transition-all duration-200 hover:bg-secondary/70 hover:scale-[1.02] hover:border-border/50">
+                    <div className="bg-white/[0.05] border border-white/10 rounded-xl p-3 cursor-pointer transition-all duration-200 hover:bg-white/10 hover:scale-[1.02] hover:border-border/50">
                       <div className="flex items-center gap-2 mb-2">
                         <div className="w-6 h-6 rounded-full bg-blue-600 flex items-center justify-center">
                           <Users className="w-3 h-3 text-white" />
                         </div>
-                        <span className="text-xs text-muted-foreground">LinkedIn</span>
+                        <span className="text-xs text-zinc-400">LinkedIn</span>
                       </div>
-                      <div className="text-xl font-display font-semibold text-foreground">45.2K</div>
-                      <div className="flex items-center gap-1 text-green-500">
+                      <div className="text-xl font-display font-semibold text-white">45.2K</div>
+                      <div className="flex items-center gap-1 text-blue-400">
                         <TrendingUp className="w-3 h-3" />
                         <span className="text-xs">+12.4%</span>
                       </div>
                     </div>
 
-                    <div className="glass-card-dark rounded-xl p-3 cursor-pointer transition-all duration-200 hover:bg-secondary/70 hover:scale-[1.02] hover:border-border/50">
+                    <div className="bg-white/[0.05] border border-white/10 rounded-xl p-3 cursor-pointer transition-all duration-200 hover:bg-white/10 hover:scale-[1.02] hover:border-border/50">
                       <div className="flex items-center gap-2 mb-2">
                         <div className="w-6 h-6 rounded-full bg-blue-500 flex items-center justify-center">
                           <span className="text-xs font-bold text-white">f</span>
                         </div>
-                        <span className="text-xs text-muted-foreground">Meta Ads</span>
+                        <span className="text-xs text-zinc-400">Meta Ads</span>
                       </div>
-                      <div className="text-xl font-display font-semibold text-foreground">$12.4K</div>
-                      <div className="flex items-center gap-1 text-green-500">
+                      <div className="text-xl font-display font-semibold text-white">$12.4K</div>
+                      <div className="flex items-center gap-1 text-blue-400">
                         <TrendingUp className="w-3 h-3" />
                         <span className="text-xs">+8.5%</span>
                       </div>
@@ -194,64 +207,61 @@ const Hero = () => {
                   </div>
 
                   <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-                    {/* Social Engagement */}
-                    <div className="glass-card-dark rounded-xl p-4 transition-all duration-200 hover:bg-secondary/60">
+                    {/* Latest Leads */}
+                    <div className="bg-white/[0.05] border border-white/10 rounded-xl p-4 transition-all duration-200 hover:bg-white/[0.08]">
                       <div className="flex items-center justify-between mb-4">
-                        <div className="text-sm font-medium text-foreground">Social Engagement</div>
-                        <span className="text-xs text-muted-foreground cursor-pointer hover:text-foreground transition-colors">View all</span>
+                        <div className="text-sm font-medium text-white">Latest Leads</div>
+                        <span className="text-xs text-zinc-400 cursor-pointer hover:text-white transition-colors">View all</span>
                       </div>
                       <div className="space-y-3">
-                        <div className="flex items-center justify-between p-2 rounded-lg bg-muted/20 cursor-pointer transition-all duration-200 hover:bg-muted/40 hover:scale-[1.01]">
-                          <div className="flex items-center gap-3">
-                            <div className="w-8 h-8 rounded-lg bg-red-500/20 flex items-center justify-center">
-                              <Play className="w-4 h-4 text-red-400 fill-red-400" />
-                            </div>
-                            <div>
-                              <div className="text-xs font-medium text-foreground">YouTube Views</div>
-                              <div className="text-xs text-muted-foreground">Last 30 days</div>
-                            </div>
-                          </div>
-                          <div className="text-right">
-                            <div className="text-xs font-medium text-foreground">2.4M</div>
-                            <div className="flex items-center gap-1 text-green-500">
-                              <TrendingUp className="w-3 h-3" />
-                              <span className="text-xs">+32.1%</span>
-                            </div>
-                          </div>
-                        </div>
-                        <div className="flex items-center justify-between p-2 rounded-lg bg-muted/20 cursor-pointer transition-all duration-200 hover:bg-muted/40 hover:scale-[1.01]">
-                          <div className="flex items-center gap-3">
-                            <div className="w-8 h-8 rounded-lg bg-pink-500/20 flex items-center justify-center">
-                              <Heart className="w-4 h-4 text-pink-400" />
-                            </div>
-                            <div>
-                              <div className="text-xs font-medium text-foreground">Instagram Likes</div>
-                              <div className="text-xs text-muted-foreground">Last 30 days</div>
-                            </div>
-                          </div>
-                          <div className="text-right">
-                            <div className="text-xs font-medium text-foreground">856K</div>
-                            <div className="flex items-center gap-1 text-green-500">
-                              <TrendingUp className="w-3 h-3" />
-                              <span className="text-xs">+28.4%</span>
-                            </div>
-                          </div>
-                        </div>
-                        <div className="flex items-center justify-between p-2 rounded-lg bg-muted/20 cursor-pointer transition-all duration-200 hover:bg-muted/40 hover:scale-[1.01]">
+                        <div className="flex items-center justify-between p-2 rounded-lg bg-white/[0.05] cursor-pointer transition-all duration-200 hover:bg-white/10 hover:scale-[1.01]">
                           <div className="flex items-center gap-3">
                             <div className="w-8 h-8 rounded-lg bg-blue-500/20 flex items-center justify-center">
-                              <MessageCircle className="w-4 h-4 text-blue-400" />
+                              <span className="text-xs font-bold text-blue-400">1</span>
                             </div>
                             <div>
-                              <div className="text-xs font-medium text-foreground">LinkedIn Impressions</div>
-                              <div className="text-xs text-muted-foreground">Last 30 days</div>
+                              <div className="text-xs font-medium text-white">Custom Software</div>
+                              <div className="text-xs text-zinc-400">New inquiry</div>
                             </div>
                           </div>
                           <div className="text-right">
-                            <div className="text-xs font-medium text-foreground">1.2M</div>
-                            <div className="flex items-center gap-1 text-green-500">
+                            <div className="flex items-center gap-1 text-emerald-400">
                               <TrendingUp className="w-3 h-3" />
-                              <span className="text-xs">+15.7%</span>
+                              <span className="text-xs">Hot</span>
+                            </div>
+                          </div>
+                        </div>
+                        <div className="flex items-center justify-between p-2 rounded-lg bg-white/[0.05] cursor-pointer transition-all duration-200 hover:bg-white/10 hover:scale-[1.01]">
+                          <div className="flex items-center gap-3">
+                            <div className="w-8 h-8 rounded-lg bg-purple-500/20 flex items-center justify-center">
+                              <span className="text-xs font-bold text-purple-400">2</span>
+                            </div>
+                            <div>
+                              <div className="text-xs font-medium text-white">Content Creation</div>
+                              <div className="text-xs text-zinc-400">New inquiry</div>
+                            </div>
+                          </div>
+                          <div className="text-right">
+                            <div className="flex items-center gap-1 text-emerald-400">
+                              <TrendingUp className="w-3 h-3" />
+                              <span className="text-xs">Warm</span>
+                            </div>
+                          </div>
+                        </div>
+                        <div className="flex items-center justify-between p-2 rounded-lg bg-white/[0.05] cursor-pointer transition-all duration-200 hover:bg-white/10 hover:scale-[1.01]">
+                          <div className="flex items-center gap-3">
+                            <div className="w-8 h-8 rounded-lg bg-orange-500/20 flex items-center justify-center">
+                              <span className="text-xs font-bold text-orange-400">3</span>
+                            </div>
+                            <div>
+                              <div className="text-xs font-medium text-white">Ecommerce Store</div>
+                              <div className="text-xs text-zinc-400">New inquiry</div>
+                            </div>
+                          </div>
+                          <div className="text-right">
+                            <div className="flex items-center gap-1 text-emerald-400">
+                              <TrendingUp className="w-3 h-3" />
+                              <span className="text-xs">Hot</span>
                             </div>
                           </div>
                         </div>
@@ -259,47 +269,47 @@ const Hero = () => {
                     </div>
 
                     {/* Ad Performance */}
-                    <div className="glass-card-dark rounded-xl p-4 transition-all duration-200 hover:bg-secondary/60">
+                    <div className="hidden lg:block bg-white/[0.05] border border-white/10 rounded-xl p-4 transition-all duration-200 hover:bg-white/[0.08]">
                       <div className="flex items-center justify-between mb-4">
-                        <div className="text-sm font-medium text-foreground">Ad Performance</div>
-                        <span className="text-xs text-muted-foreground cursor-pointer hover:text-foreground transition-colors">View all</span>
+                        <div className="text-sm font-medium text-white">Ad Performance</div>
+                        <span className="text-xs text-zinc-400 cursor-pointer hover:text-white transition-colors">View all</span>
                       </div>
                       <div className="space-y-3">
-                        <div className="flex items-center justify-between p-2 rounded-lg cursor-pointer transition-all duration-200 hover:bg-muted/30 hover:scale-[1.01]">
+                        <div className="flex items-center justify-between p-2 rounded-lg cursor-pointer transition-all duration-200 hover:bg-white/[0.06] hover:scale-[1.01]">
                           <div className="flex items-center gap-3">
                             <div className="w-8 h-8 rounded-full bg-blue-500/20 flex items-center justify-center">
                               <span className="text-xs font-medium text-blue-400">M</span>
                             </div>
                             <div>
-                              <div className="text-xs font-medium text-foreground">Meta Campaign</div>
-                              <div className="text-xs text-muted-foreground">ROI: 342%</div>
+                              <div className="text-xs font-medium text-white">Meta Campaign</div>
+                              <div className="text-xs text-zinc-400">ROI: 342%</div>
                             </div>
                           </div>
-                          <span className="text-xs text-foreground">$8,245.50</span>
+                          <span className="text-xs text-white">$8,245.50</span>
                         </div>
-                        <div className="flex items-center justify-between p-2 rounded-lg cursor-pointer transition-all duration-200 hover:bg-muted/30 hover:scale-[1.01]">
+                        <div className="flex items-center justify-between p-2 rounded-lg cursor-pointer transition-all duration-200 hover:bg-white/[0.06] hover:scale-[1.01]">
                           <div className="flex items-center gap-3">
                             <div className="w-8 h-8 rounded-full bg-emerald-500/20 flex items-center justify-center">
                               <span className="text-xs font-medium text-emerald-400">G</span>
                             </div>
                             <div>
-                              <div className="text-xs font-medium text-foreground">Google Ads</div>
-                              <div className="text-xs text-muted-foreground">ROI: 285%</div>
+                              <div className="text-xs font-medium text-white">Google Ads</div>
+                              <div className="text-xs text-zinc-400">ROI: 285%</div>
                             </div>
                           </div>
-                          <span className="text-xs text-foreground">$12,890.24</span>
+                          <span className="text-xs text-white">$12,890.24</span>
                         </div>
-                        <div className="flex items-center justify-between p-2 rounded-lg cursor-pointer transition-all duration-200 hover:bg-muted/30 hover:scale-[1.01]">
+                        <div className="flex items-center justify-between p-2 rounded-lg cursor-pointer transition-all duration-200 hover:bg-white/[0.06] hover:scale-[1.01]">
                           <div className="flex items-center gap-3">
                             <div className="w-8 h-8 rounded-full bg-red-500/20 flex items-center justify-center">
                               <span className="text-xs font-medium text-red-400">Y</span>
                             </div>
                             <div>
-                              <div className="text-xs font-medium text-foreground">YouTube Ads</div>
-                              <div className="text-xs text-muted-foreground">ROI: 198%</div>
+                              <div className="text-xs font-medium text-white">YouTube Ads</div>
+                              <div className="text-xs text-zinc-400">ROI: 198%</div>
                             </div>
                           </div>
-                          <span className="text-xs text-foreground">$5,432.18</span>
+                          <span className="text-xs text-white">$5,432.18</span>
                         </div>
                       </div>
                     </div>

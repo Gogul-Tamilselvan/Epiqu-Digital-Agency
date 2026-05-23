@@ -1,3 +1,5 @@
+"use client";
+
 import { useState } from "react";
 import { Search, CheckCircle, Clock, Mail, Loader2, X, ShoppingBag } from "lucide-react";
 import { Input } from "@/components/ui/input";
@@ -15,8 +17,8 @@ const STATUS_CONFIG = {
     label: "Delivered",
     description: "Your product links have been sent to your email. Check your inbox (and spam folder).",
     icon: CheckCircle,
-    color: "#9CF08B",
-    bg: "bg-[#9CF08B]/10 border-[#9CF08B]/20",
+    color: "#0041c1",
+    bg: "bg-[#0041c1]/10 border-[#0041c1]/20",
   },
 };
 
@@ -47,13 +49,13 @@ export const OrderTracker = () => {
               setInput(e.target.value);
               if (searched) reset();
             }}
-            className="bg-[#111] border-white/10 text-white placeholder-zinc-600 pl-11 h-12 rounded-xl text-sm font-mono focus:border-[#9CF08B]/50 transition-colors"
+            className="bg-[#111] border-white/10 text-white placeholder-zinc-600 pl-11 h-12 rounded-xl text-sm font-mono focus:border-[#0041c1]/50 transition-colors"
           />
         </div>
         <button
           type="submit"
           disabled={loading || !input.trim()}
-          className="px-6 h-12 bg-[#9CF08B] text-black font-bold rounded-xl hover:bg-white transition-colors disabled:opacity-50 flex items-center gap-2 shrink-0 text-sm shadow-[0_0_20px_rgba(156,240,139,0.2)]"
+          className="px-6 h-12 bg-[#0041c1] text-black font-bold rounded-xl hover:bg-white transition-colors disabled:opacity-50 flex items-center gap-2 shrink-0 text-sm shadow-[0_0_20px_rgba(0, 65, 193,0.2)]"
         >
           {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : "Track"}
         </button>
@@ -118,7 +120,7 @@ export const OrderTracker = () => {
 
               <div className="flex justify-between items-center pt-3 border-t border-white/10">
                 <span className="text-zinc-500 text-[13px]">Total Amount Paid</span>
-                <span className="font-bold text-[#9CF08B] text-base">₹{result.totalAmount?.toLocaleString("en-IN")}</span>
+                <span className="font-bold text-[#0041c1] text-base">₹{result.totalAmount?.toLocaleString("en-IN")}</span>
               </div>
             </div>
 

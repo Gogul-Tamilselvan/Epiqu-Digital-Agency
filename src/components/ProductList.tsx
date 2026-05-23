@@ -16,7 +16,7 @@ const digitalProducts = [
     subtitle: "Emails, Ads, Landing Pages",
     price: "$29",
     reviews: "184 Reviews",
-    color: "from-green-500/20 to-emerald-500/20",
+    color: "from-blue-600/20 to-blue-700/20",
     accent: "text-emerald-400",
     icon: Sparkles
   },
@@ -44,13 +44,13 @@ const ProductList = () => {
   return (
     <section className="relative py-24 overflow-hidden" id="store">
       {/* Background Ambience */}
-      <div className="absolute top-0 right-1/4 w-[600px] h-[600px] bg-[#9CF08B]/5 rounded-full blur-[150px] pointer-events-none" />
+      <div className="absolute top-0 right-1/4 w-[600px] h-[600px] bg-[#0041c1]/5 rounded-full blur-[150px] pointer-events-none" />
 
       <div className="container mx-auto px-6 relative z-10">
         
         {/* Header */}
         <div className="text-center max-w-2xl mx-auto mb-16">
-          <span className="text-[#9CF08B] font-semibold tracking-widest uppercase text-xs mb-4 block">
+          <span className="text-[#0041c1] font-semibold tracking-widest uppercase text-xs mb-4 block">
             Digital Store
           </span>
           <h2 className="text-4xl md:text-5xl lg:text-6xl font-display font-medium text-white tracking-tight leading-tight mb-6">
@@ -69,7 +69,7 @@ const ProductList = () => {
                <div key={i} className="group flex flex-col pt-2 transition-all duration-500">
                   
                   {/* Huge Product Image Placeholder */}
-                  <div className={`w-full aspect-[4/5] bg-gradient-to-br ${prod.color} rounded-[2rem] relative overflow-hidden mb-6 group-hover:scale-[1.02] transition-transform duration-500 shadow-[0_8px_32px_rgba(0,0,0,0.3)] border border-white/5 group-hover:border-[#9CF08B]/30`}>
+                  <div className={`w-full aspect-[4/5] bg-gradient-to-br ${prod.color} rounded-[2rem] relative overflow-hidden mb-6 group-hover:scale-[1.02] transition-transform duration-500 shadow-[0_8px_32px_rgba(0,0,0,0.3)] border border-white/5 group-hover:border-[#0041c1]/30`}>
                      {/* Overlay */}
                      <div className="absolute inset-0 bg-[#0A0E0B]/60 backdrop-blur-sm group-hover:bg-[#0A0E0B]/30 transition-colors duration-500" />
                      
@@ -81,21 +81,21 @@ const ProductList = () => {
 
                   {/* Content Area Matching Reference Layout */}
                   <div className="flex-1 flex flex-col px-1">
-                     <h3 className="text-lg md:text-xl font-display font-semibold text-white mb-1.5 group-hover:text-[#9CF08B] transition-colors">{prod.title}</h3>
+                     <h3 className="text-lg md:text-xl font-display font-semibold text-white mb-1.5 group-hover:text-[#0041c1] transition-colors">{prod.title}</h3>
                      <p className="text-zinc-400 text-xs md:text-sm font-medium mb-4 tracking-wide">{prod.subtitle}</p>
                      
                      <div className="flex items-center justify-between mb-6">
                         <div className="flex items-center gap-1">
                            {[1,2,3,4,5].map(star => (
-                              <Star key={star} className="w-3.5 h-3.5 text-white/40 fill-white/40 group-hover:text-[#9CF08B] group-hover:fill-[#9CF08B] transition-colors" />
+                              <Star key={star} className="w-3.5 h-3.5 text-white/40 fill-white/40 group-hover:text-[#0041c1] group-hover:fill-[#0041c1] transition-colors" />
                            ))}
                         </div>
                         <span className="text-zinc-500 text-xs font-semibold">{prod.reviews}</span>
                      </div>
                      
                      {/* Pill CTA Button */}
-                     <button className="w-full mt-auto py-3.5 bg-transparent border border-white/20 hover:border-[#9CF08B] rounded-full flex items-center justify-center gap-2 transition-all duration-300 relative overflow-hidden group/btn shadow-[0_4px_15px_rgba(156,240,139,0)] hover:shadow-[0_0_20px_rgba(156,240,139,0.2)] hover:bg-[#9CF08B]/5">
-                        <span className="text-white text-sm font-bold group-hover:text-[#9CF08B] transition-colors duration-300 relative z-10 tracking-widest uppercase">
+                     <button className="w-full mt-auto py-3.5 bg-transparent border border-white/20 hover:border-[#0041c1] rounded-full flex items-center justify-center gap-2 transition-all duration-300 relative overflow-hidden group/btn shadow-[0_4px_15px_rgba(0, 65, 193,0)] hover:shadow-[0_0_20px_rgba(0, 65, 193,0.2)] hover:bg-[#0041c1]/5">
+                        <span className="text-white text-sm font-bold group-hover:text-[#0041c1] transition-colors duration-300 relative z-10 tracking-widest uppercase">
                           {prod.price} <span className="opacity-40 mx-2 text-white font-normal">|</span> QUICK ADD
                         </span>
                         <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent -translate-x-[100%] group-hover/btn:animate-[shimmer_1.5s_infinite]" />

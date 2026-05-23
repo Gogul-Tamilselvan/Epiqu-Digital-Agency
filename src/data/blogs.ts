@@ -1,4 +1,4 @@
-﻿export interface Blog {
+export interface Blog {
   id: string;
   title: string;
   excerpt: string;
@@ -37,7 +37,7 @@ export const hardcodedBlogs: Blog[] = [
       <h2><strong>Start Small, Start Now</strong></h2>
       <p>If you're a freelancer reading this and you don't have a website yet, here's your assignment: don't finish this week without one. You don't need to spend months planning it. You need a domain name (your name works perfectly), a clean design, and five essential pages: Home, About, Services, Portfolio, and Contact. That's it. Start there. Grow from there. The clients you're missing right now can't wait for you to feel ready.</p>
       <div class="not-prose mt-16 mb-8 flex justify-center">
-        <a href="/contact" class="group inline-flex items-center gap-3 bg-[#9CF08B] text-[#050A06] px-10 py-5 rounded-full font-display font-bold text-lg transition-all hover:bg-white hover:scale-105 hover:shadow-[0_0_30px_rgba(156,240,139,0.3)] no-underline">
+        <a href="/contact" class="group inline-flex items-center gap-3 bg-[#0041c1] text-[#ffffff] px-10 py-5 rounded-full font-display font-bold text-lg transition-all hover:bg-white hover:scale-105 hover:shadow-[0_0_30px_rgba(0, 65, 193,0.3)] no-underline">
           Get Started with EpiqU
           <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="group-hover:translate-x-1 transition-transform"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
         </a>
@@ -69,7 +69,7 @@ export const hardcodedBlogs: Blog[] = [
       <h2><strong>The One Thing Most New Freelancers Skip</strong></h2>
       <p>A website. New freelancers often treat their website as a 'later' task, something to build once they have more portfolio pieces, more confidence, more clarity. But your website is the one place you fully control your story. It's where clients land after Googling you. It's where your testimonials live. It's where your contact form captures the lead. Without it, every other effort you make leaks. Build it early, keep it simple, and let it work while you focus on doing great work.</p>
       <div class="not-prose mt-16 mb-8 flex justify-center">
-        <a href="/contact" class="group inline-flex items-center gap-3 bg-[#9CF08B] text-[#050A06] px-10 py-5 rounded-full font-display font-bold text-lg transition-all hover:bg-white hover:scale-105 hover:shadow-[0_0_30px_rgba(156,240,139,0.3)] no-underline">
+        <a href="/contact" class="group inline-flex items-center gap-3 bg-[#0041c1] text-[#ffffff] px-10 py-5 rounded-full font-display font-bold text-lg transition-all hover:bg-white hover:scale-105 hover:shadow-[0_0_30px_rgba(0, 65, 193,0.3)] no-underline">
           Get Started with EpiqU
           <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="group-hover:translate-x-1 transition-transform"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
         </a>
@@ -101,7 +101,7 @@ export const hardcodedBlogs: Blog[] = [
       <h2><strong>The Growth Audit</strong></h2>
       <p>Here's a simple question to ask yourself right now: If your top client called you tomorrow and said they no longer needed your services, how long could you sustain your current income? If the answer makes you nervous, that's your starting point. Build your website, diversify your clients, shift to value-based pricing, and create a system that doesn't depend entirely on luck. Growth doesn't happen accidentally. It's designed.</p>
       <div class="not-prose mt-16 mb-8 flex justify-center">
-        <a href="/contact" class="group inline-flex items-center gap-3 bg-[#9CF08B] text-[#050A06] px-10 py-5 rounded-full font-display font-bold text-lg transition-all hover:bg-white hover:scale-105 hover:shadow-[0_0_30px_rgba(156,240,139,0.3)] no-underline">
+        <a href="/contact" class="group inline-flex items-center gap-3 bg-[#0041c1] text-[#ffffff] px-10 py-5 rounded-full font-display font-bold text-lg transition-all hover:bg-white hover:scale-105 hover:shadow-[0_0_30px_rgba(0, 65, 193,0.3)] no-underline">
           Get Started with EpiqU
           <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="group-hover:translate-x-1 transition-transform"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
         </a>
@@ -136,7 +136,7 @@ export const hardcodedBlogs: Blog[] = [
       <h2><strong>7. Basic SEO So Clients Can Find You</strong></h2>
       <p>A beautiful website that nobody finds is like a gorgeous shop in the middle of a desert. You don't need to become an SEO expert, but you do need the basics: a clear page title on every page, relevant keywords in your copy (think about what your ideal client would type into Google to find someone like you), and a Google Business profile if you work with local clients. These small steps can mean the difference between a website that sits idle and one that brings in a steady stream of warm leads.</p>
       <div class="not-prose mt-16 mb-8 flex justify-center">
-        <a href="/contact" class="group inline-flex items-center gap-3 bg-[#9CF08B] text-[#050A06] px-10 py-5 rounded-full font-display font-bold text-lg transition-all hover:bg-white hover:scale-105 hover:shadow-[0_0_30px_rgba(156,240,139,0.3)] no-underline">
+        <a href="/contact" class="group inline-flex items-center gap-3 bg-[#0041c1] text-[#ffffff] px-10 py-5 rounded-full font-display font-bold text-lg transition-all hover:bg-white hover:scale-105 hover:shadow-[0_0_30px_rgba(0, 65, 193,0.3)] no-underline">
           Get Started with EpiqU
           <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="group-hover:translate-x-1 transition-transform"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
         </a>
@@ -168,7 +168,7 @@ export const hardcodedBlogs: Blog[] = [
       <h2><strong>Getting Started Is Easier Than You Think</strong></h2>
       <p>You don't need to hire an expensive agency. Platforms like Squarespace, Wix, and WordPress make it possible to have a professional-looking website live in days. You need four things: a domain name (usually under $15 a year), a hosting plan, a clear description of what you offer, and a way for people to contact you. That's it. Start there. Grow from there. But please, start. Because every day without a website is another day you're giving business to someone else.</p>
       <div class="not-prose mt-16 mb-8 flex justify-center">
-        <a href="/contact" class="group inline-flex items-center gap-3 bg-[#9CF08B] text-[#050A06] px-10 py-5 rounded-full font-display font-bold text-lg transition-all hover:bg-white hover:scale-105 hover:shadow-[0_0_30px_rgba(156,240,139,0.3)] no-underline">
+        <a href="/contact" class="group inline-flex items-center gap-3 bg-[#0041c1] text-[#ffffff] px-10 py-5 rounded-full font-display font-bold text-lg transition-all hover:bg-white hover:scale-105 hover:shadow-[0_0_30px_rgba(0, 65, 193,0.3)] no-underline">
           Get Started with EpiqU
           <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="group-hover:translate-x-1 transition-transform"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
         </a>
@@ -199,7 +199,7 @@ export const hardcodedBlogs: Blog[] = [
       <h2><strong>The Question Nobody Asks Enough</strong></h2>
       <p>Before deciding between solo and agency, ask yourself this: What does my ideal workday actually look like? If the answer involves deep, focused creative or technical work, with minimal management and maximum autonomy, solo freelancing might be your forever home. If the answer involves strategy, leadership, and building something bigger than yourself, the agency path is calling. There's no wrong answer, only the one that matches who you actually are.</p>
       <div class="not-prose mt-16 mb-8 flex justify-center">
-        <a href="/contact" class="group inline-flex items-center gap-3 bg-[#9CF08B] text-[#050A06] px-10 py-5 rounded-full font-display font-bold text-lg transition-all hover:bg-white hover:scale-105 hover:shadow-[0_0_30px_rgba(156,240,139,0.3)] no-underline">
+        <a href="/contact" class="group inline-flex items-center gap-3 bg-[#0041c1] text-[#ffffff] px-10 py-5 rounded-full font-display font-bold text-lg transition-all hover:bg-white hover:scale-105 hover:shadow-[0_0_30px_rgba(0, 65, 193,0.3)] no-underline">
           Get Started with EpiqU
           <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="group-hover:translate-x-1 transition-transform"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
         </a>
@@ -230,7 +230,7 @@ export const hardcodedBlogs: Blog[] = [
       <p>The most common fear: if I raise my rates, my clients will leave. Here's what actually happens: the clients who value your work stay. The clients who were only with you because you were cheap leave. And the clients who leave are almost always the most difficult, most demanding ones, the ones who treated you like a commodity, not a professional. Raising your rates is a filter as much as a raise.</p>
       <p>Do it with confidence, not apology. 'My rates for new projects starting next quarter will be...' is a complete sentence. No negotiation built in, no excessive explanation required. The clients worth keeping will respect it. And your website should reflect your positioning, premium pricing needs premium presentation. If your site looks like it belongs to a $20/hour freelancer, it will be very hard to charge $200/hour, no matter how good your work actually is.</p>
       <div class="not-prose mt-16 mb-8 flex justify-center">
-        <a href="/contact" class="group inline-flex items-center gap-3 bg-[#9CF08B] text-[#050A06] px-10 py-5 rounded-full font-display font-bold text-lg transition-all hover:bg-white hover:scale-105 hover:shadow-[0_0_30px_rgba(156,240,139,0.3)] no-underline">
+        <a href="/contact" class="group inline-flex items-center gap-3 bg-[#0041c1] text-[#ffffff] px-10 py-5 rounded-full font-display font-bold text-lg transition-all hover:bg-white hover:scale-105 hover:shadow-[0_0_30px_rgba(0, 65, 193,0.3)] no-underline">
           Get Started with EpiqU
           <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="group-hover:translate-x-1 transition-transform"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
         </a>
@@ -260,7 +260,7 @@ export const hardcodedBlogs: Blog[] = [
       <h2><strong>The Compounding Effect</strong></h2>
       <p>Here's the beautiful thing about investing in your website: unlike a cold email campaign that stops working the moment you stop sending emails, your website compounds. A blog post you write today can bring in leads for the next five years. An SEO tweak you make this month can improve your search ranking for years to come. Testimonials you add this week build trust for every visitor who comes after. Each small improvement stacks on top of the last. A website that works is not a one-time investment, it's a compounding asset that grows more valuable over time.</p>
       <div class="not-prose mt-16 mb-8 flex justify-center">
-        <a href="/contact" class="group inline-flex items-center gap-3 bg-[#9CF08B] text-[#050A06] px-10 py-5 rounded-full font-display font-bold text-lg transition-all hover:bg-white hover:scale-105 hover:shadow-[0_0_30px_rgba(156,240,139,0.3)] no-underline">
+        <a href="/contact" class="group inline-flex items-center gap-3 bg-[#0041c1] text-[#ffffff] px-10 py-5 rounded-full font-display font-bold text-lg transition-all hover:bg-white hover:scale-105 hover:shadow-[0_0_30px_rgba(0, 65, 193,0.3)] no-underline">
           Get Started with EpiqU
           <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="group-hover:translate-x-1 transition-transform"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
         </a>
@@ -290,7 +290,7 @@ export const hardcodedBlogs: Blog[] = [
       <h2><strong>Your Website as a Retention and Referral Tool</strong></h2>
       <p>Most freelancers don't think about their website in the context of existing client relationships, but they should. When a happy client refers you to a colleague, that colleague immediately looks at your website. What they find either reinforces the warm recommendation they received or undermines it. A website that showcases specific case studies, including the results from projects your existing clients remember, turns a referral from a word of mouth into social proof. Update your portfolio regularly. Feature your best client stories. Make sure the website your referrals land on is worthy of the trust your clients placed in you.</p>
       <div class="not-prose mt-16 mb-8 flex justify-center">
-        <a href="/contact" class="group inline-flex items-center gap-3 bg-[#9CF08B] text-[#050A06] px-10 py-5 rounded-full font-display font-bold text-lg transition-all hover:bg-white hover:scale-105 hover:shadow-[0_0_30px_rgba(156,240,139,0.3)] no-underline">
+        <a href="/contact" class="group inline-flex items-center gap-3 bg-[#0041c1] text-[#ffffff] px-10 py-5 rounded-full font-display font-bold text-lg transition-all hover:bg-white hover:scale-105 hover:shadow-[0_0_30px_rgba(0, 65, 193,0.3)] no-underline">
           Get Started with EpiqU
           <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="group-hover:translate-x-1 transition-transform"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
         </a>
@@ -323,7 +323,7 @@ export const hardcodedBlogs: Blog[] = [
       <h2><strong>Start Before You Think You're Ready</strong></h2>
       <p>The biggest myth in personal branding is that you need to have 'made it' before you can build a brand. The truth is the opposite: you build the brand first, and the success follows. The developer charging $180 an hour didn't start there. They started by writing about what they were learning, sharing their work openly, building a simple website, and showing up consistently long before anyone was paying attention. The best time to build your brand was two years ago. The second-best time is today.</p>
       <div class="not-prose mt-16 mb-8 flex justify-center">
-        <a href="/contact" class="group inline-flex items-center gap-3 bg-[#9CF08B] text-[#050A06] px-10 py-5 rounded-full font-display font-bold text-lg transition-all hover:bg-white hover:scale-105 hover:shadow-[0_0_30px_rgba(156,240,139,0.3)] no-underline">
+        <a href="/contact" class="group inline-flex items-center gap-3 bg-[#0041c1] text-[#ffffff] px-10 py-5 rounded-full font-display font-bold text-lg transition-all hover:bg-white hover:scale-105 hover:shadow-[0_0_30px_rgba(0, 65, 193,0.3)] no-underline">
           Get Started with EpiqU
           <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="group-hover:translate-x-1 transition-transform"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
         </a>

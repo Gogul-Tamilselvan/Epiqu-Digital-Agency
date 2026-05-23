@@ -14,7 +14,7 @@ interface Props {
 }
 
 // A small inline bar chart using divs
-const MiniBar = ({ value, max, color = "#9CF08B" }: { value: number; max: number; color?: string }) => {
+const MiniBar = ({ value, max, color = "#0041c1" }: { value: number; max: number; color?: string }) => {
   const pct = max > 0 ? Math.round((value / max) * 100) : 0;
   return (
     <div className="flex-1 h-2 bg-white/5 rounded-full overflow-hidden">
@@ -28,12 +28,12 @@ const MiniBar = ({ value, max, color = "#9CF08B" }: { value: number; max: number
 
 // Metric card
 const MetricCard = ({
-  label, value, icon: Icon, sub, trend, color = "#9CF08B"
+  label, value, icon: Icon, sub, trend, color = "#0041c1"
 }: {
   label: string; value: string | number; icon: any; sub?: string;
   trend?: { dir: "up" | "down"; text: string }; color?: string;
 }) => (
-  <div className="bg-[#111]/80 backdrop-blur-xl border border-white/8 rounded-2xl p-6 flex flex-col gap-3 relative overflow-hidden group hover:border-[#9CF08B]/20 transition-colors">
+  <div className="bg-[#111]/80 backdrop-blur-xl border border-white/8 rounded-2xl p-6 flex flex-col gap-3 relative overflow-hidden group hover:border-[#0041c1]/20 transition-colors">
     <div className="absolute top-0 right-0 w-32 h-32 rounded-full blur-[60px] pointer-events-none" style={{ backgroundColor: `${color}08` }} />
     <div className="flex items-center justify-between">
       <span className="text-zinc-400 text-sm font-medium">{label}</span>
@@ -45,7 +45,7 @@ const MetricCard = ({
     <div className="flex items-center justify-between mt-auto">
       {sub && <span className="text-zinc-500 text-xs">{sub}</span>}
       {trend && (
-        <span className={`flex items-center gap-1 text-xs font-medium ${trend.dir === "up" ? "text-[#9CF08B]" : "text-red-400"}`}>
+        <span className={`flex items-center gap-1 text-xs font-medium ${trend.dir === "up" ? "text-[#0041c1]" : "text-red-400"}`}>
           {trend.dir === "up" ? <ArrowUp className="w-3 h-3" /> : <ArrowDown className="w-3 h-3" />}
           {trend.text}
         </span>
@@ -122,7 +122,7 @@ export const AdminAnalytics = ({ blogs, stories, products }: Props) => {
       {/* Summary KPI cards */}
       <div>
         <h2 className="text-lg font-display font-medium text-white mb-5 flex items-center gap-2">
-          <BarChart2 className="w-5 h-5 text-[#9CF08B]" /> Overview
+          <BarChart2 className="w-5 h-5 text-[#0041c1]" /> Overview
         </h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
           <MetricCard
@@ -144,7 +144,7 @@ export const AdminAnalytics = ({ blogs, stories, products }: Props) => {
             value={totalDownloads.toLocaleString()}
             icon={Download}
             sub={`${publishedProducts.length} products live`}
-            color="#9CF08B"
+            color="#0041c1"
           />
           <MetricCard
             label="Est. Earnings (INR)"
@@ -257,7 +257,7 @@ export const AdminAnalytics = ({ blogs, stories, products }: Props) => {
       {/* Product Downloads Leaderboard - full width */}
       <div className="bg-[#111]/80 backdrop-blur-xl border border-white/8 rounded-2xl p-6">
         <div className="flex items-center gap-2 mb-5">
-          <Star className="w-4 h-4 text-[#9CF08B]" />
+          <Star className="w-4 h-4 text-[#0041c1]" />
           <h3 className="text-white font-medium">Top Downloaded Products</h3>
           {totalDownloads === 0 && <span className="text-zinc-600 text-xs ml-auto">Downloads will populate after purchases via checkout</span>}
         </div>
@@ -269,7 +269,7 @@ export const AdminAnalytics = ({ blogs, stories, products }: Props) => {
               {topProductsByDownloads.slice(0, 3).map((p, i) => (
                 <LeaderRow
                   key={p.id} rank={i + 1} title={p.title} sub={p.price}
-                  metric={p.downloads || 0} metricLabel="dl" metricColor="#9CF08B" max={maxDownload}
+                  metric={p.downloads || 0} metricLabel="dl" metricColor="#0041c1" max={maxDownload}
                 />
               ))}
             </div>
@@ -277,7 +277,7 @@ export const AdminAnalytics = ({ blogs, stories, products }: Props) => {
               {topProductsByDownloads.slice(3).map((p, i) => (
                 <LeaderRow
                   key={p.id} rank={i + 4} title={p.title} sub={p.price}
-                  metric={p.downloads || 0} metricLabel="dl" metricColor="#9CF08B" max={maxDownload}
+                  metric={p.downloads || 0} metricLabel="dl" metricColor="#0041c1" max={maxDownload}
                 />
               ))}
             </div>

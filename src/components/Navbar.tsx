@@ -1,90 +1,73 @@
+"use client";
+
 import { useState } from "react";
-import { Menu, X, ShoppingCart } from "lucide-react";
-import { CartDrawer } from "./CartDrawer";
-import { Link, useLocation, useNavigate } from "react-router-dom";
-import { useCart } from "@/context/CartContext";
+import { Menu, X } from "lucide-react";
+import Link from "next/link";
+import Image from "next/image";
+import { useRouter, usePathname } from "next/navigation";
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
-  const location = useLocation();
-  const navigate = useNavigate();
-  const { itemCount } = useCart();
+  const pathname = usePathname();
+  const router = useRouter();
 
   return (
-    <nav className="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-2rem)] max-w-[600px]">
+    <nav className="fixed top-6 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-2rem)] max-w-5xl">
       {/* Desktop Navigation - Pill Shape Glassmorphism */}
-      <div className="hidden md:flex items-center justify-between bg-black/30 backdrop-blur-xl rounded-full px-6 py-3.5 border border-white/10 shadow-2xl">
+      <div className="hidden md:flex items-center justify-between bg-black/40 backdrop-blur-2xl rounded-full pl-1 pr-8 py-1 border border-white/20 shadow-[0_8px_32px_rgba(0,0,0,0.5)]">
         {/* Logo */}
-        <Link to="/" className="flex items-center gap-1.5">
-          <div className="flex items-center gap-0.5 mr-0.5">
-            <div className="w-1.5 h-1.5 bg-white rounded-full" />
-            <div className="w-1.5 h-1.5 bg-white rounded-full" />
-          </div>
-          <span className="font-display font-bold text-base text-white">EpiqU</span>
+        <Link href="/" className="flex items-center group">
+          <Image
+            src="/logo.png"
+            alt="EpiqU Logo"
+            width={72}
+            height={72}
+            className="rounded-full"
+          />
         </Link>
 
         {/* Nav Links */}
         <div className="flex items-center gap-5 lg:gap-8">
           <Link
-            to="/our-clients"
-            className="text-sm font-medium text-zinc-400 hover:text-[#9CF08B] transition-colors"
+            href="/portfolio"
+            className="text-sm font-medium text-zinc-200 hover:text-white transition-colors"
+          >
+            Portfolio
+          </Link>
+          <Link
+            href="/our-clients"
+            className="text-sm font-medium text-zinc-200 hover:text-white transition-colors"
           >
             Clients
           </Link>
           <Link
-            to="/blog"
-            className="text-sm font-medium text-zinc-400 hover:text-[#9CF08B] transition-colors"
+            href="/blog"
+            className="text-sm font-medium text-zinc-200 hover:text-white transition-colors"
           >
             Blog
           </Link>
           <Link
-            to="/store"
-            className="text-sm font-medium text-zinc-400 hover:text-[#9CF08B] transition-colors"
-          >
-            Store
-          </Link>
-          <Link
-            to="/contact"
-            className="text-sm font-medium text-zinc-400 hover:text-white transition-colors"
+            href="/contact"
+            className="text-sm font-medium text-zinc-200 hover:text-white transition-colors"
           >
             Contact
           </Link>
-          {/* Cart Icon Desktop */}
-          <CartDrawer>
-            <button className="text-zinc-400 hover:text-[#9CF08B] transition-colors relative cursor-pointer outline-none">
-              <ShoppingCart className="w-5 h-5" />
-              {itemCount > 0 && (
-                <span className="absolute -top-1.5 -right-1.5 w-3.5 h-3.5 bg-[#9CF08B] rounded-full flex items-center justify-center text-[8px] font-bold text-[#050A06]">
-                  {itemCount}
-                </span>
-              )}
-            </button>
-          </CartDrawer>
         </div>
       </div>
 
       {/* Mobile Navigation */}
       <div className="md:hidden">
-        <div className="flex items-center justify-between bg-black/30 backdrop-blur-xl rounded-full px-5 py-3 border border-white/10 shadow-2xl">
-          <Link to="/" className="flex items-center gap-1.5">
-            <div className="flex items-center gap-0.5">
-              <div className="w-1.5 h-1.5 bg-white rounded-full" />
-              <div className="w-1.5 h-1.5 bg-white rounded-full" />
-            </div>
-            <span className="font-display font-bold text-sm text-white">EpiqU</span>
+        <div className="flex items-center justify-between bg-black/40 backdrop-blur-2xl rounded-full pl-1 pr-6 py-1 border border-white/20 shadow-[0_8px_32px_rgba(0,0,0,0.5)]">
+          <Link href="/" className="flex items-center">
+            <Image
+              src="/logo.png"
+              alt="EpiqU Logo"
+              width={60}
+              height={60}
+              className="rounded-full"
+            />
           </Link>
           <div className="flex items-center gap-4">
-             {/* Cart Icon Mobile */}
-            <CartDrawer>
-              <button className="text-zinc-400 hover:text-[#9CF08B] transition-colors relative mt-1 outline-none">
-                <ShoppingCart className="w-5 h-5" />
-                {itemCount > 0 && (
-                  <span className="absolute -top-1 -right-1 w-3 h-3 bg-[#9CF08B] rounded-full flex items-center justify-center text-[7px] font-bold text-[#050A06]">
-                    {itemCount}
-                  </span>
-                )}
-              </button>
-            </CartDrawer>
             <button
               className="p-1.5 text-white -mr-1"
               onClick={() => setIsOpen(!isOpen)}
@@ -96,31 +79,31 @@ const Navbar = () => {
 
         {/* Mobile Dropdown */}
         {isOpen && (
-          <div className="absolute top-full mt-2 left-0 right-0 bg-black/40 backdrop-blur-xl rounded-2xl p-4 border border-white/10 shadow-2xl">
+          <div className="absolute top-full mt-2 left-0 right-0 bg-[#030712]/95 backdrop-blur-3xl rounded-2xl p-4 border border-white/10 shadow-2xl">
             <div className="flex flex-col gap-2">
               <Link
-                to="/our-clients"
-                className="text-sm font-medium text-zinc-400 hover:text-[#9CF08B] transition-colors py-2 px-2 rounded-lg hover:bg-[#9CF08B]/5"
+                href="/portfolio"
+                className="text-sm font-medium text-zinc-400 hover:text-white transition-colors py-2 px-2 rounded-lg hover:bg-white/5"
+                onClick={() => setIsOpen(false)}
+              >
+                Portfolio
+              </Link>
+              <Link
+                href="/our-clients"
+                className="text-sm font-medium text-zinc-400 hover:text-white transition-colors py-2 px-2 rounded-lg hover:bg-white/5"
                 onClick={() => setIsOpen(false)}
               >
                 Clients
               </Link>
               <Link
-                to="/blog"
-                className="text-sm font-medium text-zinc-400 hover:text-[#9CF08B] transition-colors py-2 px-2 rounded-lg hover:bg-[#9CF08B]/5"
+                href="/blog"
+                className="text-sm font-medium text-zinc-400 hover:text-white transition-colors py-2 px-2 rounded-lg hover:bg-white/5"
                 onClick={() => setIsOpen(false)}
               >
                 Blog
               </Link>
               <Link
-                to="/store"
-                className="text-sm font-medium text-zinc-400 hover:text-[#9CF08B] transition-colors py-2 px-2 rounded-lg hover:bg-[#9CF08B]/5"
-                onClick={() => setIsOpen(false)}
-              >
-                Store
-              </Link>
-              <Link
-                to="/contact"
+                href="/contact"
                 className="text-sm font-medium text-zinc-400 hover:text-white transition-colors py-2 px-2 text-left rounded-lg hover:bg-white/5"
                 onClick={() => setIsOpen(false)}
               >

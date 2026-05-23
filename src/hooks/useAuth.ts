@@ -1,36 +1,30 @@
+"use client";
+
 import { useState, useEffect } from "react";
-import { User, onAuthStateChanged, signInWithEmailAndPassword, signOut } from "firebase/auth";
-import { auth } from "@/lib/firebase";
+
+export interface User {
+  uid: string;
+  email: string | null;
+}
 
 export const useAuth = () => {
   const [user, setUser] = useState<User | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(false);
 
   useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, (user) => {
-      setUser(user);
-      setLoading(false);
-    });
-
-    return () => unsubscribe();
+    // Mock user for frontend only, or leave null if no backend
+    // setUser({ uid: "123", email: "mock@example.com" });
+    setLoading(false);
   }, []);
 
   const login = async (email: string, password: string) => {
-    try {
-      await signInWithEmailAndPassword(auth, email, password);
-      return { error: null };
-    } catch (error: any) {
-      return { error: error.message };
-    }
+    setUser({ uid: "123", email });
+    return { error: null };
   };
 
   const logout = async () => {
-    try {
-      await signOut(auth);
-      return { error: null };
-    } catch (error: any) {
-      return { error: error.message };
-    }
+    setUser(null);
+    return { error: null };
   };
 
   return { user, loading, login, logout };

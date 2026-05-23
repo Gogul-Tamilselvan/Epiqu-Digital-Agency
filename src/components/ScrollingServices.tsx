@@ -30,7 +30,7 @@ const ScrollingServices = () => {
           <div className="animate-scroll-left flex whitespace-nowrap">
             {[...servicesRow1, ...servicesRow1, ...servicesRow1, ...servicesRow1].map((service, index) => (
               <div key={index} className="flex items-center gap-6 px-8">
-                <Sparkles className="w-6 h-6 text-[#9CF08B]" />
+                <Sparkles className="w-6 h-6 text-[#4d8bff]" />
                 <span className="text-xl md:text-2xl font-display font-bold text-white uppercase tracking-wider">
                   {service}
                 </span>
@@ -45,7 +45,7 @@ const ScrollingServices = () => {
           <div className="animate-scroll-right flex whitespace-nowrap">
             {[...servicesRow2, ...servicesRow2, ...servicesRow2, ...servicesRow2].map((service, index) => (
               <div key={index} className="flex items-center gap-6 px-8">
-                <Sparkles className="w-6 h-6 text-[#9CF08B]" />
+                <Sparkles className="w-6 h-6 text-[#4d8bff]" />
                 <span className="text-xl md:text-2xl font-display font-bold text-white uppercase tracking-wider">
                   {service}
                 </span>

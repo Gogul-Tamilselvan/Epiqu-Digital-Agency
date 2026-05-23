@@ -1,130 +1,133 @@
-import { Cpu, Sparkles, LayoutTemplate, ArrowRight, Code2 } from "lucide-react";
+"use client";
+
+import { ArrowUpRight } from "lucide-react";
+import Link from "next/link";
 
 const products = [
   {
-    name: "EpiqU Analytics AI",
-    badge: "BETA",
-    description: "Our proprietary AI engine that predicts market trends with 94% accuracy. Train models on your historical ad data in seconds.",
-    icon: Cpu,
+    id: 1,
+    title: "EpiqU CRM",
+    description: "All-in-one customer relationship management for growing agencies.",
+    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=800&auto=format&fit=crop",
+    demoLink: "/store",
   },
   {
-    name: "Social Automator",
-    badge: "EARLY ACCESS",
-    description: "Generate, schedule, and A/B test hundreds of social creatives simultaneously using our trained generative models.",
-    icon: Sparkles,
+    id: 2,
+    title: "InstantUdyam",
+    description: "Udyam registration platform — file online in 24–48 hours.",
+    image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=800&auto=format&fit=crop",
+    demoLink: "/store",
   },
   {
-    name: "Web Studio Pro",
-    badge: "BETA",
-    description: "Deploy lightning-fast, conversion-optimized marketing funnels using our headless CMS architecture without writing code.",
-    icon: LayoutTemplate,
+    id: 3,
+    title: "EpiqU Website Builder",
+    description: "Drag-and-drop website builder with built-in SEO tools.",
+    image: "https://images.unsplash.com/photo-1547658719-da2b51169166?q=80&w=800&auto=format&fit=crop",
+    demoLink: "/store",
+  },
+  {
+    id: 4,
+    title: "Social Scheduler Pro",
+    description: "Schedule and analyze social media content from one dashboard.",
+    image: "https://images.unsplash.com/photo-1611162617474-5b21e879e113?q=80&w=800&auto=format&fit=crop",
+    demoLink: "/store",
+  },
+  {
+    id: 5,
+    title: "Brand Kit Generator",
+    description: "AI-powered brand identity — logos, colors, and guidelines in minutes.",
+    image: "https://images.unsplash.com/photo-1561070791-2526d30994b5?q=80&w=800&auto=format&fit=crop",
+    demoLink: "/store",
+  },
+  {
+    id: 6,
+    title: "Ad Performance Tracker",
+    description: "Real-time ad monitoring across Meta, Google & YouTube.",
+    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=800&auto=format&fit=crop",
+    demoLink: "/store",
   },
 ];
 
 const Products = () => {
   return (
-    <section className="relative py-24 overflow-hidden" id="products">
-      {/* Huge Background Glow Elements */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[400px] bg-[#9CF08B]/5 rounded-[100%] blur-[120px] pointer-events-none" />
-      
-      {/* Subtle grid pattern background */}
-      <div 
-        className="absolute inset-0 opacity-[0.03] pointer-events-none" 
-        style={{ 
-          backgroundImage: 'linear-gradient(rgba(255,255,255,1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,1) 1px, transparent 1px)', 
-          backgroundSize: '40px 40px' 
-        }} 
-      />
+    <section className="relative py-24 md:py-32 overflow-hidden" id="products">
+      {/* Background Ambience */}
+      <div className="absolute top-0 right-1/4 w-[700px] h-[500px] bg-[#0041c1]/5 rounded-full blur-[140px] pointer-events-none" />
+      <div className="absolute bottom-0 left-1/4 w-[500px] h-[400px] bg-[#0041c1]/3 rounded-full blur-[120px] pointer-events-none" />
 
-      <div className="container mx-auto px-6 relative z-10">
-        
-        {/* Header section */}
-        <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-10 mb-16">
-          <div className="max-w-2xl">
-            <div className="flex border border-[#9CF08B]/30 rounded-full w-max p-1 pr-3 mb-6 bg-[#9CF08B]/5 backdrop-blur-md items-center gap-3">
-              <span className="px-3 py-1 rounded-full bg-[#9CF08B] text-[#050A06] text-[10px] sm:text-xs font-bold tracking-widest uppercase flex items-center gap-1.5">
-                <span className="w-1.5 h-1.5 bg-[#050A06] rounded-full animate-ping opacity-50 absolute" />
-                <span className="w-1.5 h-1.5 bg-[#050A06] rounded-full relative" />
-                PUBLIC BETA
-              </span>
-              <span className="text-zinc-300 font-medium tracking-wide text-xs sm:text-sm">Try Our Products</span>
-            </div>
-            
-            <h2 className="text-4xl md:text-5xl lg:text-7xl font-display font-medium text-white tracking-tight leading-tight">
-              Get early access to our <br className="hidden md:block"/>
-              <span className="text-white/40">internal tools.</span>
-            </h2>
+      <div className="container mx-auto px-6 relative z-10 max-w-[1550px]">
+        {/* Header */}
+        <div className="mb-16">
+          <div className="flex items-center gap-3 mb-6">
+            <div className="w-2.5 h-2.5 rounded-full bg-[#0041c1] shadow-[0_0_10px_#0041c1]" />
+            <span className="text-zinc-300 font-mono text-[10px] uppercase tracking-[0.5em]">
+              OUR PRODUCTS
+            </span>
           </div>
-          <div className="max-w-md">
-            <p className="text-zinc-400 text-sm md:text-base leading-relaxed border-l-[3px] border-[#9CF08B]/40 pl-5">
-              We're opening up the proprietary software that powers our agency. Request access to the Beta versions of our internal toolkit and supercharge your own team's digital workflow today.
-            </p>
+
+          <div className="flex flex-col md:flex-row items-start md:items-end justify-between gap-8">
+            <h2 className="text-3xl md:text-4xl lg:text-5xl font-display font-bold text-white tracking-tight leading-[1.1] max-w-3xl">
+              Software & Products <br />
+              <span className="text-[#0041c1]">We've Built</span>
+            </h2>
+
+            <div className="hidden md:flex flex-1 items-center gap-8 mb-4">
+              <div className="flex-1 h-[1px] bg-white/10" />
+              <Link
+                href="/store"
+                className="shrink-0 inline-flex items-center gap-2 text-sm font-semibold text-zinc-400 hover:text-white transition-colors duration-300 group"
+              >
+                View all products
+                <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-300" />
+              </Link>
+            </div>
           </div>
         </div>
 
-        {/* Products Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
-          {products.map((product) => {
-            const Icon = product.icon;
-            return (
-              <div
-                key={product.name}
-                className="group relative h-full flex flex-col bg-[#0A0E0B]/60 backdrop-blur-xl rounded-[2rem] border border-white/5 p-8 overflow-hidden transition-all duration-500 shadow-[0_8px_32px_rgba(0,0,0,0.3)] hover:shadow-[0_20px_60px_rgba(156,240,139,0.1)] hover:-translate-y-2 cursor-pointer"
-              >
-                {/* Top Border Accent */}
-                <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-white/20 to-transparent group-hover:via-[#9CF08B] transition-colors duration-500" />
-                
-                {/* Deep Hover Glow */}
-                <div className="absolute bottom-0 right-0 w-64 h-64 bg-gradient-to-tl from-[#9CF08B]/10 to-transparent rounded-full blur-[60px] opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
-                
-                {/* Top Elements (Badge & Icon) */}
-                <div className="flex justify-between items-start mb-12 relative z-10 w-full">
-                  <div className="w-14 h-14 rounded-2xl bg-[#151A16] border border-white/10 flex items-center justify-center group-hover:bg-[#9CF08B]/10 group-hover:border-[#9CF08B]/40 transition-colors duration-500 shadow-xl relative overflow-hidden">
-                    {/* Inner spinning light effect */}
-                    <div className="absolute inset-[-50%] bg-gradient-to-r from-transparent via-white/10 to-transparent rotate-45 group-hover:animate-[spin_4s_linear_infinite]" />
-                    <Icon className="w-6 h-6 text-zinc-400 group-hover:text-[#9CF08B] transition-colors duration-500 relative z-10" />
-                  </div>
-                  
-                  <div className="px-3 py-1.5 rounded-full bg-black/40 border border-white/5 group-hover:border-[#9CF08B]/20 transition-colors shadow-inner flex items-center gap-2">
-                    <Code2 className="w-3 h-3 text-zinc-500 group-hover:text-[#9CF08B] transition-colors" />
-                    <span className="text-zinc-400 text-[10px] font-bold tracking-widest uppercase group-hover:text-[#9CF08B] transition-colors">
-                      {product.badge}
-                    </span>
-                  </div>
-                </div>
+        {/* Products Grid — same style as LatestWorks project cards */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          {products.map((product, index) => (
+            <Link
+              key={product.id}
+              href={product.demoLink}
+              className="group flex flex-col rounded-xl overflow-hidden cursor-pointer transition-all duration-500 hover:-translate-y-1.5 hover:shadow-[0_24px_64px_rgba(0,65,193,0.2)] animate-fade-up"
+              style={{
+                border: "1px solid rgba(255,255,255,0.10)",
+                background: "rgba(255,255,255,0.04)",
+                backdropFilter: "blur(20px)",
+                animationDelay: `${index * 80}ms`,
+              }}
+            >
+              {/* Screenshot */}
+              <div className="relative overflow-hidden rounded-t-xl" style={{ aspectRatio: "16/10" }}>
+                <img
+                  src={product.image}
+                  alt={product.title}
+                  className="absolute inset-0 w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]"
+                  loading="lazy"
+                />
+                {/* Bottom fade */}
+                <div className="absolute bottom-0 inset-x-0 h-16 bg-gradient-to-t from-black/60 via-black/30 to-transparent" />
 
-                {/* Text Content */}
-                <div className="relative z-10 mt-auto">
-                  <h3 className="text-2xl lg:text-3xl font-display font-medium text-white mb-4 tracking-tight group-hover:text-[#9CF08B] transition-colors duration-500">
-                    {product.name}
-                  </h3>
-                  <p className="text-zinc-400 text-sm leading-relaxed mb-8 font-medium">
-                    {product.description}
-                  </p>
-                </div>
-
-                {/* CTA Button */}
-                <button className="relative w-full py-4 rounded-xl flex items-center justify-center gap-2 overflow-hidden mt-auto bg-[#1A221C] border border-white/5 group-hover:bg-[#9CF08B] group-hover:border-[#9CF08B] transition-all duration-500 shadow-inner group-hover:shadow-[0_0_20px_rgba(156,240,139,0.4)]">
-                   {/* Button Shimmer */}
-                   <div className="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-[100%] group-hover:animate-[shimmer_2s_infinite]" />
-                   <span className="text-zinc-300 text-sm font-semibold group-hover:text-[#050A06] transition-colors duration-500 z-10 tracking-wide">
-                     Request Access
-                   </span>
-                   <ArrowRight className="w-4 h-4 text-zinc-400 group-hover:text-[#050A06] transition-colors duration-500 z-10 group-hover:translate-x-1" />
-                </button>
-
+                {/* Hover overlay */}
+                <div className="absolute inset-0 bg-[#0041c1]/0 group-hover:bg-[#0041c1]/10 transition-colors duration-500" />
               </div>
-            );
-          })}
+
+              {/* Card footer */}
+              <div className="px-5 py-5 flex flex-col gap-2">
+                <h3 className="text-white font-bold text-base">{product.title}</h3>
+                <p className="text-zinc-400 text-sm leading-relaxed">{product.description}</p>
+                
+                {/* Try Demo pill */}
+                <div className="mt-3 inline-flex items-center gap-2 self-start px-5 py-2.5 rounded-full bg-white/[0.06] border border-white/10 text-white text-xs font-semibold group-hover:bg-[#0041c1] group-hover:border-[#0041c1] transition-all duration-300">
+                  Try Demo
+                  <ArrowUpRight className="w-3 h-3" />
+                </div>
+              </div>
+            </Link>
+          ))}
         </div>
       </div>
-      
-      {/* CSS Animation Logic */}
-      <style>{`
-        @keyframes shimmer {
-          100% { transform: translateX(100%); }
-        }
-      `}</style>
     </section>
   );
 };
