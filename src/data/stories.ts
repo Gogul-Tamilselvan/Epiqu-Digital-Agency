@@ -24,7 +24,7 @@ export const clientStories: ClientStory[] = [
     ],
     views: 12500,
     likes: 340,
-    isPublished: true,
+    published: true,
     createdAt: new Date("2025-01-15T10:00:00Z"),
     updatedAt: new Date("2025-01-15T10:00:00Z")
   }
