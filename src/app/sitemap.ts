@@ -7,27 +7,22 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://epiqu.in";
 
   const routes = [
-    '',
-    '/portfolio',
-    '/services',
-    '/our-clients',
-    '/blog',
-    '/contact',
-    '/store',
-    '/checkout',
-    '/best-digital-marketing-agency-pattukkottai',
-    '/web-development-pattukkottai',
-    '/custom-software-pattukkottai',
-    '/seo-services-pattukkottai',
-    '/ecommerce-website-pattukkottai',
-    '/privacy-policy',
-    '/refund-policy',
-    '/terms-conditions'
+    { path: '', priority: 1, freq: 'weekly' as const },
+    { path: '/portfolio', priority: 0.8, freq: 'weekly' as const },
+    { path: '/services', priority: 0.9, freq: 'weekly' as const },
+    { path: '/our-clients', priority: 0.8, freq: 'weekly' as const },
+    { path: '/blog', priority: 0.8, freq: 'weekly' as const },
+    { path: '/contact', priority: 0.7, freq: 'monthly' as const },
+    { path: '/best-digital-marketing-agency-pattukkottai', priority: 0.8, freq: 'monthly' as const },
+    { path: '/web-development-pattukkottai', priority: 0.8, freq: 'monthly' as const },
+    { path: '/custom-software-pattukkottai', priority: 0.8, freq: 'monthly' as const },
+    { path: '/seo-services-pattukkottai', priority: 0.8, freq: 'monthly' as const },
+    { path: '/ecommerce-website-pattukkottai', priority: 0.8, freq: 'monthly' as const },
   ].map((route) => ({
-    url: `${baseUrl}${route}`,
+    url: `${baseUrl}${route.path}`,
     lastModified: new Date(),
-    changeFrequency: 'weekly' as const,
-    priority: route === '' ? 1 : 0.8,
+    changeFrequency: route.freq,
+    priority: route.priority,
   }));
 
   const blogRoutes = hardcodedBlogs
