@@ -1,13 +1,11 @@
 import { MetadataRoute } from 'next';
 import { hardcodedBlogs } from '@/data/blogs';
 import { clientStories } from '@/data/stories';
-import { locations } from '@/data/locations';
-import { localServices } from '@/data/localServices';
 import { services } from '@/data/services';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://epiqu.in";
-  
+
   const routes = [
     '',
     '/portfolio',
@@ -17,6 +15,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/contact',
     '/store',
     '/checkout',
+    '/best-digital-marketing-agency-pattukkottai',
+    '/web-development-pattukkottai',
+    '/custom-software-pattukkottai',
+    '/seo-services-pattukkottai',
+    '/ecommerce-website-pattukkottai',
     '/privacy-policy',
     '/refund-policy',
     '/terms-conditions'
@@ -45,25 +48,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.7,
     }));
 
-  const locationRoutes = locations.map((loc) => ({
-    url: `${baseUrl}/locations/${loc.slug}`,
-    lastModified: new Date(),
-    changeFrequency: 'monthly' as const,
-    priority: 0.8,
-  }));
-
-  const localServiceRoutes: MetadataRoute.Sitemap = [];
-  locations.forEach((loc) => {
-    localServices.forEach((serv) => {
-      localServiceRoutes.push({
-        url: `${baseUrl}/locations/${loc.slug}/${serv.slug}`,
-        lastModified: new Date(),
-        changeFrequency: 'monthly' as const,
-        priority: 0.8,
-      });
-    });
-  });
-
   const mainServiceRoutes = services.map((service) => ({
     url: `${baseUrl}/services/${service.id}`,
     lastModified: new Date(),
@@ -71,5 +55,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.9,
   }));
 
-  return [...routes, ...mainServiceRoutes, ...blogRoutes, ...storyRoutes, ...locationRoutes, ...localServiceRoutes];
+  return [...routes, ...mainServiceRoutes, ...blogRoutes, ...storyRoutes];
 }

@@ -6,30 +6,32 @@ import Footer from "@/components/Footer";
 import { portfolioProjects } from "@/data/portfolio";
 
 export const metadata: Metadata = {
-  title: "Portfolio | EpiqU Digital Agency",
+  title: "Our Work & Portfolio | Web, Software & Marketing Projects | EpiqU Pattukkottai",
   description:
-    "Explore EpiqU's portfolio of web development, e-commerce, SaaS, and branding projects. Real work, real results — see how we help businesses grow online.",
+    "Explore EpiqU's portfolio of web development, custom software, and digital marketing projects delivered for businesses across Tamil Nadu. Real results, real brands.",
   keywords: [
-    "digital agency portfolio",
-    "web development projects",
-    "ecommerce portfolio",
-    "SaaS development",
-    "branding projects",
+    "web development portfolio Thanjavur",
+    "digital agency projects Pattukkottai",
+    "website design work Mannargudi",
+    "software projects Tamil Nadu",
     "EpiqU portfolio",
-    "website design examples",
+    "best websites Thanjavur district",
+    "agency work Thiruvarur",
+    "marketing results Pattukkottai",
+    "case studies digital agency Tamil Nadu",
   ],
   openGraph: {
-    title: "Portfolio | EpiqU Digital Agency",
+    title: "EpiqU Portfolio | Work That Speaks for Itself",
     description:
-      "Real work, real results. Explore our portfolio of web development, e-commerce, and custom software projects.",
+      "From e-commerce stores to custom software — see how EpiqU has helped 20+ brands grow digitally. Based in Pattukkottai, Thanjavur.",
     url: "https://epiqu.in/portfolio",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Portfolio | EpiqU Digital Agency",
+    title: "EpiqU Portfolio | Work That Speaks for Itself",
     description:
-      "Explore EpiqU's portfolio — web development, e-commerce, SaaS, and branding projects that deliver real business results.",
+      "From e-commerce stores to custom software — see how EpiqU has helped 20+ brands grow digitally. Based in Pattukkottai, Thanjavur.",
   },
   alternates: {
     canonical: "https://epiqu.in/portfolio",

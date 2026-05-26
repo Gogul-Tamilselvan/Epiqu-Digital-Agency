@@ -2,8 +2,19 @@
 const nextConfig = {
   reactStrictMode: true,
   images: {
-    unoptimized: true, // Useful since they are moving from Vite where everything was standard img tags
-  }
+    unoptimized: true,
+  },
+  async redirects() {
+    return [
+      // Force www → non-www (301 permanent redirect)
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "www.epiqu.in" }],
+        destination: "https://epiqu.in/:path*",
+        permanent: true,
+      },
+    ];
+  },
 };
 
 export default nextConfig;

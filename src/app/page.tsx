@@ -13,24 +13,49 @@ import CTA from "@/components/CTA";
 import Footer from "@/components/Footer";
 
 export const metadata: Metadata = {
-  title: "EpiqU Digital Agency | Web Development, Video, Ads & More",
+  title: {
+    absolute:
+      "EpiqU | Digital Marketing, Web Development & Custom Software Agency in Pattukkottai, Thanjavur",
+  },
   description:
-    "EpiqU is a full-service digital agency. We build high-performance websites, custom software, cinematic videos, and run paid ad campaigns that grow your business.",
+    "EpiqU is a digital marketing, web development & custom software agency in Pattukkottai, Thanjavur. We help businesses across Tamil Nadu grow with high-performance websites, bespoke software, SEO and paid ads.",
   keywords: [
-    "digital agency India",
-    "web development agency",
-    "custom software development",
-    "video production agency",
-    "paid advertising agency",
-    "content writing services",
+    "digital marketing agency Pattukkottai",
+    "web development Pattukkottai",
+    "custom software Pattukkottai",
+    "digital agency Thanjavur",
+    "web development Thanjavur",
+    "software development Thanjavur",
+    "digital marketing Mannargudi",
+    "web design Mannargudi",
+    "website development Mannargudi",
+    "digital agency Muthupet",
+    "web development Muthupet",
+    "digital marketing Thiruvarur",
+    "web design Thiruvarur",
+    "software company Thiruvarur",
+    "SEO agency Thanjavur district",
+    "website design Tamil Nadu",
+    "paid ads agency Pattukkottai",
+    "Google ads Thanjavur",
+    "Meta ads Tamil Nadu",
     "EpiqU",
+    "EpiqU Pattukkottai",
+    "best digital agency Thanjavur district",
   ],
   openGraph: {
-    title: "EpiqU Digital Agency | Web Development, Video, Ads & More",
+    title:
+      "EpiqU | Digital Marketing, Web Development & Custom Software Agency in Pattukkottai",
     description:
-      "Full-service digital agency delivering web development, custom software, video production, and paid advertising that grows your business.",
+      "Digital marketing, web development and custom software agency in Pattukkottai, Thanjavur. Websites, software and growth campaigns for businesses across Tamil Nadu.",
     url: "https://epiqu.in",
     type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "EpiqU | Digital Marketing, Web Dev & Custom Software in Pattukkottai",
+    description:
+      "Digital marketing, web development and custom software for businesses across Tamil Nadu. Based in Pattukkottai, Thanjavur.",
   },
   alternates: {
     canonical: "https://epiqu.in",
