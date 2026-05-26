@@ -1,16 +1,59 @@
-"use client";
-
-import { useEffect, useState } from "react";
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import Link from "next/link";
-import { useParams } from "next/navigation";;
-
-import { Blog } from "@/hooks/useBlogs";
-import { hardcodedBlogs } from "@/data/blogs";
+import { ArrowLeft, Clock, Eye } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import TableOfContents from "@/components/TableOfContents";
-import { ArrowLeft, Clock, Eye, Heart, Share2, Bookmark } from "lucide-react";
-import { useToast } from "@/hooks/use-toast";
+import { hardcodedBlogs } from "@/data/blogs";
+import BlogActions from "./BlogActions";
+
+interface Props {
+  params: Promise<{ id: string }>;
+}
+
+// Generate static params for all published blogs
+export async function generateStaticParams() {
+  return hardcodedBlogs
+    .filter((b) => b.published)
+    .map((b) => ({ id: b.id }));
+}
+
+// Generate per-post metadata for SEO
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { id } = await params;
+  const blog = hardcodedBlogs.find((b) => b.id === id && b.published);
+  if (!blog) return { title: "Blog Post Not Found | EpiqU" };
+
+  const url = `https://epiqu.in/blog/${blog.id}`;
+
+  return {
+    title: blog.title,
+    description: blog.excerpt.slice(0, 160),
+    authors: [{ name: blog.author || "EpiqU Editorial" }],
+    openGraph: {
+      title: blog.title,
+      description: blog.excerpt.slice(0, 160),
+      url,
+      type: "article",
+      siteName: "EpiqU Digital Agency",
+      publishedTime: blog.createdAt.toISOString(),
+      authors: [blog.author || "EpiqU Editorial"],
+      images: blog.coverImage
+        ? [{ url: blog.coverImage, width: 1200, height: 630, alt: blog.title }]
+        : undefined,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: blog.title,
+      description: blog.excerpt.slice(0, 160),
+      images: blog.coverImage ? [blog.coverImage] : undefined,
+    },
+    alternates: {
+      canonical: url,
+    },
+  };
+}
 
 const formatNumber = (num: number): string => {
   if (num >= 1000000) return (num / 1000000).toFixed(1) + "M";
@@ -18,102 +61,54 @@ const formatNumber = (num: number): string => {
   return num?.toString() || "0";
 };
 
-export default function BlogDetail() {
-  const params = useParams();
-  const id = params?.id as string;
-  const [blog, setBlog] = useState<Blog | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [liked, setLiked] = useState(false);
-  const [likeCount, setLikeCount] = useState(0);
-  const { toast } = useToast();
+export default async function BlogDetailPage({ params }: Props) {
+  const { id } = await params;
+  const blog = hardcodedBlogs.find((b) => b.id === id && b.published);
+  if (!blog) notFound();
 
-  useEffect(() => {
-    const fetchBlog = async () => {
-      try {
-        if (!id) return;
-        
-        // First check hardcoded blogs
-        const hardcoded = hardcodedBlogs.find(b => b.id === id);
-        if (hardcoded) {
-          setBlog(hardcoded);
-          setLikeCount(hardcoded.likes || 0);
-        }
-      } catch (error) {
-        console.error("Error fetching blog post:", error);
-      } finally {
-        setLoading(false);
-      }
-    };
+  const readTime = Math.max(1, Math.ceil((blog.content?.length || 0) / 1000));
+  const url = `https://epiqu.in/blog/${blog.id}`;
 
-    fetchBlog();
-
-    const likedBlogs = JSON.parse(localStorage.getItem("likedBlogs") || "[]");
-    setLiked(likedBlogs.includes(id));
-  }, [id]);
-
-  const handleLike = async () => {
-    if (!id || !blog) return;
-    
-    const likedBlogs = JSON.parse(localStorage.getItem("likedBlogs") || "[]");
-    
-    try {
-      const hardcoded = hardcodedBlogs.find(b => b.id === id);
-      if (hardcoded) {
-        // Just state update for hardcoded
-        if (liked) {
-          setLikeCount(prev => Math.max(0, prev - 1));
-          setLiked(false);
-          localStorage.setItem("likedBlogs", JSON.stringify(likedBlogs.filter((b: string) => b !== id)));
-        } else {
-          setLikeCount(prev => prev + 1);
-          setLiked(true);
-          localStorage.setItem("likedBlogs", JSON.stringify([...likedBlogs, id]));
-        }
-        return;
-      }
-
-    } catch (err) {
-      console.error("Error updating likes:", err);
-    }
+  // Article JSON-LD
+  const articleJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: blog.title,
+    description: blog.excerpt,
+    image: blog.coverImage
+      ? `https://epiqu.in${blog.coverImage}`
+      : "https://epiqu.in/og-image.jpg",
+    datePublished: blog.createdAt.toISOString(),
+    author: {
+      "@type": "Person",
+      name: blog.author || "EpiqU Editorial",
+    },
+    publisher: {
+      "@type": "Organization",
+      name: "EpiqU Digital Agency",
+      url: "https://epiqu.in",
+      logo: { "@type": "ImageObject", url: "https://epiqu.in/logo.png" },
+    },
+    mainEntityOfPage: { "@type": "WebPage", "@id": url },
+    url,
   };
 
-  const handleShare = async () => {
-    try {
-      await navigator.share({
-        title: blog?.title,
-        text: blog?.excerpt,
-        url: window.location.href,
-      });
-    } catch {
-      navigator.clipboard.writeText(window.location.href);
-      toast({ title: "Link copied to clipboard!" });
-    }
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: "https://epiqu.in" },
+      { "@type": "ListItem", position: 2, name: "Blog", item: "https://epiqu.in/blog" },
+      { "@type": "ListItem", position: 3, name: blog.title, item: url },
+    ],
   };
-
-  if (loading) {
-    return (
-      <div className="min-h-screen bg-[#0A0E0B] flex items-center justify-center">
-        <div className="w-8 h-8 border-4 border-[#0041c1] border-t-transparent rounded-full animate-spin"></div>
-      </div>
-    );
-  }
-
-  if (!blog) {
-    return (
-      <div className="min-h-screen bg-[#0A0E0B] flex flex-col items-center justify-center text-center px-6">
-        <h1 className="text-4xl text-white font-display mb-4">Article Not Found</h1>
-        <p className="text-zinc-500 mb-8">The editorial you're looking for doesn't exist or has been removed.</p>
-        <Link href="/blog" className="px-6 py-3 bg-[#0041c1] text-black font-semibold rounded-full hover:bg-white transition-colors">
-          Return to Blog
-        </Link>
-      </div>
-    );
-  }
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
+
       <div className="min-h-screen bg-[#0A0E0B] relative overflow-hidden flex flex-col">
-        {/* Glow ambients */}
         <div className="absolute top-0 right-1/4 w-[600px] h-[600px] bg-[#0041c1]/5 rounded-full blur-[150px] pointer-events-none" />
         <Navbar />
 
@@ -127,25 +122,17 @@ export default function BlogDetail() {
             {/* Header */}
             <header className="mb-12">
               <div className="flex flex-wrap items-center gap-4 text-xs font-bold uppercase tracking-widest text-[#0041c1] mb-6">
-                 <span className="flex items-center gap-1.5 bg-[#0041c1]/10 px-3 py-1.5 rounded-full border border-[#0041c1]/20">
-                    <Clock className="w-3.5 h-3.5" />
-                    {Math.max(1, Math.ceil((blog.content?.length || 0) / 1000))} MIN READ
-                 </span>
-                 <span className="flex items-center gap-1.5 bg-[#0041c1]/10 px-3 py-1.5 rounded-full border border-[#0041c1]/20">
-                    <Eye className="w-3.5 h-3.5" />
-                    {formatNumber((blog.views || 0) + 1)} VIEWS
-                 </span>
-                 <span className="flex items-center gap-1.5 bg-[#0041c1]/10 px-3 py-1.5 rounded-full border border-[#0041c1]/20">
-                    <Heart className={`w-3.5 h-3.5 ${liked ? "fill-current" : ""}`} />
-                    {formatNumber(likeCount)} LIKES
-                 </span>
-                 <span className="text-zinc-500 w-full sm:w-auto text-left mt-2 sm:mt-0 border-l-0 sm:border-l border-white/20 sm:pl-4">
-                    {blog.createdAt?.toDate 
-                      ? blog.createdAt.toDate().toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" }) 
-                      : (blog.createdAt instanceof Date 
-                          ? blog.createdAt.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" }) 
-                          : "")}
-                 </span>
+                <span className="flex items-center gap-1.5 bg-[#0041c1]/10 px-3 py-1.5 rounded-full border border-[#0041c1]/20">
+                  <Clock className="w-3.5 h-3.5" />
+                  {readTime} MIN READ
+                </span>
+                <span className="flex items-center gap-1.5 bg-[#0041c1]/10 px-3 py-1.5 rounded-full border border-[#0041c1]/20">
+                  <Eye className="w-3.5 h-3.5" />
+                  {formatNumber((blog.views || 0) + 1)} VIEWS
+                </span>
+                <span className="text-zinc-500 w-full sm:w-auto text-left mt-2 sm:mt-0 border-l-0 sm:border-l border-white/20 sm:pl-4">
+                  {blog.createdAt.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })}
+                </span>
               </div>
               <h1 className="text-4xl md:text-5xl lg:text-6xl font-display font-medium text-white mb-6 leading-tight">
                 {blog.title}
@@ -153,101 +140,56 @@ export default function BlogDetail() {
               <p className="text-lg md:text-xl text-zinc-400 font-medium leading-relaxed">
                 {blog.excerpt}
               </p>
-              
-              {/* Author Line */}
+
+              {/* Author */}
               <div className="flex items-center gap-4 mt-8 pt-8 border-t border-white/10">
-                 <div className="w-12 h-12 rounded-full bg-[#111] border border-white/20 flex items-center justify-center text-lg font-bold text-[#0041c1] shadow-lg">
-                    {blog.author?.charAt(0) || "E"}
-                 </div>
-                 <div>
-                    <h4 className="text-white font-bold">{blog.author || "EpiqU Editorial"}</h4>
-                    <p className="text-sm text-zinc-500">Publication Team</p>
-                 </div>
+                <div className="w-12 h-12 rounded-full bg-[#111] border border-white/20 flex items-center justify-center text-lg font-bold text-[#0041c1] shadow-lg">
+                  {(blog.author || "E").charAt(0)}
+                </div>
+                <div>
+                  <h4 className="text-white font-bold">{blog.author || "EpiqU Editorial"}</h4>
+                  <p className="text-sm text-zinc-500">Publication Team</p>
+                </div>
               </div>
 
-              {/* Action Buttons */}
-              <div className="flex items-center gap-3 mt-8 pt-8 border-t border-white/10">
-                <button
-                  onClick={handleLike}
-                  className={`flex items-center gap-2 px-6 py-3 rounded-full font-medium transition-all duration-300 ${
-                    liked 
-                      ? "bg-[#0041c1] text-black shadow-[0_0_15px_rgba(0, 65, 193,0.3)]" 
-                      : "bg-[#111] text-white border border-white/10 hover:border-[#0041c1]/50 hover:bg-[#0041c1]/5"
-                  }`}
-                >
-                  <Heart className={`w-5 h-5 ${liked ? "fill-current" : ""}`} />
-                  {liked ? "Liked" : "Like"}
-                </button>
-                <button
-                  onClick={handleShare}
-                  className="flex items-center gap-2 px-6 py-3 rounded-full font-medium bg-[#111] text-white border border-white/10 hover:border-[#0041c1]/50 hover:bg-[#0041c1]/5 transition-all duration-300"
-                >
-                  <Share2 className="w-5 h-5" />
-                  Share
-                </button>
-                <button
-                  className="flex items-center justify-center w-12 h-12 rounded-full font-medium bg-[#111] text-white border border-white/10 hover:border-[#0041c1]/50 hover:bg-[#0041c1]/5 transition-all duration-300"
-                >
-                  <Bookmark className="w-5 h-5" />
-                </button>
-              </div>
+              {/* Client-side interactive actions */}
+              <BlogActions blogId={blog.id} blogTitle={blog.title} blogExcerpt={blog.excerpt} initialLikes={blog.likes || 0} />
             </header>
 
             {/* Cover Image */}
             {blog.coverImage && (
               <div className="w-full aspect-video rounded-3xl overflow-hidden mb-16 border border-white/10 shadow-2xl relative">
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0A0E0B]/50 to-transparent z-10" />
-                  <img src={blog.coverImage} alt={blog.title} className="w-full h-full object-cover" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0A0E0B]/50 to-transparent z-10" />
+                <img src={blog.coverImage} alt={blog.title} className="w-full h-full object-cover" />
               </div>
             )}
 
-            {/* Content Container with TOC */}
+            {/* Content with TOC */}
             <div className="flex flex-col lg:flex-row gap-12 relative items-start">
-              {/* Content Body */}
-              <div 
+              <div
                 className="prose prose-invert prose-lg max-w-none flex-1 min-w-0
                   prose-p:text-zinc-300 prose-p:leading-relaxed prose-p:mb-8
                   prose-headings:text-white prose-headings:font-display prose-headings:mt-12 prose-headings:mb-6
-                  prose-a:text-[#0041c1] hover:prose-a:text-white 
+                  prose-a:text-[#0041c1] hover:prose-a:text-white
                   prose-blockquote:border-[#0041c1] prose-blockquote:bg-[#0041c1]/5 prose-blockquote:py-2 prose-blockquote:px-6 prose-blockquote:rounded-r-xl prose-blockquote:my-10
                   prose-strong:text-[#0041c1] prose-strong:font-bold
                   prose-img:rounded-3xl prose-img:my-12 scroll-mt-24"
                 dangerouslySetInnerHTML={{ __html: blog.content || "" }}
               />
-              
-              {/* Sidebar / TOC */}
               <TableOfContents />
             </div>
 
-            {/* Bottom Actions */}
+            {/* Bottom */}
             <div className="mt-16 pt-10 border-t border-white/10">
               <div className="flex flex-col sm:flex-row items-center justify-between gap-6">
-                <div className="flex items-center gap-4">
-                  <span className="text-zinc-400 font-medium tracking-wide">Enjoyed this article?</span>
-                  <button
-                    onClick={handleLike}
-                    className={`flex items-center gap-2 px-6 py-3 rounded-full font-medium transition-all duration-300 ${
-                      liked 
-                        ? "bg-[#0041c1] text-black shadow-[0_0_15px_rgba(0, 65, 193,0.3)]" 
-                        : "bg-[#111] text-white border border-white/10 hover:border-[#0041c1]/50 hover:bg-[#0041c1]/5"
-                    }`}
-                  >
-                    <Heart className={`w-4 h-4 ${liked ? "fill-current" : ""}`} />
-                    {liked ? "Liked" : "Like this article"}
-                  </button>
-                </div>
-                <Link
-                  href="/blog"
-                  className="text-[#0041c1] hover:text-white transition-colors flex items-center gap-2 font-medium"
-                >
+                <span className="text-zinc-400 font-medium tracking-wide">Enjoyed this article?</span>
+                <Link href="/blog" className="text-[#0041c1] hover:text-white transition-colors flex items-center gap-2 font-medium">
                   Read more articles <ArrowLeft className="w-4 h-4 rotate-180" />
                 </Link>
               </div>
             </div>
-            
           </article>
         </main>
-        
         <Footer />
       </div>
     </>
