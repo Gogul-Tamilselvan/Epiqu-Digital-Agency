@@ -40,15 +40,14 @@ const Footer = () => {
 
             <div className="flex items-center gap-6">
               {[
-                { Icon: Twitter, href: "#", label: "Twitter" },
-                { Icon: Instagram, href: "#", label: "Instagram" },
-                { Icon: Linkedin, href: "#", label: "LinkedIn" },
-                { Icon: Github, href: "#", label: "GitHub" }
-              ].map(({ Icon, href, label }, idx) => (
+                { Icon: Twitter, href: "#" },
+                { Icon: Instagram, href: "#" },
+                { Icon: Linkedin, href: "#" },
+                { Icon: Github, href: "#" }
+              ].map(({ Icon, href }, idx) => (
                 <a 
                   key={idx}
-                  href={href}
-                  aria-label={label}
+                  href={href} 
                   className="w-10 h-10 rounded-full border border-white/5 bg-white/5 flex items-center justify-center text-zinc-400 hover:text-white hover:bg-[#0041c1] hover:border-[#0041c1] transition-all duration-300 transform hover:-translate-y-1"
                 >
                   <Icon className="w-5 h-5" />

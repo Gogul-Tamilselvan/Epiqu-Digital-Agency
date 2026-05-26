@@ -71,7 +71,6 @@ const Navbar = () => {
             <button
               className="p-1.5 text-white -mr-1"
               onClick={() => setIsOpen(!isOpen)}
-              aria-label={isOpen ? "Close menu" : "Open menu"}
             >
               {isOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
