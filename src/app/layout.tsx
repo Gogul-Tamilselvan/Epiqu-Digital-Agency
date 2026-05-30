@@ -91,9 +91,6 @@ export const metadata: Metadata = {
       },
     ],
   },
-  alternates: {
-    canonical: siteUrl,
-  },
   icons: {
     icon: "/logo.png",
     apple: "/logo.png",

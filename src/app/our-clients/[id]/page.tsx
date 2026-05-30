@@ -41,6 +41,12 @@ export async function generateMetadata(
   };
 }
 
+export async function generateStaticParams() {
+  return clientStories
+    .filter(story => story.published)
+    .map(story => ({ id: story.id }));
+}
+
 export default async function StoryDetail({ params }: Props) {
   const resolvedParams = await params;
   const story = clientStories.find((s) => s.id === resolvedParams.id);
